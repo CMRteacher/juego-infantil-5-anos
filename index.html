@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Juego Infantil 5 Años">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050814">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>Juego Infantil 5 Años — Exploradores del Cielo (Edición Real)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #050814;
+    --bg-panel: rgba(13, 21, 46, 0.92);
+    --primary: #ff5e3a;
+    --accent: #10b981;
+    --cyan: #06b6d4;
+    --purple: #8b5cf6;
+    --gold: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    font-family: 'Fredoka', sans-serif;
+    background: radial-gradient(ellipse at 50% 0%, #1e295b 0%, #091028 55%, #040712 100%);
+    color: #fff;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  #ambientSkyCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+  }
+
+  header, main { position: relative; z-index: 2; }
+
+  @keyframes neonPulse {
+    0%, 100% {
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.85), 0 0 22px rgba(56, 189, 248, 0.45), 0 0 36px rgba(245, 158, 11, 0.38);
+    }
+    50% {
+      text-shadow: 0 0 4px rgba(56, 189, 248, 0.5), 0 0 12px rgba(245, 158, 11, 0.3);
+    }
+  }
+  .neon-title { font-family: 'Righteous', cursive; animation: neonPulse 2.8s infinite ease-in-out; }
+
+  @keyframes floatAnime {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(1.5deg); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.75); opacity: 0; }
+    70% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes flyAwayBird {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    40% { transform: translate(12px, -18px) scale(1.08) rotate(-14deg); opacity: 0.9; }
+    100% { transform: translate(45px, -48px) scale(0.55) rotate(-28deg); opacity: 0.22; }
+  }
+  .bird-stay {
+    display: inline-block;
+    animation: floatAnime 2.2s infinite ease-in-out;
+  }
+  .bird-fly-away {
+    display: inline-block;
+    position: relative;
+    animation: flyAwayBird 1.8s ease-out forwards;
+    filter: grayscale(0.4);
+  }
+
+  .anime-avatar-box {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9f43, #ff4757);
+    border: 3px solid #38bdf8;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+    animation: floatAnime 3s infinite ease-in-out;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  header {
+    background: rgba(8, 14, 34, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 3px solid #f59e0b;
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    min-height: 64px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+  .student-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid #f59e0b;
+    padding: 4px 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .student-card:hover {
+    transform: scale(1.03);
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
+  }
+  .student-info .badge-sda {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+  .student-info h1 { font-size: 0.88rem; color: #fff; margin-top: 1px; white-space: nowrap; }
+  .top-controls { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; }
+
+  @media (max-width: 1180px) {
+    header { padding: 6px 8px; gap: 6px; }
+    .student-card { padding: 3px 9px; gap: 6px; }
+    .anime-avatar-box { width: 40px; height: 40px; }
+    .student-info h1 { font-size: 0.8rem; }
+    .btn-pill { padding: 6px 9px; font-size: 0.78rem; gap: 4px; white-space: nowrap; }
+    #voice-mode-select, #music-style-select { padding: 5px 8px !important; font-size: 0.76rem !important; }
+    .turn-pill { padding: 3px 8px; font-size: 0.6rem; }
+    .turn-pill strong { font-size: 0.82rem; }
+    .timer-pill { padding: 3px 8px; font-size: 0.92rem; }
+  }
+  @media (max-width: 820px) {
+    header { flex-wrap: wrap; justify-content: center; }
+    .top-controls { flex-wrap: wrap; justify-content: center; }
+  }
+
+  .btn-pill {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.16s cubic-bezier(.2,.8,.2,1), filter 0.16s, box-shadow 0.16s;
+  }
+  .btn-pill:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.1); }
+  .btn-pill:active { transform: translateY(1px) scale(0.98); }
+  .btn-menu { background: linear-gradient(135deg, #ff5e3a, #e11d48); border: 2px solid #fda4af; }
+  .btn-music { background: rgba(16, 185, 129, 0.25); border: 2px solid #10b981; color: #6ee7b7; }
+  .btn-roulette { background: linear-gradient(135deg, #a855f7, #ec4899); border: 2px solid #f9a8d4; }
+  .btn-scores { background: linear-gradient(135deg, #2563eb, #0284c7); border: 2px solid #7dd3fc; }
+  .btn-pause { background: linear-gradient(135deg, #f59e0b, #d97706); border: 2px solid #fde68a; color: #000; }
+
+  .turn-pill {
+    background: rgba(16, 185, 129, 0.2);
+    border: 2px solid #10b981;
+    padding: 4px 12px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.65rem;
+    color: #6ee7b7;
+  }
+  .turn-pill strong { font-size: 0.95rem; color: #fff; }
+
+  .timer-pill {
+    background: rgba(245, 158, 11, 0.2);
+    border: 2px solid #f59e0b;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-family: 'Righteous', cursive;
+    font-size: 1.1rem;
+    color: #fde047;
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .timer-pill.active { display: inline-flex; }
+
+  main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 10px 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .view-sec { display: none; width: 100%; flex: 1; flex-direction: column; align-items: center; justify-content: center; }
+  .view-sec.active { display: flex; }
+
+  .hero-banner {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .hero-banner p {
+    color: #bae6fd;
+    font-size: 0.96rem;
+    margin-top: 2px;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px;
+  }
+  @media (max-width: 1024px) {
+    .games-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .games-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 4px; }
+    .menu-card { padding: 10px 8px; border-radius: 16px; }
+    .art-thumb { width: 82px; height: 82px; }
+    .menu-card h3 { font-size: 0.9rem; }
+    .menu-card p { font-size: 0.72rem; }
+    header { padding: 6px 8px; gap: 6px; }
+    .btn-pill { padding: 6px 10px; font-size: 0.78rem; }
+    .stage-box { padding: 10px; border-radius: 16px; }
+    .stage-title { font-size: 1.12rem; }
+    .drawing-frame { width: 105px; height: 105px; }
+    .animal-name { font-size: 1.05rem; }
+    .word-btn { font-size: 1.3rem; padding: 12px 8px; }
+    .syl-slot { width: 72px; height: 62px; font-size: 1.6rem; }
+    .syl-tile { font-size: 1.5rem; padding: 10px 18px; }
+    .wheel-container { width: 230px; height: 230px; }
+    .dpad-btn { width: 64px; height: 52px; font-size: 1.5rem; }
+  }
+  @media (min-width: 1440px) {
+    main { max-width: 1560px; }
+    .games-grid { max-width: 1480px; gap: 20px; }
+    .art-thumb { width: 128px; height: 128px; }
+    .menu-card h3 { font-size: 1.2rem; }
+  }
+
+  .menu-card {
+    background: linear-gradient(160deg, rgba(28, 42, 82, 0.88), rgba(14, 22, 48, 0.94));
+    backdrop-filter: blur(8px);
+    border: 2.5px solid rgba(148, 163, 184, 0.28);
+    border-radius: 24px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.24s cubic-bezier(.2,.8,.2,1), border-color 0.24s, box-shadow 0.24s;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.16), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  .menu-card:hover {
+    transform: translateY(-7px) scale(1.03);
+    border-color: #38bdf8;
+    box-shadow: 0 16px 36px rgba(56, 189, 248, 0.34);
+  }
+  .menu-card:hover::before { opacity: 1; }
+  .menu-card.featured-card {
+    border-color: rgba(251, 191, 36, 0.65);
+  }
+  .menu-badge {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.4px;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.45);
+  }
+  .art-thumb {
+    width: 112px; height: 112px;
+    border-radius: 20px;
+    border: 3px solid #38bdf8;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #0f172a;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  .art-thumb svg, .art-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .menu-card h3 { font-family: 'Righteous', cursive; font-size: 1.06rem; color: #fbbf24; margin-bottom: 4px; line-height: 1.2; }
+  .menu-card p { font-size: 0.8rem; color: #cbd5e1; line-height: 1.25; }
+
+  .stage-box {
+    width: 100%;
+    flex: 1;
+    background: rgba(10, 17, 38, 0.93);
+    backdrop-filter: blur(10px);
+    border: 3px solid #38bdf8;
+    border-radius: 26px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.62);
+  }
+  .stage-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid rgba(255,255,255,0.12);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  .stage-title { font-family: 'Righteous', cursive; font-size: 1.45rem; color: #fbbf24; }
+
+  .pdi-canvas {
+    width: 100%;
+    max-width: 1200px;
+    height: clamp(220px, 43dvh, 450px);
+    background: #050814;
+    border: 4px solid #f59e0b;
+    border-radius: 20px;
+    touch-action: none;
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.28);
+  }
+
+  .dpad-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px auto 0;
+  }
+  .dpad-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .dpad-btn {
+    width: 68px; height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    border: 3px solid #bae6fd;
+    color: #fff;
+    font-size: 1.55rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0369a1;
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: transform 0.08s, box-shadow 0.08s, filter 0.08s;
+    touch-action: none;
+  }
+  .dpad-btn:active, .dpad-btn.pressed {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #0369a1;
+    filter: brightness(1.18);
+  }
+
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 1180px;
+    margin: auto 0;
+  }
+  .animal-card {
+    background: linear-gradient(160deg, rgba(30, 44, 84, 0.94), rgba(18, 28, 58, 0.96));
+    border: 3px solid #a855f7;
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(.2,.8,.2,1), border-color 0.2s, box-shadow 0.2s;
+    animation: popIn 0.3s ease-out;
+  }
+  .animal-card:hover { transform: translateY(-5px) scale(1.02); border-color: #fbbf24; box-shadow: 0 10px 26px rgba(251,191,36,0.28); }
+  .animal-card.wrong { animation: shake 0.4s; border-color: #ef4444; background: rgba(185, 28, 28, 0.48); }
+  .animal-card.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.35); transform: scale(1.05); box-shadow: 0 0 28px rgba(16,185,129,0.5); }
+
+  .drawing-frame {
+    width: 185px; height: 185px;
+    border-radius: 20px;
+    border: 3px solid #38bdf8;
+    overflow: hidden;
+    background: #0f172a;
+    margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  }
+  .drawing-frame svg, .drawing-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .animal-name {
+    font-family: 'Righteous', cursive;
+    font-size: 1.3rem;
+    color: #fbbf24;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 1080px;
+    margin: 10px 0;
+  }
+  .word-btn {
+    background: linear-gradient(160deg, rgba(30, 58, 95, 0.94), rgba(15, 32, 62, 0.96));
+    border: 3px solid #06b6d4;
+    border-radius: 20px;
+    padding: 16px;
+    color: #fbbf24;
+    font-family: 'Righteous', cursive;
+    font-size: 1.7rem;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .word-btn small { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: #e2e8f0; margin-top: 4px; }
+  .word-btn:hover { border-color: #fbbf24; transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 24px rgba(56,189,248,0.28); }
+  .word-btn.wrong { animation: shake 0.4s; background: #991b1b; border-color: #f87171; }
+  .word-btn.correct { background: #065f46; border-color: #34d399; transform: scale(1.05); }
+
+  .slots-wrap, .syls-wrap { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  .syl-slot {
+    width: 115px; height: 85px;
+    border: 3px dashed #38bdf8;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Righteous', cursive;
+    font-size: 2.1rem; color: #fbbf24;
+    background: rgba(255,255,255,0.06);
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .syl-slot.filled {
+    border-style: solid;
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.22);
+    animation: popIn 0.28s ease-out;
+  }
+  .syl-tile {
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+    border: 3px solid #fef08a;
+    color: #fff;
+    font-family: 'Righteous', cursive;
+    font-size: 2rem;
+    padding: 12px 26px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #92400e;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .syl-tile:hover { transform: translateY(-3px) scale(1.04); }
+  .syl-tile.wrong {
+    animation: shake 0.4s;
+    background: linear-gradient(180deg, #ef4444, #b91c1c) !important;
+    border-color: #fca5a5 !important;
+    box-shadow: 0 5px 0 #7f1d1d !important;
+    color: #fff !important;
+  }
+
+  .overlay-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 20, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+  }
+  .overlay-modal.active { display: flex; }
+  .modal-card {
+    background: linear-gradient(160deg, #0f172a, #17203d);
+    border: 4px solid #f59e0b;
+    border-radius: 28px;
+    padding: 22px;
+    max-width: 1040px;
+    width: 98%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 46px rgba(245, 158, 11, 0.42);
+    max-height: 94vh;
+    overflow-y: auto;
+    animation: popIn 0.25s ease-out;
+  }
+
+  .students-sidebar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 5px;
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    padding: 8px;
+    border-radius: 14px;
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  @media (max-width: 900px) {
+    .students-sidebar-grid { grid-template-columns: repeat(3, minmax(125px, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .students-sidebar-grid { grid-template-columns: repeat(2, minmax(135px, 1fr)); }
+  }
+  .student-badge-item {
+    background: rgba(245, 158, 11, 0.16);
+    padding: 5px 8px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #fde047;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    border: 1.5px solid rgba(245, 158, 11, 0.55);
+    white-space: nowrap;
+  }
+  .student-badge-item.participated {
+    background: #02040a;
+    color: #475569;
+    border-color: #1e293b;
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+  .student-badge-item.active-gold {
+    background: rgba(245, 158, 11, 0.35);
+    border-color: #fbbf24;
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .wheel-container {
+    position: relative;
+    width: 252px; height: 252px;
+    flex-shrink: 0;
+    margin: 2px auto;
+  }
+  .wheel-canvas {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 32px rgba(245, 158, 11, 0.55);
+    background: #0f172a;
+  }
+  .wheel-pointer {
+    position: absolute;
+    top: -14px; left: calc(50% - 17px);
+    width: 0; height: 0;
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-top: 34px solid #ef4444;
+    z-index: 10;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.65));
+    transform-origin: 50% 4px;
+    transition: transform 0.06s ease-out;
+  }
+  .wheel-pointer.kick {
+    transform: rotate(-22deg);
+  }
+
+  .score-table { width: 100%; max-width: 980px; border-collapse: collapse; margin-top: 10px; }
+  .score-table th, .score-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; }
+  .score-table th { background: rgba(37, 99, 235, 0.35); color: #93c5fd; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  canvas#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+</style>
+</head>
+<body>
+
+<canvas id="ambientSkyCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- MODAL DE PAUSA -->
+<div id="pause-modal" class="overlay-modal">
+  <div class="modal-card" style="max-width:600px;">
+    <h2 class="neon-title" style="font-size:2.5rem; color:#fbbf24;">⏸️ JUEGO EN PAUSA</h2>
+    <p style="font-size:1.2rem; color:#cbd5e1;">Momento para explicar la curiosidad animal a la clase</p>
+    <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
+      <button class="btn-pill btn-pause" style="font-size:1.18rem; padding:12px 28px;" onclick="togglePause()">▶️ Reanudar</button>
+      <button class="btn-pill btn-menu" style="font-size:1.18rem; padding:12px 28px;" onclick="goHome()">🏠 Volver al Menú</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE RULETA DE FERIA -->
+<div id="roulette-modal" class="overlay-modal">
+  <div class="modal-card">
+    <h2 class="neon-title" style="font-size:1.8rem; color:#f472b6;">🎡 RULETA ESCOLAR DEL AULA</h2>
+    <div style="display:flex; gap:20px; width:100%; align-items:center; flex-wrap:wrap; justify-content:center;">
+      <div class="wheel-container">
+        <div id="wheel-pointer" class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" class="wheel-canvas" width="290" height="290"></canvas>
+      </div>
+      <div style="flex:1; min-width:min(100%, 310px); width:100%; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <p style="font-size:0.95rem; color:#fde047; font-weight:700; text-align:left;">✨ Participantes (🌟 = Pendiente / ⚫ = Ya salió):</p>
+          <div id="custom-roster-editor" style="display:none; gap:6px;">
+            <button class="btn-pill btn-scores" style="font-size:0.8rem; padding:5px 12px;" onclick="editCustomRoster()">✏️ Editar Nombres (1-25)</button>
+          </div>
+        </div>
+        <div class="students-sidebar-grid" id="students-sidebar-list"></div>
+      </div>
+    </div>
+
+    <div id="wheel-winner-text" style="font-family:'Righteous'; font-size:1.5rem; color:#fde047; min-height:42px; margin-top:4px;">
+      ¡Gira la ruleta de colores para elegir alumno!
+    </div>
+
+    <div id="wheel-action-buttons" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+      <button id="spin-btn" class="btn-pill btn-roulette" style="font-size:1.1rem; padding:10px 24px;" onclick="executeWheelSpin()">🎯 ¡Girar Ruleta!</button>
+      <button id="wheel-go-btn" class="btn-pill btn-menu" style="font-size:1.1rem; padding:10px 22px; display:none;" onclick="closeRouletteAndStart()">🚀 Empezar Juego</button>
+      <button id="wheel-retry-btn" class="btn-pill btn-pause" style="font-size:1.1rem; padding:10px 22px; display:none;" onclick="openRouletteModal()">🔄 Repetir Tirada</button>
+      <button id="wheel-menu-btn" class="btn-pill btn-scores" style="font-size:1.1rem; padding:10px 22px; display:inline-flex;" onclick="document.getElementById('roulette-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
+    </div>
+    <div style="margin-top: 2px;">
+      <button class="btn-pill" style="background:#475569; font-size:0.85rem;" onclick="resetRoulettePool()">🔄 Reanudar / Reiniciar Ruleta Completa</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE SELECCIÓN DE TIEMPO -->
+<div id="time-modal" class="overlay-modal">
+  <div class="modal-card" style="max-width:680px;">
+    <h2 id="time-modal-title" class="neon-title" style="font-size:2rem; color:#fbbf24;">⏱️ Elige el Tiempo de Juego</h2>
+    <p style="font-size:1.15rem; color:#cbd5e1;">¿Cuánto tiempo tendrá el alumno/a en la Pizarra Digital?</p>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+      <button class="btn-pill btn-scores" style="font-size:1.2rem; padding:14px 24px;" onclick="confirmStartGame(45)">⚡ 45 Segundos</button>
+      <button class="btn-pill btn-pause" style="font-size:1.25rem; padding:14px 28px;" onclick="confirmStartGame(60)">⏰ 1 Minuto</button>
+      <button class="btn-pill btn-roulette" style="font-size:1.2rem; padding:14px 24px;" onclick="confirmStartGame(120)">🌟 2 Minutos</button>
+      <button class="btn-pill btn-music" style="font-size:1.2rem; padding:14px 24px;" onclick="confirmStartGame(0)">♾️ Sin Límite</button>
+    </div>
+    <button class="btn-pill btn-menu" style="font-size:1.05rem; padding:10px 24px; margin-top:6px;" onclick="document.getElementById('time-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
+  </div>
+</div>
+
+<!-- MODAL DE FIN DE TIEMPO AUTOMÁTICO -->
+<div id="gameover-modal" class="overlay-modal">
+  <div class="modal-card" style="max-width:650px;">
+    <h2 id="gameover-title" class="neon-title" style="font-size:2.3rem; color:#fde047;">⏰ ¡TIEMPO TERMINADO!</h2>
+    <div id="gameover-stats" style="font-size:1.35rem; color:#fff; line-height:1.6; background:rgba(255,255,255,0.08); padding:18px 25px; border-radius:20px; border:2px solid #38bdf8; width:100%;">
+      Gran trabajo
+    </div>
+    <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
+      <button id="gameover-roulette-btn" class="btn-pill btn-roulette" style="font-size:1.2rem; padding:14px 26px; display:none; box-shadow:0 0 20px rgba(236,72,153,0.6);" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome(); openRouletteModal(activeRouletteMode);">🎯 Girar Ruleta (Siguiente Niño/a)</button>
+      <button class="btn-pill btn-scores" style="font-size:1.18rem; padding:12px 26px;" onclick="document.getElementById('gameover-modal').classList.remove('active'); confirmStartGame(lastSelectedSeconds);">🔄 Jugar Otra Vez</button>
+      <button class="btn-pill btn-menu" style="font-size:1.18rem; padding:12px 26px;" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome();">🏠 Menú Principal</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="top-left">
+    <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú Principal</button>
+    <div class="student-card" onclick="playWelcomeSpeech()">
+      <div class="anime-avatar-box">
+        <svg viewBox="0 0 100 100" width="46" height="46">
+          <circle cx="50" cy="52" r="38" fill="#fed7aa"/>
+          <path d="M22 44 Q50 12 78 44 Q50 24 22 44" fill="#3b2219"/>
+          <path d="M20 78 Q50 68 80 78 L85 100 L15 100 Z" fill="#0284c7"/>
+          <path d="M32 72 L38 100 M50 69 L50 100 M68 72 L62 100" stroke="#facc15" stroke-width="4"/>
+          <circle cx="38" cy="50" r="4.5" fill="#0f172a"/><circle cx="62" cy="50" r="4.5" fill="#0f172a"/>
+          <path d="M42 62 Q50 70 58 62" stroke="#e11d48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <text x="2" y="46" font-size="15">👍</text><text x="76" y="46" font-size="15">👍</text>
+        </svg>
+      </div>
+      <div class="student-info">
+        <div><span class="badge-sda">INFANTIL 5 AÑOS</span><small style="color:#fde047; font-weight:700;">Edición Real ✨</small></div>
+        <h1 class="neon-title" style="font-size:0.9rem; color:#38bdf8;">Iván Cañadilla Méndez</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-controls">
+    <div id="timer-box" class="timer-pill">
+      ⏳ <span id="timer-label">01:00</span>
+      <button onclick="addExtraTime()" style="background:#f59e0b; color:#000; border:none; border-radius:8px; padding:2px 7px; font-weight:800; cursor:pointer; font-size:0.8rem;">+30s</button>
+    </div>
+    <button id="music-btn" class="btn-pill btn-music" onclick="toggleAmbience()">🎵 Música: OFF</button>
+    <select id="music-style-select" onchange="changeMusicStyle(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #10b981; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.82rem; cursor:pointer; outline:none;">
+      <option value="jurasica">🦖 Aventura Orquestal</option>
+      <option value="bosque">🌿 Bosque Vivo</option>
+      <option value="arcade">🎮 Marimba Arcade</option>
+      <option value="piano">🎹 Piano Acústico</option>
+    </select>
+    <select id="voice-mode-select" onchange="changeVoiceMode(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #10b981; border-radius:50px; padding:7px 12px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.85rem; cursor:pointer; outline:none;">
+      <option value="voz1">🗣️ Voz 1</option>
+      <option value="voz2">🗣️ Voz 2</option>
+      <option value="voz3">🗣️ Voz 3</option>
+    </select>
+    <button class="btn-pill btn-roulette" onclick="openRouletteModal('aula')">🎯 Ruleta Aula <span id="rem-count" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">24</span></button>
+    <button class="btn-pill" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6); border:2px solid #c4b5fd;" onclick="openRouletteModal('custom')">🔢 Ruleta 1-25 <span id="rem-count-custom" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">25</span></button>
+    <button class="btn-pill btn-scores" onclick="showScores()">📊 Puntos</button>
+    <div class="turn-pill">
+      <span>EN PIZARRA</span>
+      <strong id="active-student-label">Iván</strong>
+    </div>
+    <button class="btn-pill" style="background:linear-gradient(135deg,#0ea5e9,#2563eb); border:2px solid #bae6fd;" onclick="toggleFullScreenApp()" title="Modo App Pantalla Completa">⛶ App</button>
+  </div>
+</header>
+
+<main>
+  <section id="sec-home" class="view-sec active">
+    <div class="hero-banner">
+      <h2 class="neon-title" style="font-size:1.85rem; color:#fbbf24;">🦅 Juego Infantil 5 Años: Exploradores del Cielo 🕊️</h2>
+      <p>12 juegos interactivos con música orquestal, cantos reales de aves, movimiento fluido y Comecocos de laberinto</p>
+    </div>
+    <div class="games-grid" id="main-grid"></div>
+  </section>
+
+  <section id="sec-scores" class="view-sec">
+    <div class="stage-box">
+      <div class="stage-header">
+        <div class="stage-title neon-title">📊 Clasificación y Porcentajes del Aula</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-pill" style="background:#475569;" onclick="clearStats()">🔄 Poner a Cero</button>
+          <button class="btn-pill btn-menu" onclick="goHome()">🏠 Volver</button>
+        </div>
+      </div>
+      <table class="score-table">
+        <thead>
+          <tr><th>#</th><th>Alumno/a</th><th>Turnos</th><th>Aciertos</th><th>Éxito (%)</th></tr>
+        </thead>
+        <tbody id="scores-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-stage" class="view-sec">
+    <div class="stage-box" id="stage-content"></div>
+  </section>
+</main>
+
+<script src="audio.js"></script>
+<script src="canvas-art.js"></script>
+<script>
+// ============================================================================
+// AMBIENT LIVING NIGHT-SKY BACKGROUND (subtle stars & fireflies behind menus)
+// ============================================================================
+(function initAmbientSky() {
+  const c = document.getElementById("ambientSkyCanvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  let stars = [];
+  function resize() {
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    stars = Array.from({ length: 70 }, () => ({
+      x: Math.random() * c.width,
+      y: Math.random() * c.height,
+      r: Math.random() * 1.8 + 0.5,
+      vy: -(Math.random() * 6 + 2),
+      vx: (Math.random() - 0.5) * 4,
+      phase: Math.random() * Math.PI * 2,
+      warm: Math.random() < 0.25
+    }));
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  let t = 0;
+  function frame() {
+    t += 0.016;
+    ctx.clearRect(0, 0, c.width, c.height);
+    stars.forEach(s => {
+      s.x = (s.x + s.vx * 0.016 + c.width) % c.width;
+      s.y = (s.y + s.vy * 0.016 + c.height) % c.height;
+      const a = 0.2 + 0.55 * Math.abs(Math.sin(t * 1.4 + s.phase));
+      ctx.fillStyle = s.warm ? `rgba(253, 224, 71, ${a})` : `rgba(186, 230, 253, ${a})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// ============================================================================
+// BASE DE DATOS DE ANIMALES + FALLBACK SVG + FOTOS REALES DE WIKIPEDIA
+// ============================================================================
+const ANIMALS = {
+  ciguena: {
+    name: "CIGÜEÑA",
+    clue: "Ave migratoria blanca y negra de patas rojas largas que hace grandes nidos",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><circle cx="165" cy="35" r="20" fill="#fde047"/><ellipse cx="100" cy="182" rx="65" ry="14" fill="#92400e"/><line x1="92" y1="120" x2="88" y2="176" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><line x1="110" y1="120" x2="115" y2="176" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="108" rx="38" ry="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M75 100 Q105 92 135 112 Q115 128 80 116 Z" fill="#1e293b"/><path d="M74 96 Q62 60 75 42" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="77" cy="40" r="13" fill="#ffffff"/><polygon points="65,36 20,44 65,45" fill="#ef4444"/><circle cx="73" cy="38" r="3" fill="#0f172a"/></svg>`
+  },
+  cisne: {
+    name: "CISNE",
+    clue: "Ave acuática blanca muy elegante con el cuello largo curvado como una S",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#7dd3fc"/><rect y="140" width="200" height="60" fill="#0284c7"/><path d="M55 138 Q55 102 105 105 Q145 105 155 138 Z" fill="#ffffff"/><path d="M68 118 Q42 75 68 50 Q82 40 86 52" stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="85" cy="52" r="11" fill="#ffffff"/><polygon points="94,49 116,54 94,57" fill="#f97316"/><circle cx="88" cy="50" r="2.5" fill="#0f172a"/></svg>`
+  },
+  pavoreal: {
+    name: "PAVO REAL",
+    clue: "Ave famosa por abrir su enorme cola en abanico llena de plumas brillantes",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><circle cx="100" cy="115" r="72" fill="#15803d" stroke="#22c55e" stroke-width="4"/><circle cx="60" cy="85" r="10" fill="#eab308"/><circle cx="100" cy="60" r="10" fill="#eab308"/><circle cx="140" cy="85" r="10" fill="#eab308"/><ellipse cx="100" cy="135" rx="22" ry="30" fill="#1d4ed8"/><circle cx="100" cy="92" r="13" fill="#2563eb"/><polygon points="100,92 114,96 100,99" fill="#f59e0b"/><circle cx="97" cy="90" r="2.5" fill="#fff"/></svg>`
+  },
+  colibri: {
+    name: "COLIBRÍ",
+    clue: "Pájaro diminuto color esmeralda que bate sus alas rapidísimo y vuela hacia atrás",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfdf5"/><circle cx="165" cy="95" r="22" fill="#f43f5e"/><circle cx="165" cy="95" r="9" fill="#fde047"/><ellipse cx="75" cy="72" rx="28" ry="12" transform="rotate(-30 75 72)" fill="#34d399" opacity="0.85"/><ellipse cx="88" cy="105" rx="26" ry="15" transform="rotate(-20 88 105)" fill="#059669"/><circle cx="108" cy="92" r="13" fill="#10b981"/><path d="M108 95 Q118 98 112 105 Z" fill="#e11d48"/><line x1="120" y1="92" x2="155" y2="94" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="111" cy="89" r="3" fill="#0f172a"/></svg>`
+  },
+  buho: {
+    name: "BÚHO",
+    clue: "Cazador nocturno de grandes ojos redondos con mirada mágica en la oscuridad",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1e1b4b"/><circle cx="38" cy="40" r="16" fill="#fef08a"/><rect x="20" y="162" width="160" height="12" rx="6" fill="#78350f"/><ellipse cx="100" cy="122" rx="42" ry="46" fill="#92400e"/><ellipse cx="100" cy="130" rx="26" ry="30" fill="#fde68a"/><polygon points="65,65 55,42 82,58" fill="#78350f"/><polygon points="135,65 145,42 118,58" fill="#78350f"/><circle cx="100" cy="78" r="36" fill="#b45309"/><circle cx="84" cy="76" r="15" fill="#facc15"/><circle cx="84" cy="76" r="7" fill="#0f172a"/><circle cx="116" cy="76" r="15" fill="#facc15"/><circle cx="116" cy="76" r="7" fill="#0f172a"/><polygon points="95,86 105,86 100,98" fill="#f97316"/></svg>`
+  },
+  aguila: {
+    name: "ÁGUILA",
+    clue: "Gran ave rapaz con cabeza blanca, pico curvo amarillo y supervista desde el cielo",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><path d="M12 85 Q60 55 100 95 Q140 55 188 85 Q145 120 100 112 Q55 120 12 85 Z" fill="#5c2d16"/><ellipse cx="100" cy="115" rx="24" ry="32" fill="#78350f"/><circle cx="100" cy="78" r="20" fill="#ffffff"/><path d="M98 76 Q124 76 118 92 Q105 90 98 86 Z" fill="#facc15"/><circle cx="96" cy="73" r="3.5" fill="#0f172a"/></svg>`
+  },
+  halcon: {
+    name: "HALCÓN",
+    clue: "El ave más rápida del planeta cuando se lanza en picado supersónico",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dbeafe"/><line x1="25" y1="35" x2="65" y2="75" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><line x1="140" y1="30" x2="175" y2="65" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><polygon points="100,165 45,75 85,90 100,55 115,90 155,75" fill="#475569"/><circle cx="100" cy="125" r="18" fill="#334155"/><polygon points="95,140 105,140 100,158" fill="#facc15"/><circle cx="94" cy="122" r="3" fill="#fff"/><circle cx="106" cy="122" r="3" fill="#fff"/></svg>`
+  },
+  pato: {
+    name: "PATO",
+    clue: "Ave acuática con pico ancho naranja, cabeza verde y patas palmeadas",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bfdbfe"/><rect y="142" width="200" height="58" fill="#2563eb"/><ellipse cx="95" cy="132" rx="44" ry="24" fill="#9a3412"/><circle cx="128" cy="92" r="20" fill="#15803d"/><ellipse cx="155" cy="95" rx="16" ry="7" fill="#f59e0b"/><circle cx="133" cy="88" r="3.5" fill="#0f172a"/></svg>`
+  },
+  loro: {
+    name: "LORO",
+    clue: "Ave tropical roja, amarilla y azul muy parlanchina con pico curvo",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef3c7"/><ellipse cx="100" cy="118" rx="32" ry="48" fill="#ef4444"/><path d="M85 95 Q132 100 122 150 Q85 140 85 95 Z" fill="#eab308"/><circle cx="100" cy="68" r="24" fill="#ef4444"/><circle cx="106" cy="64" r="10" fill="#ffffff"/><circle cx="108" cy="64" r="4" fill="#0f172a"/><path d="M118 58 Q142 62 130 82 Q118 78 118 70 Z" fill="#fde047"/></svg>`
+  },
+  tucan: {
+    name: "TUCÁN",
+    clue: "Ave negra de la selva famosa por su enorme pico de color naranja brillante",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><ellipse cx="78" cy="122" rx="34" ry="44" fill="#0f172a"/><circle cx="82" cy="78" r="24" fill="#0f172a"/><ellipse cx="88" cy="86" rx="14" ry="16" fill="#facc15"/><path d="M98 62 Q168 62 162 94 Q125 98 98 92 Z" fill="#f97316"/><circle cx="88" cy="74" r="4" fill="#38bdf8"/></svg>`
+  },
+  flamenco: {
+    name: "FLAMENCO",
+    clue: "Ave de color rosa con cuello largo y patas larguísimas que vive en las marismas",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fce7f3"/><line x1="95" y1="125" x2="95" y2="188" stroke="#ec4899" stroke-width="5"/><ellipse cx="100" cy="112" rx="34" ry="22" fill="#f472b6"/><path d="M75 105 Q55 60 78 42" stroke="#f472b6" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="82" cy="42" r="12" fill="#f472b6"/><path d="M92 40 Q110 42 106 56 L92 48 Z" fill="#0f172a"/></svg>`
+  },
+  gallina: {
+    name: "GALLINA",
+    clue: "Ave doméstica de granja con cresta roja que pone huevos",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef9c3"/><circle cx="115" cy="52" r="8" fill="#ef4444"/><circle cx="124" cy="55" r="8" fill="#ef4444"/><ellipse cx="95" cy="122" rx="45" ry="36" fill="#d97706"/><circle cx="122" cy="82" r="22" fill="#ea580c"/><polygon points="142,78 160,84 142,90" fill="#facc15"/><circle cx="128" cy="78" r="3.5" fill="#0f172a"/></svg>`
+  },
+  paloma: {
+    name: "PALOMA",
+    clue: "Ave gris suave y pacífica que vuela por las plazas y parques",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><ellipse cx="98" cy="120" rx="38" ry="26" fill="#94a3b8"/><circle cx="124" cy="86" r="18" fill="#94a3b8"/><polygon points="140,84 156,88 140,92" fill="#f59e0b"/><circle cx="128" cy="82" r="3" fill="#0f172a"/></svg>`
+  },
+  golondrina: {
+    name: "GOLONDRINA",
+    clue: "Ave migratoria de cola ahorquillada que anuncia la llegada de la primavera",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><polygon points="35,145 75,110 55,155" fill="#1e3a8a"/><path d="M55 95 Q100 65 155 85 Q115 120 70 115 Z" fill="#1e3a8a"/><circle cx="135" cy="88" r="15" fill="#1e3a8a"/><circle cx="138" cy="92" r="9" fill="#dc2626"/><polygon points="148,86 164,89 148,93" fill="#0f172a"/></svg>`
+  },
+  pelicano: {
+    name: "PELÍCANO",
+    clue: "Ave marina voladora con una gran bolsa amarilla debajo del pico para pescar",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><rect y="150" width="200" height="50" fill="#0284c7"/><ellipse cx="85" cy="130" rx="40" ry="26" fill="#f8fafc"/><circle cx="105" cy="78" r="18" fill="#f8fafc"/><path d="M118 75 L172 78 Q165 118 118 102 Z" fill="#facc15"/><line x1="118" y1="75" x2="174" y2="78" stroke="#ea580c" stroke-width="5"/></svg>`
+  },
+  gaviota: {
+    name: "GAVIOTA",
+    clue: "Ave blanca y gris que vuela sobre la playa y el puerto pesquero",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#7dd3fc"/><ellipse cx="95" cy="115" rx="40" ry="22" fill="#ffffff"/><path d="M65 105 Q100 95 130 115 Q95 125 65 105 Z" fill="#94a3b8"/><circle cx="125" cy="85" r="16" fill="#ffffff"/><polygon points="139,82 162,87 139,92" fill="#facc15"/></svg>`
+  },
+  pinguino: {
+    name: "PINGÜINO",
+    clue: "Ave marina que viste de esmoquin blanco y negro y nada genial en el hielo",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><ellipse cx="100" cy="115" rx="38" ry="52" fill="#0f172a"/><ellipse cx="100" cy="122" rx="24" ry="38" fill="#ffffff"/><circle cx="90" cy="82" r="4" fill="#fff"/><circle cx="110" cy="82" r="4" fill="#fff"/><polygon points="94,90 106,90 100,102" fill="#f97316"/></svg>`
+  },
+  murcielago: {
+    name: "MURCIÉLAGO",
+    clue: "Único mamífero volador nocturno con alas oscuras y orejas grandes",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#2e1065"/><path d="M15 95 Q55 60 85 100 Q60 125 35 120 Z" fill="#4c1d95" stroke="#a855f7" stroke-width="2"/><path d="M185 95 Q145 60 115 100 Q140 125 165 120 Z" fill="#4c1d95" stroke="#a855f7" stroke-width="2"/><ellipse cx="100" cy="108" rx="22" ry="28" fill="#3b0764"/><circle cx="92" cy="88" r="4" fill="#facc15"/><circle cx="108" cy="88" r="4" fill="#facc15"/></svg>`
+  },
+  perro: {
+    name: "PERRO",
+    clue: "Mamífero doméstico de cuatro patas y orejas caídas que ladra",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffedd5"/><ellipse cx="56" cy="95" rx="16" ry="32" transform="rotate(15 56 95)" fill="#78350f"/><ellipse cx="144" cy="95" rx="16" ry="32" transform="rotate(-15 144 95)" fill="#78350f"/><circle cx="100" cy="100" r="44" fill="#d97706"/><ellipse cx="100" cy="116" rx="24" ry="18" fill="#fef3c7"/><circle cx="84" cy="88" r="6" fill="#0f172a"/><circle cx="116" cy="88" r="6" fill="#0f172a"/></svg>`
+  },
+  gato: {
+    name: "GATO",
+    clue: "Mamífero con bigotes, orejas puntiagudas y cuatro patas que maúlla",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3e8ff"/><polygon points="60,85 55,40 92,65" fill="#64748b"/><polygon points="140,85 145,40 108,65" fill="#64748b"/><circle cx="100" cy="105" r="44" fill="#94a3b8"/><circle cx="82" cy="95" r="7" fill="#22c55e"/><circle cx="118" cy="95" r="7" fill="#22c55e"/><polygon points="95,110 105,110 100,118" fill="#f472b6"/></svg>`
+  },
+  caballo: {
+    name: "CABALLO",
+    clue: "Mamífero grande con cuatro patas con pezuñas que galopa por el campo",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><ellipse cx="100" cy="85" rx="30" ry="24" fill="#92400e"/><polygon points="75,72 65,45 85,62" fill="#92400e"/><polygon points="125,72 135,45 115,62" fill="#92400e"/><circle cx="88" cy="80" r="4" fill="#0f172a"/><circle cx="112" cy="80" r="4" fill="#0f172a"/><path d="M85 96 Q100 102 115 96 L125 145 Q100 155 75 145 Z" fill="#92400e"/><rect x="80" y="145" width="8" height="42" fill="#78350f"/><rect x="112" y="145" width="8" height="42" fill="#78350f"/></svg>`
+  },
+  conejo: {
+    name: "CONEJO",
+    clue: "Mamífero suave de orejas muy largas que da saltos y come zanahorias",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fae8ff"/><ellipse cx="82" cy="55" rx="12" ry="36" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="118" cy="55" rx="12" ry="36" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="100" cy="118" r="40" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><circle cx="85" cy="110" r="5" fill="#e11d48"/><circle cx="115" cy="110" r="5" fill="#e11d48"/></svg>`
+  },
+  tortuga: {
+    name: "TORTUGA",
+    clue: "Reptil ovíparo que nace de un huevo y lleva su duro caparazón a cuestas",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfccb"/><circle cx="65" cy="145" r="12" fill="#4d7c0f"/><circle cx="125" cy="145" r="12" fill="#4d7c0f"/><path d="M45 138 A52 50 0 0 1 145 138 Z" fill="#15803d" stroke="#166534" stroke-width="4"/><circle cx="160" cy="122" r="16" fill="#65a30d"/></svg>`
+  },
+  mariposa: {
+    name: "MARIPOSA",
+    clue: "Insecto ovíparo con antenas y cuatro alas llenas de colores brillantes",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fdf4ff"/><circle cx="68" cy="80" r="34" fill="#ec4899"/><circle cx="132" cy="80" r="34" fill="#ec4899"/><circle cx="74" cy="128" r="24" fill="#a855f7"/><circle cx="126" cy="128" r="24" fill="#a855f7"/><rect x="95" y="62" width="10" height="82" rx="5" fill="#1e293b"/></svg>`
+  },
+  abeja: {
+    name: "ABEJA",
+    clue: "Insecto volador con rayas amarillas y negras que fabrica rica miel",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fefce8"/><ellipse cx="88" cy="70" rx="18" ry="26" fill="#bae6fd" opacity="0.8"/><ellipse cx="112" cy="70" rx="18" ry="26" fill="#bae6fd" opacity="0.8"/><ellipse cx="100" cy="110" rx="44" ry="30" fill="#facc15" stroke="#0f172a" stroke-width="3"/><line x1="85" y1="82" x2="85" y2="138" stroke="#0f172a" stroke-width="10"/></svg>`
+  },
+  canario: {
+    name: "CANARIO",
+    clue: "Pajarito cantor de color amarillo brillante con trinos muy alegres",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef9c3"/><ellipse cx="95" cy="118" rx="34" ry="24" fill="#facc15"/><circle cx="122" cy="86" r="18" fill="#fde047"/><polygon points="138,83 154,87 138,91" fill="#f97316"/><circle cx="126" cy="82" r="3.5" fill="#0f172a"/></svg>`
+  },
+  buitre: {
+    name: "BUITRE",
+    clue: "Gran ave planeadora de alas enormes que aprovecha las corrientes de aire",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffedd5"/><path d="M10 90 Q60 60 100 98 Q140 60 190 90 Q145 122 100 115 Q55 122 10 90 Z" fill="#451a03"/><ellipse cx="100" cy="118" rx="26" ry="32" fill="#78350f"/><circle cx="100" cy="80" r="16" fill="#fda4af"/><path d="M98 78 Q122 78 116 92 L98 86 Z" fill="#475569"/></svg>`
+  },
+  lechuza: {
+    name: "LECHUZA",
+    clue: "Ave nocturna de cara blanca en forma de corazón y vuelo silencioso",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1e1b4b"/><ellipse cx="100" cy="122" rx="38" ry="44" fill="#f8fafc"/><circle cx="100" cy="78" r="34" fill="#ffffff"/><path d="M76 74 Q100 58 124 74 Q118 98 100 104 Q82 98 76 74 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><circle cx="88" cy="78" r="5" fill="#0f172a"/><circle cx="112" cy="78" r="5" fill="#0f172a"/></svg>`
+  },
+  garza: {
+    name: "GARZA",
+    clue: "Ave zancuda esbelta de cuello largo que pesca en las orillas de los ríos",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><line x1="96" y1="122" x2="96" y2="185" stroke="#64748b" stroke-width="4"/><ellipse cx="100" cy="112" rx="34" ry="20" fill="#cbd5e1"/><path d="M76 104 Q56 62 78 44" stroke="#cbd5e1" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="82" cy="44" r="11" fill="#ffffff"/><polygon points="92,41 128,46 92,49" fill="#f59e0b"/></svg>`
+  },
+  cuervo: {
+    name: "CUERVO",
+    clue: "Ave muy inteligente de plumaje negro brillante y graznido fuerte",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e2e8f0"/><ellipse cx="95" cy="120" rx="40" ry="26" fill="#0f172a"/><circle cx="124" cy="84" r="19" fill="#0f172a"/><polygon points="140,80 166,86 140,92" fill="#334155"/><circle cx="128" cy="80" r="3.5" fill="#facc15"/></svg>`
+  },
+  jilguero: {
+    name: "JILGUERO",
+    clue: "Pajarito alegre con careta roja y franja amarilla brillante en sus alas",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfccb"/><ellipse cx="96" cy="120" rx="34" ry="24" fill="#a16207"/><ellipse cx="94" cy="120" rx="22" ry="10" fill="#facc15"/><circle cx="122" cy="86" r="17" fill="#ffffff"/><circle cx="128" cy="86" r="11" fill="#ef4444"/><polygon points="138,84 152,87 138,90" fill="#fde047"/></svg>`
+  },
+  avestruz: {
+    name: "AVESTRUZ",
+    clue: "El ave más grande y pesada del mundo, corre velozmente pero nunca vuela",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef3c7"/><line x1="92" y1="125" x2="88" y2="188" stroke="#fda4af" stroke-width="6"/><line x1="108" y1="125" x2="112" y2="188" stroke="#fda4af" stroke-width="6"/><ellipse cx="100" cy="110" rx="42" ry="30" fill="#1e293b"/><path d="M84 94 L84 36" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/><circle cx="84" cy="34" r="12" fill="#fda4af"/><polygon points="74,32 56,36 74,40" fill="#f59e0b"/></svg>`
+  }
+};
+
+function getAnimalDrawing(key) {
+  return ANIMALS[key] ? ANIMALS[key].svg : ANIMALS.ciguena.svg;
+}
+
+class Deck {
+  constructor(items) {
+    this.source = [...items];
+    this.bag = [];
+  }
+  next() {
+    if (this.bag.length === 0) {
+      this.bag = [...this.source];
+      for (let i = this.bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]];
+      }
+    }
+    return this.bag.pop();
+  }
+}
+
+// ============================================================================
+// ESTADO DEL AULA, RULETA Y ESTADÍSTICAS
+// ============================================================================
+const AULA_CLASS_LIST = [
+  "Lara Fernández", "Lara Vázquez", "Minerva", "Iván", "Manuel", "Juan", "Fabio",
+  "Luca O.", "Lucas F.", "Jara", "Sergio V.", "Sergio A.", "Samuel", "Paulo",
+  "Chachita", "Adriana", "Sofía", "Amina", "Abby", "María Ruiz", "María V.", "Aarón", "Lucía", "Yanzhi"
+];
+
+let customClassList = JSON.parse(localStorage.getItem("muelle_tinto_custom_list_v1")) || Array.from({ length: 25 }, (_, i) => `Nº ${i + 1}`);
+let activeRouletteMode = "aula";
+let CLASS_LIST = [...AULA_CLASS_LIST];
+
+let statsAula = JSON.parse(localStorage.getItem("muelle_tinto_v16")) || {};
+AULA_CLASS_LIST.forEach(n => { if (!statsAula[n]) statsAula[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+
+let statsCustom = JSON.parse(localStorage.getItem("muelle_tinto_custom_stats_v1")) || {};
+customClassList.forEach(n => { if (!statsCustom[n]) statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+
+let stats = statsAula;
+function saveCurrentStats() {
+  if (activeRouletteMode === "aula") {
+    localStorage.setItem("muelle_tinto_v16", JSON.stringify(statsAula));
+  } else {
+    localStorage.setItem("muelle_tinto_custom_stats_v1", JSON.stringify(statsCustom));
+    localStorage.setItem("muelle_tinto_custom_list_v1", JSON.stringify(customClassList));
+  }
+}
+
+function updateRemainingBadges() {
+  const aulaRem = AULA_CLASS_LIST.filter(n => !statsAula[n] || !statsAula[n].participated).length;
+  const custRem = customClassList.filter(n => !statsCustom[n] || !statsCustom[n].participated).length;
+  const e1 = document.getElementById("rem-count");
+  const e2 = document.getElementById("rem-count-custom");
+  if (e1) e1.innerText = aulaRem;
+  if (e2) e2.innerText = custRem;
+}
+
+let activeStudent = "Iván";
+window.isGamePaused = false;
+let pendingGameId = 1;
+let lastSelectedSeconds = 60;
+let activeLoopId = null;
+
+let gameTimerInterval = null;
+let timeRemaining = 0;
+let currentHitsInGame = 0;
+let currentTotalInGame = 0;
+
+function recordResult(hit) {
+  currentTotalInGame++;
+  if (hit) currentHitsInGame++;
+  if (!stats[activeStudent]) stats[activeStudent] = { turns: 1, hits: 0, total: 0, participated: true };
+  stats[activeStudent].total++;
+  if (hit) stats[activeStudent].hits++;
+  stats[activeStudent].participated = true;
+  saveCurrentStats();
+  updateRemainingBadges();
+}
+
+function playWelcomeSpeech() {
+  RealAudio.playBirdCall("canario");
+  speakSequential("¡Hola! Mi nombre es Iván Cañadilla Méndez. Bienvenidos a Juego Infantil 5 Años. Vamos a jugar con música real, sonidos de aves y un Comecocos de laberinto. ¿Jugamos?");
+}
+
+// ============================================================================
+// RULETA DE FERIA LUMINOSA CON LUCES Y CLAPPER DE MADERA REAL
+// ============================================================================
+let assignedGameFromWheel = null;
+let currentWheelAngle = 0;
+let startedFromRoulette = false;
+let wheelLightTick = 0;
+
+const sliceColors = [
+  "#ff4757", "#2ed573", "#ffa502", "#38bdf8", "#a855f7",
+  "#ff6b81", "#10b981", "#f59e0b", "#3b82f6", "#ec4899",
+  "#84cc16", "#6366f1", "#f97316", "#ef4444", "#14b8a6",
+  "#eab308", "#0ea5e9", "#c084fc", "#fb7185", "#22c55e",
+  "#facc15", "#60a5fa", "#f43f5e", "#84cc16"
+];
+
+function openRouletteModal(mode) {
+  if (mode) activeRouletteMode = mode;
+  if (activeRouletteMode === "aula") {
+    CLASS_LIST = [...AULA_CLASS_LIST];
+    stats = statsAula;
+    document.querySelector("#roulette-modal h2").innerText = "🎡 RULETA ESCOLAR DEL AULA (24 ALUMNOS)";
+    document.getElementById("custom-roster-editor").style.display = "none";
+  } else {
+    CLASS_LIST = [...customClassList];
+    stats = statsCustom;
+    document.querySelector("#roulette-modal h2").innerText = "🔢 RULETA OTRA CLASE (1 A 25)";
+    document.getElementById("custom-roster-editor").style.display = "flex";
+  }
+  document.getElementById("roulette-modal").classList.add("active");
+  document.getElementById("spin-btn").style.display = "inline-flex";
+  document.getElementById("wheel-go-btn").style.display = "none";
+  document.getElementById("wheel-retry-btn").style.display = "none";
+  document.getElementById("wheel-menu-btn").style.display = "inline-flex";
+  document.getElementById("wheel-winner-text").innerText = "¡Gira la ruleta de colores para elegir participante!";
+  drawWheelCanvas(currentWheelAngle);
+  renderStudentsSidebar();
+}
+
+function editCustomRoster() {
+  const currentText = customClassList.join(", ");
+  const input = prompt("Escribe hasta 25 nombres separados por comas (o deja vacío para usar números del 1 al 25):", currentText);
+  if (input !== null) {
+    const parts = input.split(",").map(s => s.trim()).filter(Boolean).slice(0, 25);
+    customClassList = parts.length > 0 ? parts : Array.from({ length: 25 }, (_, i) => `Nº ${i + 1}`);
+    statsCustom = {};
+    customClassList.forEach(n => { statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+    saveCurrentStats();
+    updateRemainingBadges();
+    openRouletteModal("custom");
+  }
+}
+
+function renderStudentsSidebar() {
+  const container = document.getElementById("students-sidebar-list");
+  if (!container) return;
+  container.innerHTML = "";
+  CLASS_LIST.forEach(name => {
+    const st = stats[name];
+    const isParticipated = st && st.participated;
+    const isSelected = name === activeStudent;
+    const div = document.createElement("div");
+    div.className = `student-badge-item ${isParticipated ? "participated" : ""} ${isSelected && isParticipated ? "active-gold" : ""}`;
+    div.innerHTML = `<span>${name}</span><span>${isParticipated ? "⚫" : "🌟"}</span>`;
+    container.appendChild(div);
+  });
+}
+
+function drawWheelCanvas(angleInRad = 0) {
+  const canvas = document.getElementById("wheelCanvas");
+  RealCanvasArt.drawCarnivalWheel(canvas, CLASS_LIST, stats, angleInRad, sliceColors, wheelLightTick);
+}
+
+function executeWheelSpin() {
+  const spinBtn = document.getElementById("spin-btn");
+  spinBtn.style.display = "none";
+
+  const available = CLASS_LIST.filter(n => !stats[n] || !stats[n].participated);
+  if (available.length === 0) {
+    alert("¡Todos los alumnos ya han participado! Pulsa 'Reanudar / Reiniciar Ruleta Completa' para empezar otra ronda.");
+    spinBtn.style.display = "inline-flex";
+    return;
+  }
+
+  const chosenName = available[Math.floor(Math.random() * available.length)];
+  const winnerIdx = CLASS_LIST.indexOf(chosenName);
+  const numSlices = CLASS_LIST.length;
+  const sliceAngle = (Math.PI * 2) / numSlices;
+
+  const baseTarget = (3 * Math.PI / 2) - (winnerIdx + 0.5) * sliceAngle;
+  const extraRotations = (Math.floor(Math.random() * 2) + 5) * (Math.PI * 2);
+  const startAngle = currentWheelAngle;
+  const finalAngle = startAngle + extraRotations + ((baseTarget - (startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
+
+  const duration = 4100;
+  const startTime = performance.now();
+  let lastTickSlice = -1;
+  const pointerEl = document.getElementById("wheel-pointer");
+
+  function animate(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / duration);
+    const easeOut = 1 - Math.pow(1 - progress, 3.2);
+    currentWheelAngle = startAngle + (finalAngle - startAngle) * easeOut;
+
+    const pointerAngle = (3 * Math.PI / 2 - currentWheelAngle) % (Math.PI * 2);
+    const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+    const currentSlice = Math.floor(normalized / sliceAngle);
+
+    if (currentSlice !== lastTickSlice) {
+      wheelLightTick++;
+      RealAudio.playRoulettePeg(1 - progress);
+      if (pointerEl) {
+        pointerEl.classList.add("kick");
+        setTimeout(() => pointerEl.classList.remove("kick"), 55);
+      }
+      lastTickSlice = currentSlice;
+    }
+
+    drawWheelCanvas(currentWheelAngle);
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      activeStudent = chosenName;
+      startedFromRoulette = true;
+      if (!stats[activeStudent]) stats[activeStudent] = { turns: 0, hits: 0, total: 0, participated: false };
+      stats[activeStudent].turns++;
+      stats[activeStudent].participated = true;
+      saveCurrentStats();
+      updateRemainingBadges();
+
+      document.getElementById("active-student-label").innerText = activeStudent;
+      renderStudentsSidebar();
+
+      assignedGameFromWheel = Math.floor(Math.random() * GAMES_INFO.length) + 1;
+      const gTitle = GAMES_INFO[assignedGameFromWheel - 1].title;
+
+      const announcementText = `¡Le toca a ${activeStudent}! Te toca jugar a ${gTitle}. ¿Jugamos?`;
+      document.getElementById("wheel-winner-text").innerHTML = `🌟 ¡Le toca a <span style="color:#fde047;">${activeStudent}</span>!<br><small style="font-size:1.08rem; color:#38bdf8;">Juego: ${gTitle}</small>`;
+
+      soundBell();
+      speakSequential(announcementText);
+
+      document.getElementById("wheel-go-btn").style.display = "inline-flex";
+      document.getElementById("wheel-retry-btn").style.display = "inline-flex";
+      document.getElementById("wheel-menu-btn").style.display = "inline-flex";
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function closeRouletteAndStart() {
+  document.getElementById("roulette-modal").classList.remove("active");
+  if (assignedGameFromWheel) {
+    startedFromRoulette = true;
+    promptTimeAndOpen(assignedGameFromWheel);
+  }
+}
+
+function resetRoulettePool() {
+  if (confirm("¿Deseas reanudar la ruleta y permitir que todos los alumnos vuelvan a participar?")) {
+    CLASS_LIST.forEach(n => { if (stats[n]) stats[n].participated = false; });
+    saveCurrentStats();
+    updateRemainingBadges();
+    openRouletteModal();
+  }
+}
+
+// ============================================================================
+// PUENTE DE AUDIO, VOZ NATURAL CON AUTO-DUCKING Y CONFETI
+// ============================================================================
+function soundBell() { RealAudio.playVictoryChime(); }
+function soundExplosion() { RealAudio.playSoftError(); }
+function playRouletteTick() { RealAudio.playRoulettePeg(0.8); }
+function changeMusicStyle(style) { RealAudio.setStyle(style); }
+function startAmbienceIfNotActive() { RealAudio.startMusic(); }
+function toggleAmbience() { RealAudio.toggleMusic(); }
+
+let currentVoiceMode = "voz1";
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+function changeVoiceMode(mode) {
+  currentVoiceMode = mode;
+  const labels = {
+    voz1: "Voz uno activada.",
+    voz2: "Voz dos activada.",
+    voz3: "Voz tres activada."
+  };
+  speakSequential(labels[mode] || "Voz cambiada.");
+}
+
+let activeSpeechToken = 0;
+let currentGameSession = 0;
+let isGameEnded = false;
+
+function cancelAllSpeech() {
+  activeSpeechToken++;
+  RealAudio.setDucking(false);
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speakSequential(txt, callbackAfter) {
+  const myToken = ++activeSpeechToken;
+  const sessionAtStart = currentGameSession;
+  if (!("speechSynthesis" in window)) {
+    if (callbackAfter) {
+      setTimeout(() => {
+        if (myToken === activeSpeechToken && sessionAtStart === currentGameSession && !isGameEnded) callbackAfter();
+      }, 900);
+    }
+    return;
+  }
+  window.speechSynthesis.cancel();
+  RealAudio.setDucking(true);
+
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = "es-ES";
+  const voices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().includes("es"));
+  const naturalVoices = voices.filter(v => /natural|google|online|neural|premium|enhanced|monica|mónica|jorge|pablo|helena|laura|raul|raúl|carlos|alvaro|álvaro|diego|antonio|manuel|enrique/i.test(v.name));
+  const pool = naturalVoices.length > 0 ? naturalVoices : voices;
+
+  const maleVoice = pool.find(v => /jorge|pablo|raul|raúl|carlos|alvaro|álvaro|diego|antonio|manuel|enrique|tomas|tomás|mateo|male|hombre/i.test(v.name));
+  const clearVoices = pool.filter(v => !/jorge|pablo|raul|raúl|carlos|alvaro|álvaro|diego|antonio|manuel|enrique|tomas|tomás|mateo|male|hombre/i.test(v.name));
+  const baseNatural = clearVoices[0] || pool[0];
+
+  let chosenVoice = null;
+  if (currentVoiceMode === "voz1") {
+    chosenVoice = maleVoice || baseNatural;
+    u.pitch = maleVoice ? 0.96 : 0.78;
+    u.rate = 0.95;
+  } else if (currentVoiceMode === "voz2") {
+    chosenVoice = baseNatural;
+    u.pitch = 1.02;
+    u.rate = 0.96;
+  } else {
+    chosenVoice = clearVoices[1 % Math.max(1, clearVoices.length)] || baseNatural;
+    u.pitch = 1.24;
+    u.rate = 1.0;
+  }
+  if (chosenVoice) u.voice = chosenVoice;
+
+  let finished = false;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    if (myToken === activeSpeechToken) RealAudio.setDucking(false);
+    if (callbackAfter) {
+      setTimeout(() => {
+        if (myToken === activeSpeechToken && sessionAtStart === currentGameSession && !isGameEnded) callbackAfter();
+      }, 420);
+    }
+  };
+  u.onend = done;
+  u.onerror = done;
+  setTimeout(done, Math.max(2400, txt.length * 85));
+  window.speechSynthesis.speak(u);
+}
+
+window.burstConfetti = function burstConfetti() {
+  const c = document.getElementById("confettiCanvas");
+  const ctx = c.getContext("2d");
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+  const pieces = Array.from({ length: 85 }, () => ({
+    x: c.width / 2 + (Math.random() - 0.5) * 340,
+    y: c.height / 2 + (Math.random() - 0.5) * 140,
+    vx: (Math.random() - 0.5) * 14,
+    vy: (Math.random() - 0.85) * 13,
+    w: Math.random() * 10 + 5,
+    h: Math.random() * 6 + 4,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.25,
+    col: ["#f59e0b", "#10b981", "#38bdf8", "#ec4899", "#a855f7", "#fde047"][Math.floor(Math.random() * 6)]
+  }));
+  let frame = 0;
+  function step() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.col;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;
+      p.vx *= 0.99;
+      p.rot += p.vrot;
+    });
+    if (frame++ < 75) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  step();
+};
+
+// ============================================================================
+// FOTOS REALES DE WIKIPEDIA CON CACHÉ Y PRECARGA
+// ============================================================================
+const WIKI_ARTICLE_TITLES = {
+  ciguena: ["Ciconia ciconia", "White Stork"],
+  cisne: ["Cygnus olor", "Mute swan"],
+  pavoreal: ["Pavo cristatus", "Indian peafowl"],
+  colibri: ["Archilochus colubris", "Trochilidae", "Hummingbird"],
+  buho: ["Bubo bubo", "Eurasian eagle-owl"],
+  aguila: ["Aquila chrysaetos", "Golden eagle"],
+  halcon: ["Falco peregrinus", "Peregrine falcon"],
+  pato: ["Anas platyrhynchos", "Mallard"],
+  loro: ["Ara macao", "Scarlet macaw"],
+  tucan: ["Ramphastos toco", "Toco toucan", "Ramphastidae"],
+  flamenco: ["Phoenicopterus roseus", "Greater flamingo"],
+  gallina: ["Gallus gallus domesticus", "Chicken"],
+  paloma: ["Columba livia", "Rock dove"],
+  golondrina: ["Hirundo rustica", "Barn swallow"],
+  pelicano: ["Pelecanus onocrotalus", "Great white pelican"],
+  gaviota: ["Larus michahellis", "Yellow-legged gull"],
+  pinguino: ["Aptenodytes forsteri", "Emperor penguin"],
+  murcielago: ["Plecotus auritus", "Chiroptera", "Bat"],
+  canario: ["Serinus canaria", "Domestic canary"],
+  buitre: ["Gyps fulvus", "Griffon vulture"],
+  lechuza: ["Tyto alba", "Barn owl"],
+  garza: ["Ardea cinerea", "Grey heron"],
+  cuervo: ["Corvus corax", "Common raven"],
+  jilguero: ["Carduelis carduelis", "European goldfinch"],
+  perro: ["Canis familiaris", "Dog"],
+  gato: ["Felis silvestris catus", "Cat"],
+  caballo: ["Equus ferus caballus", "Horse"],
+  conejo: ["Oryctolagus cuniculus", "European rabbit"],
+  tortuga: ["Testudines", "Turtle"],
+  mariposa: ["Danaus plexippus", "Butterfly"],
+  abeja: ["Apis mellifera", "Western honey bee"],
+  avestruz: ["Struthio camelus", "Common ostrich"]
+};
+
+const WIKI_PHOTO_CACHE = {};
+
+async function loadRealWikiPhotoInto(imgId, animalKey) {
+  const imgEl = document.getElementById(imgId);
+  if (!imgEl) return;
+
+  if (WIKI_PHOTO_CACHE[animalKey]) {
+    imgEl.src = WIKI_PHOTO_CACHE[animalKey];
+    imgEl.style.display = "block";
+    const fb = document.getElementById(imgId + "-fallback");
+    if (fb) fb.style.display = "none";
+    return;
+  }
+
+  const titles = WIKI_ARTICLE_TITLES[animalKey] || [animalKey];
+  for (const lang of ["es", "en"]) {
+    for (const title of titles) {
+      try {
+        const apiUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&format=json&pithumbsize=600&origin=*`;
+        const resp = await fetch(apiUrl);
+        if (!resp.ok) continue;
+        const data = await resp.json();
+        const pages = data && data.query && data.query.pages;
+        if (!pages) continue;
+        const pageId = Object.keys(pages)[0];
+        const thumb = pages[pageId] && pages[pageId].thumbnail && pages[pageId].thumbnail.source;
+        if (thumb && !/\.svg|map|range|distribution|locator|status/i.test(thumb)) {
+          WIKI_PHOTO_CACHE[animalKey] = thumb;
+          const currentImg = document.getElementById(imgId);
+          if (currentImg) {
+            currentImg.src = thumb;
+            currentImg.style.display = "block";
+            const fb = document.getElementById(imgId + "-fallback");
+            if (fb) fb.style.display = "none";
+          }
+          return;
+        }
+      } catch (e) {}
+    }
+  }
+}
+
+function createRealCardThumbHTML(animalKey) {
+  const uid = "real-card-" + animalKey + "-" + Math.floor(Math.random() * 1000000);
+  setTimeout(() => loadRealWikiPhotoInto(uid, animalKey), 15);
+  return `
+    <img id="${uid}" alt="${animalKey}" style="width:100%; height:100%; object-fit:cover; display:none;" onerror="this.style.display='none'; var f=document.getElementById('${uid}-fallback'); if(f) f.style.display='flex';">
+    <div id="${uid}-fallback" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+      ${getAnimalDrawing(animalKey)}
+    </div>
+  `;
+}
+
+function createRealPhotoContainerHTML(animalKey, widthPx = 420, heightPx = 300) {
+  const uid = "real-photo-" + animalKey + "-" + Math.floor(Math.random() * 100000);
+  setTimeout(() => loadRealWikiPhotoInto(uid, animalKey), 15);
+  return `
+    <div style="width:min(92vw, ${widthPx}px); height:clamp(210px, 34dvh, ${heightPx}px); border-radius:24px; border:4px solid #f59e0b; overflow:hidden; box-shadow:0 0 26px rgba(245,158,11,0.42); background:#090d1e; position:relative; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:4px;">
+      <img id="${uid}" alt="${animalKey}" style="width:100%; height:100%; object-fit:contain; border-radius:18px; display:none;" onerror="this.style.display='none'; var f=document.getElementById('${uid}-fallback'); if(f) f.style.display='flex';">
+      <div id="${uid}-fallback" style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fde047; font-size:1rem; gap:8px;">
+        <div style="width:130px; height:130px;">${getAnimalDrawing(animalKey)}</div>
+        <span>📸 Cargando fotografía real...</span>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// CATÁLOGO DE LOS 12 JUEGOS
+// ============================================================================
+const GAMES_INFO = [
+  { id: 1, title: "1. El Búho Nocturno", sub: "Bosque vivo con luna, luciérnagas y vuelo real", animal: "buho", badge: "✨ REAL" },
+  { id: 2, title: "2. Comecocos del Colibrí", sub: "Laberinto real, túneles, polen y Súper-Flores", animal: "colibri", badge: "🔥 NUEVO" },
+  { id: 3, title: "3. Águila de las Sumas", sub: "Cielo alpino en paralaje con nubes 3D", animal: "aguila", badge: "✨ REAL" },
+  { id: 4, title: "4. Restas del Halcón", sub: "Aves que alzan el vuelo + 4 opciones", animal: "halcon" },
+  { id: 5, title: "5. Series de Aves", sub: "Patrones lógicos con fotos y sonidos reales", animal: "flamenco" },
+  { id: 6, title: "6. Buscador de Aves", sub: "15 misiones rotatorias con cantos de aves", animal: "murcielago" },
+  { id: 7, title: "7. Trivia de Superpoderes", sub: "Preguntas únicas de aves sin repetir", animal: "ciguena" },
+  { id: 8, title: "8. Detective: El Intruso", sub: "Encuentra qué animal no es ave voladora", animal: "pavoreal" },
+  { id: 9, title: "9. Taller de Sílabas", sub: "Forma nombres con marimba y lectura guiada", animal: "loro" },
+  { id: 10, title: "10. Foto Real y Palabra", sub: "Lectura global con fotografías reales", animal: "cisne" },
+  { id: 11, title: "11. Museo Real y Cantos", sub: "📸 Fotos reales + 🎵 escucha el canto de cada ave", animal: "tucan", badge: "🎵 SONIDO" },
+  { id: 12, title: "12. Caza de Nubes 360°", sub: "Vuelo libre táctil y teclado en el valle alpino", animal: "pato", badge: "✨ REAL" }
+];
+
+function renderMainMenu() {
+  const grid = document.getElementById("main-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  GAMES_INFO.forEach(g => {
+    const card = document.createElement("div");
+    card.className = "menu-card" + (g.badge ? " featured-card" : "");
+    card.onclick = () => {
+      RealAudio.init();
+      if (g.id === 11) {
+        pendingGameId = 11;
+        confirmStartGame(0);
+      } else {
+        promptTimeAndOpen(g.id);
+      }
+    };
+    card.innerHTML = `
+      ${g.badge ? `<span class="menu-badge">${g.badge}</span>` : ""}
+      <div class="art-thumb">${createRealCardThumbHTML(g.animal)}</div>
+      <h3 class="neon-title">${g.title}</h3>
+      <p>${g.sub}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function stopActiveLoops() {
+  if (activeLoopId) {
+    cancelAnimationFrame(activeLoopId);
+    activeLoopId = null;
+  }
+  if (gameTimerInterval) {
+    clearInterval(gameTimerInterval);
+    gameTimerInterval = null;
+  }
+  if (typeof clearArcadeInputs === "function") clearArcadeInputs();
+}
+
+function goHome() {
+  currentGameSession++;
+  isGameEnded = true;
+  cancelAllSpeech();
+  stopActiveLoops();
+  window.isGamePaused = false;
+  document.getElementById("pause-modal").classList.remove("active");
+  document.getElementById("time-modal").classList.remove("active");
+  document.getElementById("gameover-modal").classList.remove("active");
+  document.getElementById("timer-box").classList.remove("active");
+  document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-home").classList.add("active");
+}
+
+function togglePause() {
+  window.isGamePaused = !window.isGamePaused;
+  document.getElementById("pause-modal").classList.toggle("active", window.isGamePaused);
+}
+
+function promptTimeAndOpen(gameId) {
+  pendingGameId = gameId;
+  const gTitle = GAMES_INFO[gameId - 1].title;
+  document.getElementById("time-modal-title").innerText = `⏱️ ${gTitle}`;
+  document.getElementById("time-modal").classList.add("active");
+}
+
+function confirmStartGame(seconds) {
+  lastSelectedSeconds = seconds;
+  currentGameSession++;
+  isGameEnded = false;
+  cancelAllSpeech();
+  document.getElementById("time-modal").classList.remove("active");
+  startAmbienceIfNotActive();
+  stopActiveLoops();
+
+  currentHitsInGame = 0;
+  currentTotalInGame = 0;
+
+  if (seconds > 0) {
+    timeRemaining = seconds;
+    document.getElementById("timer-box").classList.add("active");
+    updateTimerDisplay();
+    gameTimerInterval = setInterval(() => {
+      if (!window.isGamePaused) {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+          clearInterval(gameTimerInterval);
+          triggerGameOverModal("⏰ ¡TIEMPO TERMINADO!");
+        }
+      }
+    }, 1000);
+  } else {
+    document.getElementById("timer-box").classList.remove("active");
+  }
+
+  document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-stage").classList.add("active");
+
+  if (pendingGameId === 1) startGame1();
+  if (pendingGameId === 2) startGame2();
+  if (pendingGameId === 3) startGame3();
+  if (pendingGameId === 4) startGame4();
+  if (pendingGameId === 5) startGame5();
+  if (pendingGameId === 6) startGame6();
+  if (pendingGameId === 7) startGame7();
+  if (pendingGameId === 8) startGame8();
+  if (pendingGameId === 9) startGame9();
+  if (pendingGameId === 10) startGame10();
+  if (pendingGameId === 11) startGame11();
+  if (pendingGameId === 12) startGame12();
+}
+
+function triggerGameOverModal(customTitle = "⏰ ¡TIEMPO TERMINADO!") {
+  if (isGameEnded) return;
+  isGameEnded = true;
+  currentGameSession++;
+  cancelAllSpeech();
+  stopActiveLoops();
+  RealAudio.stopMusic();
+
+  const pct = currentTotalInGame > 0 ? Math.round((currentHitsInGame / currentTotalInGame) * 100) : 100;
+  document.getElementById("gameover-title").innerText = customTitle;
+  document.getElementById("gameover-stats").innerHTML = `
+    <div style="font-size:1.15rem; color:#fde047; margin-bottom:6px; font-weight:700;">🏁 ¡Se acabó el juego!</div>
+    🌟 ¡Enhorabuena, <strong>${activeStudent}</strong>!<br>
+    🎯 Aciertos: ${currentHitsInGame} / ${currentTotalInGame}<br>
+    📈 Porcentaje de éxito: <span style="color:#34d399; font-weight:800;">${pct}%</span>
+  `;
+  const nextWheelBtn = document.getElementById("gameover-roulette-btn");
+  if (nextWheelBtn) nextWheelBtn.style.display = startedFromRoulette ? "inline-flex" : "none";
+  document.getElementById("gameover-modal").classList.add("active");
+
+  setTimeout(() => {
+    if (!document.getElementById("gameover-modal").classList.contains("active")) return;
+    soundBell();
+    speakSequential(`¡Se acabó el juego! Enhorabuena ${activeStudent}, has acabado con un ${pct} por ciento de aciertos.`);
+  }, 900);
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timeRemaining / 60)).padStart(2, "0");
+  const s = String(timeRemaining % 60).padStart(2, "0");
+  document.getElementById("timer-label").innerText = `${m}:${s}`;
+}
+
+function addExtraTime() {
+  timeRemaining += 30;
+  updateTimerDisplay();
+  RealAudio.playStepChime(3);
+}
+
+function showScores() {
+  stopActiveLoops();
+  document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-scores").classList.add("active");
+  const tbody = document.getElementById("scores-tbody");
+  tbody.innerHTML = "";
+  const sorted = [...CLASS_LIST].sort((a, b) => ((stats[b] && stats[b].hits) || 0) - ((stats[a] && stats[a].hits) || 0));
+  sorted.forEach((name, i) => {
+    const st = stats[name] || { turns: 0, hits: 0, total: 0 };
+    const pct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : 0;
+    tbody.innerHTML += `<tr>
+      <td>${i + 1}</td>
+      <td><strong>${name}</strong></td>
+      <td>${st.turns}</td>
+      <td style="color:#34d399; font-weight:700;">${st.hits}</td>
+      <td><strong>${pct}%</strong></td>
+    </tr>`;
+  });
+}
+
+function clearStats() {
+  if (confirm("¿Poner a cero todas las puntuaciones de la clase activa?")) {
+    CLASS_LIST.forEach(n => { stats[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+    saveCurrentStats();
+    updateRemainingBadges();
+    showScores();
+  }
+}
+
+// ============================================================================
+// JUEGO 4: RESTAS CON AVES QUE ALZAN EL VUELO (HALCÓN)
+// ============================================================================
+let restasLevel = "inicial";
+
+const restasDeckInicial = new Deck([
+  { a: 5, b: 2 }, { a: 4, b: 1 }, { a: 6, b: 2 }, { a: 5, b: 3 },
+  { a: 7, b: 3 }, { a: 6, b: 4 }, { a: 8, b: 3 }, { a: 7, b: 4 },
+  { a: 9, b: 5 }, { a: 10, b: 4 }, { a: 8, b: 5 }, { a: 10, b: 3 }
+]);
+const restasDeckAvanzado = new Deck([
+  { a: 14, b: 5 }, { a: 12, b: 4 }, { a: 15, b: 7 }, { a: 13, b: 6 },
+  { a: 16, b: 8 }, { a: 11, b: 5 }, { a: 14, b: 6 }, { a: 12, b: 7 },
+  { a: 15, b: 9 }, { a: 10, b: 4 }, { a: 13, b: 8 }, { a: 16, b: 7 }
+]);
+
+function startGame4() {
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">⚡ 4. Restas con Dibujos del Halcón — Elige Nivel</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-scores" onclick="RealAudio.playBirdCall('halcon')">🔊 Halcón</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <p style="font-size:1.3rem; color:#fde047; text-align:center; margin-bottom:15px;">Selecciona el nivel para las restas:</p>
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin:auto;">
+      <button class="btn-pill btn-scores" style="font-size:1.35rem; padding:18px 32px;" onclick="initRestasLevel('inicial')">🟢 Nivel Inicial (De 10 para abajo)</button>
+      <button class="btn-pill btn-menu" style="font-size:1.35rem; padding:18px 32px;" onclick="initRestasLevel('avanzado')">🔴 Nivel Avanzado (De 20 para abajo)</button>
+    </div>
+  `;
+  RealAudio.playBirdCall("halcon");
+  speakSequential("Elige el nivel para las restas con dibujos: inicial o avanzado.");
+}
+
+function initRestasLevel(lvl) {
+  restasLevel = lvl;
+  runRestasGameRound();
+}
+
+function runRestasGameRound() {
+  const problem = (restasLevel === "inicial") ? restasDeckInicial.next() : restasDeckAvanzado.next();
+  const { a, b } = problem;
+  const ans = a - b;
+
+  // Visual birds: "ans" stay happily perched, "b" fly away with animation!
+  let birdsHTML = "";
+  for (let i = 0; i < ans; i++) {
+    birdsHTML += `<span class="bird-stay" style="animation-delay:${(i * 0.14).toFixed(2)}s;">🐦</span>`;
+  }
+  for (let i = 0; i < b; i++) {
+    birdsHTML += `<span class="bird-fly-away" style="animation-delay:${(0.4 + i * 0.14).toFixed(2)}s;">🕊️</span>`;
+  }
+
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">⚡ 4. Restas del Halcón (${restasLevel.toUpperCase()})</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-scores" onclick="speakSequential('Cuánto es ${a} menos ${b}')">🔊 Repetir</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div style="background:rgba(15,23,42,0.9); border:3px solid #38bdf8; padding:14px 24px; border-radius:20px; display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:8px; width:100%; max-width:780px;">
+      <span style="font-family:'Righteous'; font-size:2.4rem; color:#fde047;">${a} − ${b} = ¿ ?</span>
+      <div style="font-size:2rem; display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:center; min-height:54px;">
+        ${birdsHTML}
+      </div>
+      <small style="color:#93c5fd; font-size:0.95rem;">Había <strong>${a}</strong> pajaritos y <strong>${b}</strong> alzaron el vuelo... ¿cuántos quedan?</small>
+    </div>
+    <div class="word-grid" id="restas-opts-grid" style="grid-template-columns: repeat(2, 1fr); max-width:650px;"></div>
+  `;
+  RealAudio.playWingFlap(1.1);
+  speakSequential(`Había ${a} pajaritos y se fueron volando ${b}. Cuánto es ${a} menos ${b}`);
+
+  const optsSet = new Set([ans]);
+  while (optsSet.size < 4) {
+    const diff = Math.floor(Math.random() * 5) - 2;
+    optsSet.add(Math.max(0, ans + (diff === 0 ? 1 : diff)));
+  }
+  const shuffledOpts = Array.from(optsSet).sort(() => Math.random() - 0.5);
+
+  const grid = document.getElementById("restas-opts-grid");
+  let solved = false;
+  shuffledOpts.forEach(num => {
+    const btn = document.createElement("button");
+    btn.className = "word-btn";
+    btn.style.fontSize = "2.1rem";
+    btn.innerText = num;
+    btn.onclick = () => {
+      if (solved) return;
+      if (num === ans) {
+        solved = true;
+        btn.classList.add("correct");
+        recordResult(true);
+        soundBell();
+        speakSequential(`¡Correcto! ${a} menos ${b} son ${ans}`, () => {
+          if (document.getElementById("restas-opts-grid")) runRestasGameRound();
+        });
+      } else {
+        recordResult(false);
+        btn.classList.add("wrong");
+        RealAudio.playSoftError();
+        speakSequential(retryMessagesDeck.next());
+        setTimeout(() => btn.classList.remove("wrong"), 450);
+      }
+    };
+    grid.appendChild(btn);
+  });
+}
+
+// ============================================================================
+// JUEGO 5: SERIES DE AVES VOLADORAS
+// ============================================================================
+const seriesDeck = new Deck([
+  { seq: ["buho", "colibri", "ciguena", "buho", "colibri"], ans: "ciguena", opts: ["ciguena", "buho", "colibri"] },
+  { seq: ["loro", "tucan", "flamenco", "loro", "tucan"], ans: "flamenco", opts: ["flamenco", "loro", "tucan"] },
+  { seq: ["cisne", "cisne", "pato", "pato", "cisne"], ans: "cisne", opts: ["cisne", "pato", "gallina"] },
+  { seq: ["flamenco", "flamenco", "cisne", "flamenco", "flamenco"], ans: "cisne", opts: ["cisne", "flamenco", "buho"] },
+  { seq: ["ciguena", "buho", "ciguena", "loro", "ciguena"], ans: "buho", opts: ["buho", "ciguena", "loro"] },
+  { seq: ["aguila", "halcon", "aguila", "halcon", "aguila"], ans: "halcon", opts: ["halcon", "aguila", "buho"] },
+  { seq: ["pato", "gaviota", "pelicano", "pato", "gaviota"], ans: "pelicano", opts: ["pelicano", "pato", "cisne"] },
+  { seq: ["golondrina", "colibri", "golondrina", "colibri", "golondrina"], ans: "colibri", opts: ["colibri", "golondrina", "tucan"] },
+  { seq: ["canario", "jilguero", "canario", "jilguero", "canario"], ans: "jilguero", opts: ["jilguero", "canario", "cuervo"] },
+  { seq: ["lechuza", "buho", "lechuza", "buho", "lechuza"], ans: "buho", opts: ["buho", "lechuza", "aguila"] },
+  { seq: ["garza", "flamenco", "cisne", "garza", "flamenco"], ans: "cisne", opts: ["cisne", "garza", "flamenco"] },
+  { seq: ["buitre", "aguila", "halcon", "buitre", "aguila"], ans: "halcon", opts: ["halcon", "buitre", "aguila"] }
+]);
+
+function startGame5() {
+  const item = seriesDeck.next();
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">🪢 5. Reto de Series de Aves Voladoras</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <p style="font-size:1.25rem; color:#fde047; margin-bottom:8px;">¡Fíjate en el orden! ¿Qué ave continúa la serie?</p>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; margin-bottom:12px;">
+      ${item.seq.map(k => `<div class="drawing-frame" style="width:112px; height:112px;">${createRealCardThumbHTML(k)}</div>`).join("")}
+      <div id="series-target-slot" class="syl-slot" style="width:112px; height:112px;">❓</div>
+    </div>
+    <div class="cards-row" id="series-opts"></div>
+  `;
+  speakSequential("Fíjate muy bien en el orden de las aves. ¿Qué animal continúa la serie lógica?");
+
+  const row = document.getElementById("series-opts");
+  let solved = false;
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const c = document.createElement("div");
+    c.className = "animal-card";
+    c.innerHTML = `<div class="drawing-frame" style="width:140px; height:140px;">${createRealCardThumbHTML(k)}</div><div class="animal-name">${ANIMALS[k].name}</div>`;
+    c.onclick = () => {
+      if (solved) return;
+      if (k === item.ans) {
+        solved = true;
+        c.classList.add("correct");
+        const slot = document.getElementById("series-target-slot");
+        if (slot) {
+          slot.classList.add("filled");
+          slot.innerHTML = `<div style="width:100%;height:100%;overflow:hidden;border-radius:12px;">${createRealCardThumbHTML(k)}</div>`;
+        }
+        recordResult(true);
+        RealAudio.playBirdCall(k);
+        soundBell();
+        speakSequential(`¡Estupendo! Sigue ${ANIMALS[k].name}`, () => {
+          if (document.getElementById("series-opts")) startGame5();
+        });
+      } else {
+        recordResult(false);
+        RealAudio.playSoftError();
+        c.classList.add("wrong");
+        setTimeout(() => c.classList.remove("wrong"), 450);
+      }
+    };
+    row.appendChild(c);
+  });
+}
+
+// ============================================================================
+// JUEGO 6: BUSCADOR DE AVES
+// ============================================================================
+const huntMissionsDeck = new Deck([
+  { target: "murcielago", title: "¡Encuentra y toca los 3 MURCIÉLAGOS!", fact: "¡El murciélago es el único mamífero volador y se orienta con el eco!" },
+  { target: "ciguena", title: "¡Encuentra y toca las 3 CIGÜEÑAS!", fact: "¡Las cigüeñas viajan miles de kilómetros en invierno buscando calor!" },
+  { target: "colibri", title: "¡Encuentra y toca los 3 COLIBRÍES!", fact: "¡El colibrí bate sus alas 80 veces por segundo y vuela hacia atrás!" },
+  { target: "buho", title: "¡Encuentra y toca los 3 BÚHOS!", fact: "¡El búho vuela en total silencio durante la noche!" },
+  { target: "flamenco", title: "¡Encuentra y toca los 3 FLAMENCOS!", fact: "¡Los flamencos se apoyan en una sola pata para descansar en las marismas!" },
+  { target: "loro", title: "¡Encuentra y toca los 3 LOROS!", fact: "¡Los loros son muy inteligentes y pueden imitar palabras humanas!" },
+  { target: "tucan", title: "¡Encuentra y toca los 3 TUCANES!", fact: "¡El pico del tucán es enorme pero muy ligero porque tiene aire dentro!" },
+  { target: "aguila", title: "¡Encuentra y toca las 3 ÁGUILAS!", fact: "¡El águila tiene una vista telescópica impresionante para ver desde el cielo!" },
+  { target: "halcon", title: "¡Encuentra y toca los 3 HALCONES!", fact: "¡El halcón peregrino es el animal más rápido de todo el planeta!" },
+  { target: "pato", title: "¡Encuentra y toca los 3 PATOS!", fact: "¡Los patos tienen plumas impermeables que nunca se mojan en el agua!" },
+  { target: "cisne", title: "¡Encuentra y toca los 3 CISNES!", fact: "¡El cisne nada con mucha elegancia doblando su largo cuello blanco!" },
+  { target: "pavoreal", title: "¡Encuentra y toca los 3 PAVOS REALES!", fact: "¡El pavo real abre su cola como un abanico gigante lleno de ojos de colores!" },
+  { target: "pelicano", title: "¡Encuentra y toca los 3 PELÍCANOS!", fact: "¡El pelícano tiene una bolsa elástica bajo su pico para pescar peces!" },
+  { target: "gaviota", title: "¡Encuentra y toca las 3 GAVIOTAS!", fact: "¡Las gaviotas planean aprovechando el viento de las costas y puertos!" },
+  { target: "golondrina", title: "¡Encuentra y toca las 3 GOLONDRINAS!", fact: "¡Las golondrinas hacen nidos de barro bajo los tejados en primavera!" }
+]);
+
+function startGame6() {
+  const mission = huntMissionsDeck.next();
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">🔎 6. Atención Rápida: ${mission.title}</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-scores" onclick="RealAudio.playBirdCall('${mission.target}')">🎵 Sonido</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div id="hunt-fact-box" style="background:rgba(59,7,100,0.88); border:2px solid #a855f7; padding:8px 18px; border-radius:14px; font-size:1.15rem; color:#fde047; margin-bottom:8px; text-align:center;">
+      Toca solamente donde esté: <strong>${ANIMALS[mission.target].name}</strong> — Encontrados: <strong id="hunt-progress">0 / 3</strong>
+    </div>
+    <div class="cards-row" id="hunt-grid" style="grid-template-columns: repeat(4, 1fr);"></div>
+  `;
+  speakSequential(`${mission.title}`);
+
+  const otherKeys = Object.keys(ANIMALS).filter(k => k !== mission.target).sort(() => Math.random() - 0.5).slice(0, 5);
+  const pool = [mission.target, mission.target, mission.target, ...otherKeys].sort(() => Math.random() - 0.5);
+  let found = 0;
+  const grid = document.getElementById("hunt-grid");
+  pool.forEach(k => {
+    const c = document.createElement("div");
+    c.className = "animal-card";
+    c.innerHTML = `<div class="drawing-frame" style="width:120px; height:120px;">${createRealCardThumbHTML(k)}</div><div class="animal-name" style="font-size:1.05rem;">${ANIMALS[k].name}</div>`;
+    c.onclick = () => {
+      if (c.dataset.done === "1") return;
+      if (k === mission.target) {
+        c.dataset.done = "1";
+        c.classList.add("correct");
+        c.style.opacity = "0.28";
+        found++;
+        recordResult(true);
+        RealAudio.playStepChime(found);
+        const prog = document.getElementById("hunt-progress");
+        if (prog) prog.innerText = `${found} / 3`;
+        if (found === 3) {
+          RealAudio.playBirdCall(mission.target);
+          soundBell();
+          document.getElementById("hunt-fact-box").innerText = `💡 DATO: ${mission.fact}`;
+          speakSequential(mission.fact, () => { if (document.getElementById("hunt-grid")) startGame6(); });
+        }
+      } else {
+        recordResult(false);
+        RealAudio.playSoftError();
+        c.classList.add("wrong");
+        setTimeout(() => c.classList.remove("wrong"), 400);
+      }
+    };
+    grid.appendChild(c);
+  });
+}
+
+// ============================================================================
+// JUEGO 7: GRAN TRIVIA DE SUPERPODERES
+// ============================================================================
+const triviaDeck = new Deck([
+  { q: "¿Qué aves hacen grandes viajes de miles de kilómetros en invierno buscando el calor?", ans: "ciguena", opts: ["gato", "gallina", "ciguena"], exp: "¡Exacto! La cigüeña viaja miles de kilómetros buscando lugares cálidos." },
+  { q: "¿Qué ave tiene el superpoder de volar hacia atrás y flotar como un helicóptero?", ans: "colibri", opts: ["colibri", "pato", "perro"], exp: "¡Muy bien! El colibrí vuela hacia atrás." },
+  { q: "¿Qué cazador nocturno tiene ojos grandes con mirada mágica para ver en la oscuridad?", ans: "buho", opts: ["buho", "caballo", "gallina"], exp: "¡Genial! El búho ve de noche perfectamente." },
+  { q: "¿Cuál es el animal volador más rápido del mundo cuando se lanza en picado?", ans: "halcon", opts: ["halcon", "conejo", "tortuga"], exp: "¡Impresionante! El halcón supera los 300 kilómetros por hora." },
+  { q: "¿Qué ave tiene un enorme pico naranja muy ligero para coger frutas en la selva?", ans: "tucan", opts: ["tucan", "paloma", "perro"], exp: "¡Correcto! El tucán usa su gran pico para alimentarse de frutas." },
+  { q: "¿Qué ave de las marismas tiene plumas rosas y patas larguísimas?", ans: "flamenco", opts: ["flamenco", "buho", "aguila"], exp: "¡Fantástico! El flamenco vive en lagunas y marismas." },
+  { q: "¿Qué ave tiene una gran bolsa debajo del pico para pescar peces en el mar?", ans: "pelicano", opts: ["pelicano", "gato", "loro"], exp: "¡Muy bien! El pelícano guarda peces en su bolsa elástica." },
+  { q: "¿Qué ave abre su cola como un abanico gigante lleno de plumas brillantes?", ans: "pavoreal", opts: ["pavoreal", "pato", "gallina"], exp: "¡Genial! El pavo real presume de su cola de colores." },
+  { q: "¿Qué ave nocturna tiene una cara blanca en forma de corazón muy bonita?", ans: "lechuza", opts: ["lechuza", "cuervo", "pato"], exp: "¡Exacto! La lechuza blanca tiene la cara en forma de corazón." },
+  { q: "¿Qué pajarito amarillo canta melodías súper alegres desde las ramas?", ans: "canario", opts: ["canario", "buitre", "pinguino"], exp: "¡Muy bien! El canario amarillo es famoso por su canto." },
+  { q: "¿Qué ave zancuda espera muy quieta en la orilla del río para pescar?", ans: "garza", opts: ["garza", "gallina", "loro"], exp: "¡Genial! La garza pesca con su pico largo y afilado." },
+  { q: "¿Qué ave de plumaje negro brillante es una de las más listas del bosque?", ans: "cuervo", opts: ["cuervo", "cisne", "flamenco"], exp: "¡Correcto! El cuervo es muy inteligente y sabe resolver problemas." },
+  { q: "¿Qué pajarito cantor tiene la carita roja y una banda amarilla en las alas?", ans: "jilguero", opts: ["jilguero", "pelicano", "buho"], exp: "¡Fantástico! El jilguero tiene unos colores preciosos." },
+  { q: "¿Qué gran ave planeadora abre sus enormes alas para volar sin cansarse?", ans: "buitre", opts: ["buitre", "colibri", "canario"], exp: "¡Excelente! El buitre aprovecha las corrientes de aire caliente." }
+]);
+
+function startGame7() {
+  const item = triviaDeck.next();
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">🏆 7. Gran Trivia de Superpoderes</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-rep-7" class="btn-pill btn-scores">🔊 Repetir</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <h3 style="font-size:1.55rem; color:#fde047; text-align:center; max-width:950px; margin: 6px 0 10px;">${item.q}</h3>
+    <div class="cards-row" id="trivia-cards"></div>
+  `;
+  document.getElementById("btn-rep-7").onclick = () => speakSequential(item.q);
+  speakSequential(item.q);
+
+  const container = document.getElementById("trivia-cards");
+  let answered = false;
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const card = document.createElement("div");
+    card.className = "animal-card";
+    card.innerHTML = `<div class="drawing-frame">${createRealCardThumbHTML(k)}</div><div class="animal-name">${ANIMALS[k].name}</div>`;
+    card.onclick = () => {
+      if (answered) return;
+      if (k === item.ans) {
+        answered = true;
+        card.classList.add("correct");
+        recordResult(true);
+        RealAudio.playBirdCall(k);
+        soundBell();
+        speakSequential(item.exp, () => { if (document.getElementById("trivia-cards")) startGame7(); });
+      } else {
+        recordResult(false);
+        RealAudio.playSoftError();
+        card.classList.add("wrong");
+        setTimeout(() => card.classList.remove("wrong"), 450);
+      }
+    };
+    container.appendChild(card);
+  });
+}
+
+// ============================================================================
+// JUEGO 8: EL DETECTIVE - ANIMAL INTRUSO
+// ============================================================================
+const intrusoDeck = new Deck([
+  { q: "¿Cuál es el INTRUSO porque tiene cuatro patas y nace de la barriga de su mamá?", ans: "caballo", opts: ["cisne", "ciguena", "pavoreal", "caballo"], exp: "¡Muy bien! El caballo es un mamífero terrestre." },
+  { q: "¿Cuál es el INTRUSO porque ladra y tiene el cuerpo cubierto de pelo?", ans: "perro", opts: ["colibri", "loro", "perro", "pato"], exp: "¡Bien visto! El perro tiene pelo en lugar de plumas." },
+  { q: "¿Cuál es el INTRUSO porque maúlla y camina siempre por el suelo?", ans: "gato", opts: ["ciguena", "buho", "gato", "aguila"], exp: "¡Exacto! El gato camina a cuatro patas." },
+  { q: "¿Cuál es el INTRUSO porque tiene orejas muy largas y da grandes saltos?", ans: "conejo", opts: ["conejo", "flamenco", "tucan", "paloma"], exp: "¡Genial! El conejo es un mamífero saltador." },
+  { q: "¿Cuál es el INTRUSO porque lleva un duro caparazón y camina muy despacio?", ans: "tortuga", opts: ["tortuga", "halcon", "golondrina", "loro"], exp: "¡Excelente! La tortuga es un reptil con caparazón." },
+  { q: "¿Cuál es el INTRUSO porque es un insecto pequeño que fabrica miel?", ans: "abeja", opts: ["abeja", "cisne", "gaviota", "pelicano"], exp: "¡Fantástico! La abeja es un insecto volador." },
+  { q: "¿Cuál es el INTRUSO porque es un insecto con antenas y cuatro alas de colores?", ans: "mariposa", opts: ["mariposa", "buho", "aguila", "halcon"], exp: "¡Muy bien! La mariposa es un insecto, mientras los demás son aves." },
+  { q: "¿Cuál es el INTRUSO porque es un mamífero peludo que duerme boca abajo en cuevas?", ans: "murcielago", opts: ["murcielago", "paloma", "golondrina", "gaviota"], exp: "¡Estupendo! El murciélago es un mamífero volador con pelo." },
+  { q: "¿Cuál es el INTRUSO porque nada en el hielo polar y es incapaz de volar por el cielo?", ans: "pinguino", opts: ["pinguino", "aguila", "ciguena", "colibri"], exp: "¡Correcto! El pingüino es un ave nadadora que nunca vuela." },
+  { q: "¿Cuál es el INTRUSO porque vive en la granja poniendo huevos y apenas levanta el vuelo?", ans: "gallina", opts: ["gallina", "halcon", "golondrina", "pelicano"], exp: "¡Bien hecho! La gallina es un ave de corral terrestre." },
+  { q: "¿Cuál es el INTRUSO porque galopa velozmente por el campo con sus pezuñas?", ans: "caballo", opts: ["caballo", "loro", "tucan", "flamenco"], exp: "¡Genial! El caballo corre por la tierra y carece de alas." },
+  { q: "¿Cuál es el INTRUSO porque tiene bigotes largos y caza ratones de día en casa?", ans: "gato", opts: ["gato", "pato", "cisne", "pavoreal"], exp: "¡Exacto! El gato es un felino doméstico." },
+  { q: "¿Cuál es el INTRUSO porque es un ave gigante que corre por la sabana y nunca vuela?", ans: "avestruz", opts: ["avestruz", "aguila", "halcon", "ciguena"], exp: "¡Muy bien! El avestruz es un ave corredora que nunca levanta el vuelo." },
+  { q: "¿Cuál es el INTRUSO porque es un mamífero con orejas caídas que ladra en el parque?", ans: "perro", opts: ["perro", "canario", "jilguero", "golondrina"], exp: "¡Correcto! El perro es un mamífero terrestre sin alas." },
+  { q: "¿Cuál es el INTRUSO porque es un reptil con caparazón verde que camina lento?", ans: "tortuga", opts: ["tortuga", "lechuza", "buho", "cuervo"], exp: "¡Excelente! La tortuga es un reptil y los demás son aves voladoras." },
+  { q: "¿Cuál es el INTRUSO porque es un insecto rayado que fabrica miel en la colmena?", ans: "abeja", opts: ["abeja", "garza", "flamenco", "pelicano"], exp: "¡Genial! La abeja es un insecto, mientras los demás son grandes aves." }
+]);
+
+function startGame8() {
+  const item = intrusoDeck.next();
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">🔍 8. El Detective: ¡Encuentra al Intruso!</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-rep-8" class="btn-pill btn-scores">🔊 Repetir</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <h3 style="font-size:1.5rem; color:#fde047; text-align:center; margin-bottom:10px;">${item.q}</h3>
+    <div class="cards-row" id="intruso-cards"></div>
+  `;
+  document.getElementById("btn-rep-8").onclick = () => speakSequential(item.q);
+  speakSequential(item.q);
+
+  const row = document.getElementById("intruso-cards");
+  let solved = false;
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const card = document.createElement("div");
+    card.className = "animal-card";
+    card.innerHTML = `<div class="drawing-frame">${createRealCardThumbHTML(k)}</div><div class="animal-name">${ANIMALS[k].name}</div>`;
+    card.onclick = () => {
+      if (solved) return;
+      if (k === item.ans) {
+        solved = true;
+        card.classList.add("correct");
+        recordResult(true);
+        soundBell();
+        speakSequential(item.exp, () => { if (document.getElementById("intruso-cards")) startGame8(); });
+      } else {
+        recordResult(false);
+        RealAudio.playSoftError();
+        card.classList.add("wrong");
+        setTimeout(() => card.classList.remove("wrong"), 450);
+      }
+    };
+    row.appendChild(card);
+  });
+}
+
+// ============================================================================
+// JUEGO 9: TALLER DE SÍLABAS
+// ============================================================================
+const sylDeck = new Deck([
+  { key: "pato", syls: ["PA", "TO"] },
+  { key: "loro", syls: ["LO", "RO"] },
+  { key: "buho", syls: ["BÚ", "HO"] },
+  { key: "cisne", syls: ["CIS", "NE"] },
+  { key: "tucan", syls: ["TU", "CÁN"] },
+  { key: "halcon", syls: ["HAL", "CÓN"] },
+  { key: "gallina", syls: ["GA", "LLI", "NA"] },
+  { key: "aguila", syls: ["Á", "GUI", "LA"] },
+  { key: "ciguena", syls: ["CI", "GÜE", "ÑA"] },
+  { key: "paloma", syls: ["PA", "LO", "MA"] },
+  { key: "colibri", syls: ["CO", "LI", "BRÍ"] },
+  { key: "flamenco", syls: ["FLA", "MEN", "CO"] },
+  { key: "gaviota", syls: ["GA", "VIO", "TA"] },
+  { key: "pinguino", syls: ["PIN", "GÜI", "NO"] },
+  { key: "pelicano", syls: ["PE", "LÍ", "CA", "NO"] },
+  { key: "golondrina", syls: ["GO", "LON", "DRI", "NA"] },
+  { key: "mariposa", syls: ["MA", "RI", "PO", "SA"] },
+  { key: "murcielago", syls: ["MUR", "CIÉ", "LA", "GO"] },
+  { key: "garza", syls: ["GAR", "ZA"] },
+  { key: "buitre", syls: ["BUI", "TRE"] },
+  { key: "cuervo", syls: ["CUER", "VO"] },
+  { key: "canario", syls: ["CA", "NA", "RIO"] },
+  { key: "lechuza", syls: ["LE", "CHU", "ZA"] },
+  { key: "jilguero", syls: ["JIL", "GUE", "RO"] },
+  { key: "pavoreal", syls: ["PA", "VO", "RE", "AL"] }
+]);
+
+function startGame9() {
+  const item = sylDeck.next();
+  const box = document.getElementById("stage-content");
+  let stepIdx = 0;
+  let completedWord = false;
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">📝 9. Taller de Sílabas</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-rep-9" class="btn-pill btn-scores">🔊 Palabra</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div class="drawing-frame" style="width:190px; height:190px;">${createRealCardThumbHTML(item.key)}</div>
+    <p style="color:#93c5fd; font-weight:700; margin-top:2px; text-align:center;">${ANIMALS[item.key].clue}</p>
+    <div class="slots-wrap" id="syl-slots">${item.syls.map(() => `<div class="syl-slot">_</div>`).join("")}</div>
+    <div class="syls-wrap" id="syl-tiles"></div>
+  `;
+  document.getElementById("btn-rep-9").onclick = () => speakSequential(`Forma la palabra de ${ANIMALS[item.key].name}`);
+  speakSequential(`Forma la palabra de ${ANIMALS[item.key].name}`);
+
+  const slots = document.getElementById("syl-slots").children;
+  const tilesBox = document.getElementById("syl-tiles");
+  [...item.syls].sort(() => Math.random() - 0.5).forEach(s => {
+    const t = document.createElement("button");
+    t.className = "syl-tile";
+    t.innerText = s;
+    t.onclick = () => {
+      if (completedWord) return;
+      if (s === item.syls[stepIdx]) {
+        slots[stepIdx].innerText = s;
+        slots[stepIdx].classList.add("filled");
+        t.style.visibility = "hidden";
+        RealAudio.playStepChime(stepIdx);
+        stepIdx++;
+        if (stepIdx === item.syls.length) {
+          completedWord = true;
+          recordResult(true);
+          RealAudio.playBirdCall(item.key);
+          soundBell();
+          speakSequential(`${s.toLowerCase()}... ¡Muy bien! ${ANIMALS[item.key].name}`, () => {
+            if (document.getElementById("syl-slots")) startGame9();
+          });
+        } else {
+          speakSequential(s.toLowerCase());
+        }
+      } else {
+        recordResult(false);
+        t.classList.remove("wrong");
+        void t.offsetWidth;
+        t.classList.add("wrong");
+        RealAudio.playSoftError();
+        setTimeout(() => t.classList.remove("wrong"), 650);
+      }
+    };
+    tilesBox.appendChild(t);
+  });
+}
+
+// ============================================================================
+// JUEGO 10: ASOCIACIÓN FOTO REAL Y PALABRA
+// ============================================================================
+const readDeck = new Deck([
+  { ans: "ciguena", opts: ["cisne", "ciguena", "caballo", "conejo"] },
+  { ans: "cisne", opts: ["cisne", "ciguena", "colibri", "caballo"] },
+  { ans: "pavoreal", opts: ["pavoreal", "paloma", "pato", "perro"] },
+  { ans: "pato", opts: ["pato", "perro", "paloma", "gato"] },
+  { ans: "loro", opts: ["loro", "tucan", "paloma", "gallina"] },
+  { ans: "tucan", opts: ["tucan", "loro", "buho", "colibri"] },
+  { ans: "buho", opts: ["buho", "aguila", "halcon", "pato"] },
+  { ans: "aguila", opts: ["aguila", "halcon", "buho", "gaviota"] },
+  { ans: "halcon", opts: ["halcon", "aguila", "golondrina", "paloma"] },
+  { ans: "colibri", opts: ["colibri", "mariposa", "abeja", "loro"] },
+  { ans: "flamenco", opts: ["flamenco", "ciguena", "cisne", "pelicano"] },
+  { ans: "gallina", opts: ["gallina", "paloma", "pato", "gaviota"] },
+  { ans: "paloma", opts: ["paloma", "gaviota", "golondrina", "cisne"] },
+  { ans: "golondrina", opts: ["golondrina", "colibri", "paloma", "halcon"] },
+  { ans: "pelicano", opts: ["pelicano", "gaviota", "cisne", "flamenco"] },
+  { ans: "gaviota", opts: ["gaviota", "pelicano", "paloma", "pato"] },
+  { ans: "pinguino", opts: ["pinguino", "pato", "cisne", "buho"] },
+  { ans: "murcielago", opts: ["murcielago", "buho", "halcon", "mariposa"] },
+  { ans: "canario", opts: ["canario", "jilguero", "loro", "paloma"] },
+  { ans: "buitre", opts: ["buitre", "aguila", "halcon", "cuervo"] },
+  { ans: "lechuza", opts: ["lechuza", "buho", "cisne", "paloma"] },
+  { ans: "garza", opts: ["garza", "ciguena", "flamenco", "pelicano"] },
+  { ans: "cuervo", opts: ["cuervo", "halcon", "buho", "golondrina"] },
+  { ans: "jilguero", opts: ["jilguero", "canario", "colibri", "loro"] }
+]);
+
+function startGame10() {
+  const item = readDeck.next();
+  const animalObj = ANIMALS[item.ans];
+  const box = document.getElementById("stage-content");
+  let locked = false;
+  const clueText = animalObj.clue;
+
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">📖 10. Asociación Foto Real y Palabra</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-read-clue-10" class="btn-pill btn-scores">🔊 Leer Definición</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    ${createRealPhotoContainerHTML(item.ans, 420, 290)}
+    <p style="font-size:1.2rem; color:#fde047; font-weight:700; margin: 6px 0 8px; text-align:center; max-width:940px; line-height:1.35;">${clueText}</p>
+    <div class="word-grid" id="read10-grid"></div>
+  `;
+
+  document.getElementById("btn-read-clue-10").onclick = () => speakSequential(`${clueText}. Toca su palabra.`);
+  setTimeout(() => {
+    if (document.getElementById("read10-grid")) speakSequential(`${clueText}. Toca su palabra.`);
+  }, 240);
+
+  const grid = document.getElementById("read10-grid");
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const w = ANIMALS[k].name;
+    const btn = document.createElement("button");
+    btn.className = "word-btn";
+    btn.innerHTML = `${w}<small>${w.toLowerCase()}</small>`;
+    btn.onclick = () => {
+      if (locked) return;
+      if (k === item.ans) {
+        locked = true;
+        btn.classList.add("correct");
+        recordResult(true);
+        RealAudio.playBirdCall(item.ans);
+        soundBell();
+        speakSequential(`¡Muy bien! Es ${w}`, () => {
+          if (document.getElementById("read10-grid")) startGame10();
+        });
+      } else {
+        recordResult(false);
+        RealAudio.playSoftError();
+        btn.classList.add("wrong");
+        speakSequential(retryMessagesDeck.next());
+        setTimeout(() => btn.classList.remove("wrong"), 450);
+      }
+    };
+    grid.appendChild(btn);
+  });
+}
+
+// ============================================================================
+// JUEGO 11: MUSEO REAL DE DATOS Y CANTOS DE AVES
+// ============================================================================
+const REAL_MUSEUM_ITEMS = [
+  { name: "BÚHO REAL", key: "buho", fact: "El búho real es una de las aves rapaces nocturnas más grandes del mundo. Sus ojos no pueden moverse dentro de la cuenca, por lo que para mirar a un lado necesita girar la cabeza entera ¡hasta 270 grados!" },
+  { name: "ÁGUILA REAL", key: "aguila", fact: "El águila real posee una supervista telescópica capaz de divisar una pequeña liebre a más de un kilómetro de altura mientras vuela planeando por las altas montañas." },
+  { name: "HALCÓN PEREGRINO", key: "halcon", fact: "El halcón peregrino es el animal más rápido de todo el planeta Tierra. Cuando se lanza en picado para cazar en el aire, puede superar los 300 kilómetros por hora." },
+  { name: "COLIBRÍ ESMERALDA", key: "colibri", fact: "El colibrí es tan diminuto que cabe en la palma de la mano. Es la única ave capaz de volar hacia atrás y sus alas se mueven tan rápido que parecen invisibles." },
+  { name: "CIGÜEÑA BLANCA", key: "ciguena", fact: "La cigüeña blanca es un ave migratoria que recorre desiertos y mares cada año volando desde Europa hasta África para pasar el invierno en lugares cálidos." },
+  { name: "LECHUZA COMÚN", key: "lechuza", fact: "La lechuza blanca tiene una cara en forma de corazón que funciona como una antena parabólica para recoger hasta el más mínimo sonido de un ratón en la oscuridad." },
+  { name: "PAVO REAL", key: "pavoreal", fact: "La espectacular cola en abanico del pavo real puede tener más de ciento cincuenta plumas largas decoradas con dibujos brillantes que parecen ojos." },
+  { name: "FLAMENCO ROSA", key: "flamenco", fact: "Los flamencos nacen con plumas de color gris o blanco y se vuelven de color rosa brillante gracias a los pequeños camarones y algas que comen en las marismas." },
+  { name: "TUCÁN TROPICAL", key: "tucan", fact: "Aunque su enorme pico parece muy pesado, por dentro es hueco y esponjoso como una pluma, lo que le permite alcanzar frutas en las ramas más finas sin perder el equilibrio." },
+  { name: "PELÍCANO BLANCO", key: "pelicano", fact: "El pelícano tiene una enorme bolsa elástica debajo de su largo pico que utiliza como una red de pesca para atrapar peces en el agua." },
+  { name: "GUACAMAYO ROJO (LORO)", key: "loro", fact: "Los guacamayos y loros son aves muy inteligentes y sociables que viven en bandadas en la selva y tienen un pico curvo muy fuerte para abrir nueces y semillas." },
+  { name: "CISNE BLANCO", key: "cisne", fact: "El cisne blanco es una de las aves voladoras más pesadas y elegantes; necesita correr sobre la superficie del agua batiendo sus grandes alas para poder despegar." }
+];
+
+let museumQueue = [];
+const museumTotalCount = REAL_MUSEUM_ITEMS.length;
+
+function initMuseumSession() {
+  museumQueue = [...REAL_MUSEUM_ITEMS];
+  for (let i = museumQueue.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [museumQueue[i], museumQueue[j]] = [museumQueue[j], museumQueue[i]];
+  }
+}
+
+function startGame11(isContinue = false) {
+  if (!isContinue || museumQueue.length === 0) {
+    if (isContinue && museumQueue.length === 0) {
+      soundBell();
+      triggerGameOverModal("📸 ¡MUSEO REAL COMPLETADO!");
+      return;
+    }
+    initMuseumSession();
+  }
+
+  const currentIdx = museumTotalCount - museumQueue.length + 1;
+  const item = museumQueue.pop();
+  const isLast = museumQueue.length === 0;
+  const pct = Math.round((currentIdx / museumTotalCount) * 100);
+
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title neon-title">📸 11. Museo Real de Aves (${currentIdx} / ${museumTotalCount})</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div style="width:100%; max-width:960px; height:8px; background:rgba(255,255,255,0.12); border-radius:99px; overflow:hidden; margin-bottom:8px;">
+      <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,#38bdf8,#fbbf24); border-radius:99px; transition:width 0.4s;"></div>
+    </div>
+    <div style="display:flex; gap:25px; align-items:center; flex-wrap:wrap; justify-content:center; max-width:1050px; margin:auto;">
+      ${createRealPhotoContainerHTML(item.key, 460, 340)}
+      <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:12px; text-align:left;">
+        <h2 class="neon-title" style="font-size:2rem; color:#fde047;">${item.name}</h2>
+        <p style="font-size:1.18rem; color:#e2e8f0; line-height:1.5; background:rgba(255,255,255,0.06); padding:14px; border-radius:18px; border:2px solid rgba(56,189,248,0.35);">
+          ${item.fact}
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="btn-museum-call" class="btn-pill btn-music" style="font-size:1.05rem; padding:10px 20px;">🎵 Escuchar Canto Real</button>
+          <button id="btn-museum-listen" class="btn-pill btn-scores" style="font-size:1.05rem; padding:10px 20px;">🔊 Escuchar Dato</button>
+          <button class="btn-pill btn-roulette" style="font-size:1.05rem; padding:10px 22px;" onclick="recordResult(true); soundBell(); startGame11(true);">
+            ${isLast ? "🏁 Finalizar Museo Real" : "✨ Siguiente Ave Real"}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-museum-call").onclick = () => RealAudio.playBirdCall(item.key);
+  document.getElementById("btn-museum-listen").onclick = () => speakSequential(`${item.name}. ${item.fact}`);
+
+  RealAudio.playBirdCall(item.key);
+  setTimeout(() => {
+    if (document.getElementById("btn-museum-listen")) {
+      speakSequential(`Fotografía real de ${item.name}. ${item.fact}`);
+    }
+  }, 550);
+}
+
+function toggleFullScreenApp() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else if (document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+  const vSel = document.getElementById("voice-mode-select");
+  if (vSel) vSel.value = "voz1";
+  updateRemainingBadges();
+  renderMainMenu();
+});
+</script>
+<script src="games-arcade.js"></script>
+</body>
+</html>

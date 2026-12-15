@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </radialGradient>
+    <radialGradient id="body" cx="45%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#f59e0b" stroke-width="16"/>
+  <circle cx="382" cy="118" r="32" fill="#fef08a" opacity="0.9"/>
+  <circle cx="128" cy="126" r="6" fill="#fef08a"/>
+  <circle cx="164" cy="96" r="4" fill="#bae6fd"/>
+  <circle cx="330" cy="94" r="5" fill="#bae6fd"/>
+  <!-- Wings -->
+  <path d="M168 258 Q82 210 68 286 Q104 334 176 318 Z" fill="#78350f"/>
+  <path d="M344 258 Q430 210 444 286 Q408 334 336 318 Z" fill="#78350f"/>
+  <!-- Body -->
+  <ellipse cx="256" cy="305" rx="96" ry="112" fill="url(#body)"/>
+  <ellipse cx="256" cy="322" rx="60" ry="72" fill="#fde68a"/>
+  <!-- Ear tufts -->
+  <polygon points="170,170 142,108 212,150" fill="#78350f"/>
+  <polygon points="342,170 370,108 300,150" fill="#78350f"/>
+  <!-- Head -->
+  <circle cx="256" cy="200" r="88" fill="#b45309"/>
+  <circle cx="218" cy="196" r="40" fill="#fef3c7"/>
+  <circle cx="294" cy="196" r="40" fill="#fef3c7"/>
+  <!-- Glowing eyes -->
+  <circle cx="218" cy="196" r="31" fill="#facc15"/>
+  <circle cx="218" cy="196" r="15" fill="#0f172a"/>
+  <circle cx="211" cy="188" r="6" fill="#ffffff"/>
+  <circle cx="294" cy="196" r="31" fill="#facc15"/>
+  <circle cx="294" cy="196" r="15" fill="#0f172a"/>
+  <circle cx="287" cy="188" r="6" fill="#ffffff"/>
+  <!-- Beak -->
+  <polygon points="242,222 270,222 256,254" fill="#f97316"/>
+</svg>
