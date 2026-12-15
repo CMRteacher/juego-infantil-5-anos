@@ -1118,6 +1118,478 @@ const RealCanvasArt = (() => {
     ctx.restore();
   }
 
+  // ==========================================================================
+  // 10. LIVING BACKGROUND FLYING BIRDS (para el cielo animado del menú)
+  // ==========================================================================
+  function drawSkyFlyerBird(ctx, x, y, scale, palette, time, dir = 1) {
+    const flap = Math.sin(time * 9 + x * 0.02) * 16;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(dir * scale, scale);
+
+    // Back wing
+    ctx.fillStyle = palette.wingDark;
+    ctx.beginPath();
+    ctx.moveTo(-4, -2);
+    ctx.quadraticCurveTo(-14, -20 + flap * 0.7, 6, -16 + flap * 0.6);
+    ctx.closePath();
+    ctx.fill();
+
+    // Tail
+    ctx.fillStyle = palette.tail;
+    ctx.beginPath();
+    ctx.moveTo(-14, 0);
+    ctx.lineTo(-28, -6);
+    ctx.lineTo(-25, 2);
+    ctx.lineTo(-28, 7);
+    ctx.closePath();
+    ctx.fill();
+
+    // Body
+    ctx.fillStyle = palette.body;
+    ctx.beginPath();
+    ctx.ellipse(0, 1, 15, 7.5, -0.05, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Front wing
+    ctx.fillStyle = palette.wing;
+    ctx.beginPath();
+    ctx.moveTo(4, 0);
+    ctx.quadraticCurveTo(-8, -22 - flap, -22, -10 - flap * 0.85);
+    ctx.quadraticCurveTo(-10, 4, -6, 5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Head & Beak
+    ctx.fillStyle = palette.head;
+    ctx.beginPath();
+    ctx.arc(13, -3, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = palette.beak;
+    ctx.beginPath();
+    ctx.moveTo(18, -5);
+    ctx.lineTo(27, -2);
+    ctx.lineTo(18, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eye
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(15, -4, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ==========================================================================
+  // 11. MARIO/SONIC PLATFORMER ART (Juego 4: Super Aventura del Tucán y Colibrí)
+  // ==========================================================================
+  function drawAnimatedToucan(ctx, x, y, vx, vy, time, facingLeft, onGround, speedBoost = false, invuln = false) {
+    if (invuln && Math.floor(time * 16) % 2 === 0) return;
+    const speed = Math.abs(vx);
+    const runCycle = onGround && speed > 20 ? Math.sin(time * 18) : 0;
+    const wingBeat = onGround ? Math.sin(time * 6) * 4 : Math.sin(time * 28) * 18;
+
+    ctx.save();
+    ctx.translate(x, y);
+
+    if (speedBoost) {
+      const aura = ctx.createRadialGradient(0, 0, 6, 0, 0, 38);
+      aura.addColorStop(0, "rgba(253, 224, 71, 0.7)");
+      aura.addColorStop(0.6, "rgba(56, 189, 248, 0.35)");
+      aura.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, 38, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (facingLeft) ctx.scale(-1, 1);
+    const tilt = onGround ? Math.min(0.14, speed * 0.0004) : Math.max(-0.25, Math.min(0.25, vy * 0.00045));
+    ctx.rotate(tilt);
+
+    // Animated running orange feet
+    ctx.strokeStyle = "#f97316";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-4, 15); ctx.lineTo(-4 + runCycle * 10, 25);
+    ctx.moveTo(5, 15); ctx.lineTo(5 - runCycle * 10, 25);
+    ctx.stroke();
+
+    // Tail feathers
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.moveTo(-14, 6);
+    ctx.lineTo(-30, 12);
+    ctx.lineTo(-27, 2);
+    ctx.lineTo(-14, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath();
+    ctx.arc(-17, 10, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Glossy dark toucan body
+    const bGrad = ctx.createRadialGradient(-2, -4, 4, 0, 4, 24);
+    bGrad.addColorStop(0, "#334155");
+    bGrad.addColorStop(1, "#0f172a");
+    ctx.fillStyle = bGrad;
+    ctx.beginPath();
+    ctx.ellipse(-2, 4, 17, 15, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Articulated flapping wing
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.moveTo(-4, 2);
+    ctx.quadraticCurveTo(-18, -14 - wingBeat, -26, -2 - wingBeat * 0.8);
+    ctx.quadraticCurveTo(-16, 12, -4, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Head + bright yellow chest bib
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(8, -8, 12.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.ellipse(9, 1, 9.5, 11, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Giant iconic colorful Toucan Beak!
+    const beakGrad = ctx.createLinearGradient(14, -14, 42, -2);
+    beakGrad.addColorStop(0, "#fde047");
+    beakGrad.addColorStop(0.55, "#f97316");
+    beakGrad.addColorStop(1, "#dc2626");
+    ctx.fillStyle = beakGrad;
+    ctx.beginPath();
+    ctx.moveTo(15, -16);
+    ctx.quadraticCurveTo(42, -16, 41, -3);
+    ctx.quadraticCurveTo(28, -1, 15, -3);
+    ctx.closePath();
+    ctx.fill();
+    // Black tip dot
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(38, -6, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bright turquoise eye ring + cheerful eye
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.arc(11, -10, 4.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(12, -10, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(11.3, -11, 1, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawPlatformerBackdrop(ctx, w, h, camX, time, theme = "jungle") {
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    if (theme === "clouds") {
+      sky.addColorStop(0, "#0284c7");
+      sky.addColorStop(0.55, "#38bdf8");
+      sky.addColorStop(1, "#fef08a");
+    } else if (theme === "rainbow") {
+      sky.addColorStop(0, "#6366f1");
+      sky.addColorStop(0.5, "#38bdf8");
+      sky.addColorStop(1, "#fbcfe8");
+    } else {
+      sky.addColorStop(0, "#0ea5e9");
+      sky.addColorStop(0.6, "#67e8f9");
+      sky.addColorStop(1, "#dcfce7");
+    }
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // Warm sun
+    const sx = w - 120, sy = 70;
+    const sunG = ctx.createRadialGradient(sx, sy, 12, sx, sy, 115);
+    sunG.addColorStop(0, "rgba(254, 249, 195, 0.95)");
+    sunG.addColorStop(0.4, "rgba(253, 224, 71, 0.35)");
+    sunG.addColorStop(1, "rgba(253, 224, 71, 0)");
+    ctx.fillStyle = sunG;
+    ctx.beginPath(); ctx.arc(sx, sy, 115, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.arc(sx, sy, 28, 0, Math.PI * 2); ctx.fill();
+
+    // Giant rainbow arc in rainbow theme
+    if (theme === "rainbow") {
+      const cols = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#38bdf8", "#a855f7"];
+      cols.forEach((col, i) => {
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h + 40, 360 - i * 15, Math.PI, 0);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    // Parallax fluffy sky clouds
+    ctx.fillStyle = "rgba(255,255,255,0.68)";
+    for (let i = 0; i < 6; i++) {
+      const cx = ((i * 290 - camX * 0.14) % (w + 280) + (w + 280)) % (w + 280) - 140;
+      const cy = 54 + (i % 3) * 44;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 56, 19, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx - 24, cy - 8, 28, 15, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + 22, cy - 6, 30, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Parallax distant emerald hills / peaks
+    const hillShift = (camX * 0.3) % 480;
+    ctx.fillStyle = theme === "clouds" ? "rgba(186, 230, 253, 0.55)" : "rgba(16, 185, 129, 0.35)";
+    for (let r = -1; r < 4; r++) {
+      const bx = r * 480 - hillShift;
+      ctx.beginPath();
+      ctx.moveTo(bx, h);
+      ctx.quadraticCurveTo(bx + 120, h - 180, bx + 250, h - 85);
+      ctx.quadraticCurveTo(bx + 365, h - 210, bx + 480, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Distant lush jungle canopy ridge
+    if (theme !== "clouds") {
+      const canopyShift = (camX * 0.52) % 360;
+      ctx.fillStyle = "rgba(5, 150, 105, 0.38)";
+      for (let r = -1; r < 5; r++) {
+        const bx = r * 360 - canopyShift;
+        ctx.beginPath();
+        ctx.arc(bx + 60, h - 20, 75, Math.PI, 0);
+        ctx.arc(bx + 170, h - 14, 90, Math.PI, 0);
+        ctx.arc(bx + 290, h - 22, 78, Math.PI, 0);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawGrassPlatform(ctx, x, y, w, h, isCloud = false) {
+    ctx.save();
+    if (isCloud) {
+      // Fluffy floating cloud island!
+      const grad = ctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(1, "#bae6fd");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 18);
+      ctx.fill();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    } else {
+      // Rich earthy Mario-style soil block + lush green grass top!
+      const soil = ctx.createLinearGradient(x, y, x, y + h);
+      soil.addColorStop(0, "#b45309");
+      soil.addColorStop(1, "#78350f");
+      ctx.fillStyle = soil;
+      ctx.beginPath();
+      ctx.roundRect(x, y + 6, w, h - 6, [6, 6, 14, 14]);
+      ctx.fill();
+
+      // Subtle stone pebbles in soil
+      ctx.fillStyle = "rgba(254, 243, 199, 0.14)";
+      for (let px = x + 16; px < x + w - 16; px += 38) {
+        ctx.beginPath();
+        ctx.ellipse(px, y + Math.min(h - 10, 26), 8, 5, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Bright lush grass cap
+      const grass = ctx.createLinearGradient(x, y, x, y + 18);
+      grass.addColorStop(0, "#4ade80");
+      grass.addColorStop(1, "#16a34a");
+      ctx.fillStyle = grass;
+      ctx.beginPath();
+      ctx.roundRect(x - 2, y, w + 4, 16, 10);
+      ctx.fill();
+      ctx.strokeStyle = "#14532d";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBouncyMushroom(ctx, x, y, bounceAnim = 0) {
+    const sq = 1 + Math.sin(bounceAnim * Math.PI) * 0.28;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sq, 2 - sq);
+    // Stem
+    ctx.fillStyle = "#fef3c7";
+    ctx.beginPath();
+    ctx.roundRect(-11, -16, 22, 20, 6);
+    ctx.fill();
+    // Red spotted bouncy cap
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath();
+    ctx.ellipse(0, -18, 28, 15, 0, Math.PI, 0, false);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#991b1b";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // White polka dots
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(-12, -24, 4.5, 0, Math.PI * 2);
+    ctx.arc(0, -28, 5, 0, Math.PI * 2);
+    ctx.arc(13, -23, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMysteryBlock(ctx, x, y, hit = false, bump = 0, time = 0) {
+    const yOff = -Math.sin(bump * Math.PI) * 14;
+    ctx.save();
+    ctx.translate(x, y + yOff);
+    const grad = ctx.createLinearGradient(0, 0, 0, 44);
+    if (hit) {
+      grad.addColorStop(0, "#94a3b8");
+      grad.addColorStop(1, "#64748b");
+    } else {
+      grad.addColorStop(0, "#fde047");
+      grad.addColorStop(1, "#d97706");
+    }
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 44, 44, 10);
+    ctx.fill();
+    ctx.strokeStyle = hit ? "#475569" : "#fffbeb";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    if (!hit) {
+      const pulse = 1 + Math.sin(time * 5) * 0.08;
+      ctx.save();
+      ctx.translate(22, 23);
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px 'Righteous', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.strokeStyle = "#92400e";
+      ctx.lineWidth = 4;
+      ctx.strokeText("?", 0, 0);
+      ctx.fillText("?", 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawSpeedRing(ctx, x, y, time, used = false) {
+    if (used) return;
+    const scaleX = 0.45 + Math.abs(Math.cos(time * 4.5)) * 0.55;
+    ctx.save();
+    ctx.translate(x, y);
+    const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 34);
+    glow.addColorStop(0, "rgba(253,224,71,0.5)");
+    glow.addColorStop(1, "rgba(253,224,71,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill();
+
+    ctx.scale(scaleX, 1);
+    ctx.strokeStyle = "#fde047";
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 17, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBeetleEnemy(ctx, x, y, dir, time) {
+    const leg = Math.sin(time * 16) * 3;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(dir >= 0 ? 1 : -1, 1);
+    // Cute purple-red shell
+    ctx.fillStyle = "#9333ea";
+    ctx.beginPath();
+    ctx.arc(0, 2, 17, Math.PI, 0, false);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    // Little eyes
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(9, -3, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath(); ctx.arc(10.5, -3, 2, 0, Math.PI * 2); ctx.fill();
+    // Tiny walking feet
+    ctx.strokeStyle = "#fef08a";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-7, 2); ctx.lineTo(-7 + leg, 9);
+    ctx.moveTo(6, 2); ctx.lineTo(6 - leg, 9);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRainbowNestGoal(ctx, x, y, time) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Tall golden flagpole
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(-4, -145, 8, 145);
+    // Star finial
+    ctx.fillStyle = "#fde047";
+    drawStarPath(ctx, 0, -155, 5, 16, 7);
+    ctx.fill();
+    // Waving rainbow flag
+    const wave = Math.sin(time * 6) * 6;
+    const fGrad = ctx.createLinearGradient(4, -138, 72, -100);
+    fGrad.addColorStop(0, "#ef4444");
+    fGrad.addColorStop(0.35, "#facc15");
+    fGrad.addColorStop(0.7, "#10b981");
+    fGrad.addColorStop(1, "#38bdf8");
+    ctx.fillStyle = fGrad;
+    ctx.beginPath();
+    ctx.moveTo(4, -140);
+    ctx.quadraticCurveTo(38, -146 + wave, 74, -132 + wave);
+    ctx.lineTo(74, -96 + wave);
+    ctx.quadraticCurveTo(38, -108 + wave, 4, -100);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cozy golden bird nest at base!
+    ctx.fillStyle = "#92400e";
+    ctx.beginPath();
+    ctx.ellipse(0, -6, 42, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // Cute golden eggs inside nest
+    ctx.fillStyle = "#fef9c3";
+    ctx.beginPath(); ctx.ellipse(-12, -13, 8, 11, -0.15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(10, -13, 8, 11, 0.15, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
   return {
     createParticleSystem,
     drawAnimatedOwl,
@@ -1130,6 +1602,15 @@ const RealCanvasArt = (() => {
     drawMoonlitForestBg,
     drawForestObstacle,
     drawAlpineSkyBg,
-    drawCarnivalWheel
+    drawCarnivalWheel,
+    drawSkyFlyerBird,
+    drawAnimatedToucan,
+    drawPlatformerBackdrop,
+    drawGrassPlatform,
+    drawBouncyMushroom,
+    drawMysteryBlock,
+    drawSpeedRing,
+    drawBeetleEnemy,
+    drawRainbowNestGoal
   };
 })();

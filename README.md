@@ -1,23 +1,16 @@
-# 🦅 Juego Infantil 5 Años — Exploradores del Cielo (Edición Real)
+# 🦅 Infantil 5 Años — Exploradores del Cielo
 
-Suite educativa interactiva (PWA) de **12 juegos sobre aves voladoras** pensada para **Educación Infantil (5 años)**, Pizarra Digital Interactiva (PDI), tablet y ordenador.
+Suite educativa interactiva (PWA) de **12 juegos sobre aves** pensada para **Educación Infantil (5 años)**, Pizarra Digital Interactiva (PDI), tablet y familias.
 
-## ✨ Mejoras de esta Edición Real
+🎮 **Jugar online:** https://cmrteacher.github.io/juego-infantil-5-anos/
 
-- **🎵 Música realista multi-instrumento (`audio.js`)**: Motor de audio Web Audio con secuenciador sin saltos, reverberación de sala, compresor maestro y *auto-ducking* (baja automáticamente la música cuando habla el narrador):
-  - *Aventura Orquestal*: trompa francesa, cuerdas, arpa y timbales.
-  - *Bosque Vivo*: flauta de bosque, arpa acústica y trinos suaves de pájaros.
-  - *Marimba Arcade*: marimba de madera, piano y percusión ligera.
-  - *Piano Acústico*: arpegios cálidos con armónicos naturales.
-- **🐦 Sonidos reales y cantos de aves**: Ulular de búho, grito de águila/halcón, zumbido de colibrí, crotoreo de cigüeña, cantos de aves en el Museo Real, aleteos de plumas, mordiscos del Comecocos y clics de madera en la ruleta.
-- **🎮 Comecocos del Colibrí renovado (`games-arcade.js`)**: Laberinto tropical real con 3 mapas rotatorios, túneles laterales, bolitas de polen, 6 flores exóticas, **2 Súper-Flores doradas (Power-Up)** que vuelven azules y asustados a los perseguidores para poder ahuyentarlos, 3 vidas ❤️❤️❤️ y giro asistido suave para niños de 5 años.
-- **🕹️ Movimiento fluido a 60/120 fps (`canvas-art.js`)**: Aves dibujadas y animadas en Canvas (aleteo dinámico, inclinación en curvas, ojos que siguen al objetivo, estelas de plumas y partículas), paisajes nocturnos con luna y luciérnagas y montañas alpinas con paralaje. Compatible con **táctil/arrastre, cruceta continua y teclado (flechas / WASD)**.
-- **🎡 Ruleta Escolar de Feria**: Luces perimetrales animadas, clavijas doradas y puntero con rebote físico + gestión de turnos del aula (24 alumnos o lista personalizada 1–25).
+## ✨ Novedades principales
 
-## 📁 Estructura del proyecto
-
-- `index.html` — Interfaz, menú principal, ruleta, puntuaciones y juegos 4 al 11.
-- `audio.js` — Motor de música multi-instrumento, reverb y efectos de sonido/cantos reales.
-- `canvas-art.js` — Renderizado animado en Canvas 2D (aves articuladas, escenarios con paralaje, nubes 3D y partículas).
-- `games-arcade.js` — Juegos de acción con física *delta-time* (Búho Nocturno, Comecocos del Colibrí, Águila de las Sumas y Caza de Nubes 360°).
-- `manifest.json`, `sw.js`, `icon.svg` — Soporte PWA instalable y modo offline.
+- **🌈 Ambiente vivo y letras en 3D**: Fondo luminoso de cielo con nubes suaves y **aves animadas que cruzan volando de vez en cuando**, títulos principales con movimiento 3D y banner de **«💡 ¿Sabías qué?»** con curiosidades animales y botón **¡A jugar!**.
+- **🏃‍♂️ Nuevo Juego Tipo Mario / Sonic (`4. Super Aventura del Tucán y el Colibrí`)**: Plataformas laterales con 3 mundos, elección de protagonista (Tucán o Colibrí), doble salto con aleteo suave, setas trampolín, bloques `?` sorpresa, anillos turbo, frutas/néctar y nido arcoíris final.
+- **➕➖ Matemáticas reunificadas y visuales (`3. Sumas y Restas en el Cielo`)**: Elige Sumas, Restas o Mixtas + Nivel Inicial (con dibujos animados que se juntan o alzan el vuelo) o Avanzado + Vuelo por Carriles o Vuelo Libre 360°.
+- **🃏 Nuevo Juego de Memoria Real 3D (`12. Memoria Real 3D`)**: Cartas con giro 3D, fotografías reales de aves y canto verdadero al formar cada pareja.
+- **🌺 Comecocos del Colibrí (`2. Comecocos`)**: 4 laberintos tropicales reales con túneles, polen, 6 flores, 2 Súper-Flores doradas y 3 vidas.
+- **📚 Bancos de recursos muy ampliados sin repetición**: 37 animales reales (incluyendo Martín Pescador, Petirrojo, Abejaruco, Abubilla y Pájaro Carpintero), 20+ series, 22 misiones, 24 trivias, 24 intrusos, 30 palabras de sílabas, 30 fichas de lectura y 18 aves en el Museo Real con cantos reales.
+- **🎤 Ruleta 5 Años B + Ruleta Otra Clase con Dictado por Voz**: Mantiene la lista de **5 Años B** y añade dictado por micrófono (`SpeechRecognition` en español) para rellenar cualquier otra clase hablando.
+- **📸 Redes sociales al pie**: Enlaces directos a **[@laprofeperdia](https://www.instagram.com/laprofeperdia/)** y al **[CEIP Muelle del Tinto](https://www.instagram.com/ceipmuelledeltinto/)**.

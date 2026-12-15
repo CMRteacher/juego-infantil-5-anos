@@ -1,4 +1,4 @@
-const CACHE_NAME = 'juego-infantil-5-anos-real-v1';
+const CACHE_NAME = 'juego-infantil-5-anos-real-v2';
 const ASSETS = [
   './',
   './index.html',

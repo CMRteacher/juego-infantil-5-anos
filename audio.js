@@ -934,8 +934,49 @@ const RealAudio = (() => {
       return;
     }
 
-    // Default: Cheerful melodic songbird trill (canario, jilguero, golondrina, paloma)
-    const freqs = [2200, 2750, 2400, 3100, 2600];
+    if (species === "carpintero") {
+      // Realistic woodpecker rapid tree-trunk drumming!
+      for (let i = 0; i < 8; i++) {
+        const t = now + i * 0.052;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(640 + (i % 2) * 80, t);
+        osc.frequency.exponentialRampToValueAtTime(190, t + 0.028);
+        g.gain.setValueAtTime(0.32, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+        osc.connect(g);
+        g.connect(sfxGain);
+        osc.start(t);
+        osc.stop(t + 0.04);
+      }
+      return;
+    }
+
+    if (species === "abubilla") {
+      // Distinctive hoopoe "oop-oop-oop" call!
+      [0, 0.19, 0.38].forEach(off => {
+        const t = now + off;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(510, t);
+        osc.frequency.exponentialRampToValueAtTime(430, t + 0.13);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.24, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        osc.connect(g);
+        g.connect(sfxGain);
+        osc.start(t);
+        osc.stop(t + 0.15);
+      });
+      return;
+    }
+
+    // Default: Cheerful melodic songbird trill (canario, jilguero, golondrina, paloma, petirrojo, martin, abejaruco)
+    const freqs = species === "martin" ? [3200, 3600, 3100, 3800]
+      : species === "petirrojo" ? [2600, 3200, 2900, 3500, 2700]
+      : [2200, 2750, 2400, 3100, 2600];
     freqs.forEach((f, i) => {
       const t = now + i * 0.085;
       const osc = ctx.createOscillator();
@@ -952,6 +993,110 @@ const RealAudio = (() => {
       osc.start(t);
       osc.stop(t + 0.085);
     });
+  }
+
+  // Platformer & Memory Game SFX (Mario/Sonic-style joyful crisp sounds)
+  function playJump() {
+    init();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(280, now);
+    osc.frequency.exponentialRampToValueAtTime(640, now + 0.14);
+    g.gain.setValueAtTime(0.24, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+    osc.connect(g);
+    g.connect(sfxGain);
+    osc.start(now);
+    osc.stop(now + 0.17);
+  }
+
+  function playDoubleJump() {
+    init();
+    playWingFlap(1.3);
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(460, now);
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+    g.gain.setValueAtTime(0.18, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    osc.connect(g);
+    g.connect(sfxGain);
+    osc.start(now);
+    osc.stop(now + 0.15);
+  }
+
+  function playCoinRing() {
+    init();
+    const now = ctx.currentTime;
+    playMarimba(987.77, now, 0.22, 0.26, sfxGain);
+    playMarimba(1318.51, now + 0.055, 0.36, 0.28, sfxGain);
+  }
+
+  function playMysteryBlock() {
+    init();
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      playPianoNote(f, now + i * 0.045, 0.32, 0.24, sfxGain);
+    });
+  }
+
+  function playBounceMushroom() {
+    init();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(190, now);
+    osc.frequency.exponentialRampToValueAtTime(780, now + 0.22);
+    g.gain.setValueAtTime(0.3, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.connect(g);
+    g.connect(sfxGain);
+    osc.start(now);
+    osc.stop(now + 0.26);
+  }
+
+  function playSpeedBoost() {
+    init();
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(450, now);
+    bp.frequency.exponentialRampToValueAtTime(2600, now + 0.28);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.24, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(sfxGain);
+    src.start(now);
+    src.stop(now + 0.34);
+    playMarimba(880, now, 0.25, 0.2, sfxGain);
+    playMarimba(1174.66, now + 0.07, 0.3, 0.22, sfxGain);
+  }
+
+  function playCardFlip() {
+    init();
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const hp = ctx.createBiquadFilter();
+    hp.type = "bandpass";
+    hp.frequency.setValueAtTime(1800, now);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.18, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(sfxGain);
+    src.start(now);
+    src.stop(now + 0.07);
   }
 
   return {
@@ -973,6 +1118,13 @@ const RealAudio = (() => {
     playChaserZap,
     playMouseSqueak,
     playStepChime,
-    playBirdCall
+    playBirdCall,
+    playJump,
+    playDoubleJump,
+    playCoinRing,
+    playMysteryBlock,
+    playBounceMushroom,
+    playSpeedBoost,
+    playCardFlip
   };
 })();

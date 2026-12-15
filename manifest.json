@@ -1,13 +1,13 @@
 {
-  "name": "Juego Infantil 5 Años — Exploradores del Cielo (Edición Real)",
-  "short_name": "Juego Infantil 5",
-  "description": "Suite educativa interactiva de 12 juegos de aves voladoras para Infantil 5 Años con música multi-instrumento, cantos reales, movimiento fluido y Comecocos de laberinto.",
+  "name": "Infantil 5 Años — Exploradores del Cielo",
+  "short_name": "Infantil 5 Años",
+  "description": "Suite educativa interactiva de 12 juegos sobre aves para Infantil 5 Años con música orquestal, cantos reales, Comecocos de laberinto, Super Aventura tipo Mario/Sonic, Memoria 3D y ruleta con dictado por voz.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#050814",
-  "theme_color": "#050814",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
   "icons": [
     {
       "src": "./icon.svg",

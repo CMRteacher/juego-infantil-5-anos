@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Juego Infantil 5 Años">
+<meta name="apple-mobile-web-app-title" content="Infantil 5 Años">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#050814">
+<meta name="theme-color" content="#0284c7">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<title>Juego Infantil 5 Años — Exploradores del Cielo (Edición Real)</title>
+<title>Infantil 5 Años — Exploradores del Cielo (Juegos Interactivos)</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-dark: #050814;
-    --bg-panel: rgba(13, 21, 46, 0.92);
-    --primary: #ff5e3a;
-    --accent: #10b981;
-    --cyan: #06b6d4;
-    --purple: #8b5cf6;
-    --gold: #f59e0b;
+    --sky-top: #0369a1;
+    --sky-mid: #0ea5e9;
+    --sky-low: #38bdf8;
+    --sky-glow: #bae6fd;
+    --panel-dark: rgba(12, 24, 54, 0.88);
+    --gold: #fbbf24;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -28,7 +27,8 @@
     max-width: 100vw;
     overflow-x: hidden;
     font-family: 'Fredoka', sans-serif;
-    background: radial-gradient(ellipse at 50% 0%, #1e295b 0%, #091028 55%, #040712 100%);
+    background: linear-gradient(180deg, #0369a1 0%, #0ea5e9 34%, #38bdf8 68%, #7dd3fc 92%, #fef3c7 100%);
+    background-attachment: fixed;
     color: #fff;
     min-height: 100vh;
     min-height: 100dvh;
@@ -44,24 +44,50 @@
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.72;
   }
 
-  header, main { position: relative; z-index: 2; }
+  header, main, footer.ig-footer { position: relative; z-index: 2; }
 
-  @keyframes neonPulse {
+  /* 3D MOVING LETTERS FOR MAIN TITLES */
+  @keyframes floatTitle3D {
     0%, 100% {
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.85), 0 0 22px rgba(56, 189, 248, 0.45), 0 0 36px rgba(245, 158, 11, 0.38);
+      transform: perspective(700px) rotateX(8deg) rotateY(-6deg) translateY(0px);
     }
     50% {
-      text-shadow: 0 0 4px rgba(56, 189, 248, 0.5), 0 0 12px rgba(245, 158, 11, 0.3);
+      transform: perspective(700px) rotateX(-6deg) rotateY(6deg) translateY(-5px);
     }
   }
-  .neon-title { font-family: 'Righteous', cursive; animation: neonPulse 2.8s infinite ease-in-out; }
+  .title-3d {
+    font-family: 'Righteous', cursive;
+    display: inline-block;
+    color: #fef08a;
+    letter-spacing: 1px;
+    text-shadow:
+      0 1px 0 #d97706,
+      0 2px 0 #b45309,
+      0 3px 0 #92400e,
+      0 4px 0 #78350f,
+      0 5px 0 #451a03,
+      0 8px 18px rgba(15, 23, 42, 0.55),
+      0 0 24px rgba(253, 224, 71, 0.5);
+    animation: floatTitle3D 4.2s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+  .title-3d-sm {
+    font-family: 'Righteous', cursive;
+    display: inline-block;
+    color: #fde047;
+    text-shadow:
+      0 1px 0 #d97706,
+      0 2px 0 #b45309,
+      0 3px 0 #78350f,
+      0 6px 14px rgba(15, 23, 42, 0.55);
+    animation: floatTitle3D 5s ease-in-out infinite;
+  }
 
   @keyframes floatAnime {
     0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-4px) rotate(1.5deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
   }
   @keyframes popIn {
     0% { transform: scale(0.75); opacity: 0; }
@@ -73,34 +99,26 @@
     40% { transform: translate(12px, -18px) scale(1.08) rotate(-14deg); opacity: 0.9; }
     100% { transform: translate(45px, -48px) scale(0.55) rotate(-28deg); opacity: 0.22; }
   }
-  .bird-stay {
-    display: inline-block;
-    animation: floatAnime 2.2s infinite ease-in-out;
-  }
-  .bird-fly-away {
-    display: inline-block;
-    position: relative;
-    animation: flyAwayBird 1.8s ease-out forwards;
-    filter: grayscale(0.4);
-  }
+  .bird-stay { display: inline-block; animation: floatAnime 2.2s infinite ease-in-out; }
+  .bird-fly-away { display: inline-block; animation: flyAwayBird 1.8s ease-out forwards; filter: grayscale(0.35); }
 
   .anime-avatar-box {
-    width: 50px; height: 50px;
+    width: 48px; height: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ff9f43, #ff4757);
-    border: 3px solid #38bdf8;
+    background: linear-gradient(135deg, #fde047, #f97316);
+    border: 3px solid #ffffff;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.55);
     animation: floatAnime 3s infinite ease-in-out;
     overflow: hidden;
     flex-shrink: 0;
   }
 
   header {
-    background: rgba(8, 14, 34, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 3px solid #f59e0b;
+    background: rgba(10, 22, 52, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 3px solid #fbbf24;
     padding: 6px 12px;
     display: flex;
     flex-wrap: nowrap;
@@ -111,29 +129,29 @@
     top: 0;
     z-index: 100;
     width: 100%;
-    min-height: 64px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    min-height: 62px;
+    box-shadow: 0 6px 24px rgba(3, 105, 161, 0.4);
   }
   .top-left { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
   .student-card {
     display: flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(255,255,255,0.08);
-    border: 2px solid #f59e0b;
-    padding: 4px 14px;
+    gap: 9px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid #fbbf24;
+    padding: 4px 13px;
     border-radius: 18px;
     cursor: pointer;
     transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
   }
   .student-card:hover {
     transform: scale(1.03);
-    background: rgba(255,255,255,0.15);
-    box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
   }
   .student-info .badge-sda {
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
-    color: #000;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #0f172a;
     font-weight: 800;
     font-size: 0.72rem;
     padding: 2px 7px;
@@ -146,13 +164,13 @@
   @media (max-width: 1180px) {
     header { padding: 6px 8px; gap: 6px; }
     .student-card { padding: 3px 9px; gap: 6px; }
-    .anime-avatar-box { width: 40px; height: 40px; }
-    .student-info h1 { font-size: 0.8rem; }
-    .btn-pill { padding: 6px 9px; font-size: 0.78rem; gap: 4px; white-space: nowrap; }
-    #voice-mode-select, #music-style-select { padding: 5px 8px !important; font-size: 0.76rem !important; }
+    .anime-avatar-box { width: 38px; height: 38px; }
+    .student-info h1 { font-size: 0.78rem; }
+    .btn-pill { padding: 6px 9px; font-size: 0.76rem; gap: 4px; white-space: nowrap; }
+    #voice-mode-select, #music-style-select { padding: 5px 8px !important; font-size: 0.75rem !important; }
     .turn-pill { padding: 3px 8px; font-size: 0.6rem; }
-    .turn-pill strong { font-size: 0.82rem; }
-    .timer-pill { padding: 3px 8px; font-size: 0.92rem; }
+    .turn-pill strong { font-size: 0.8rem; }
+    .timer-pill { padding: 3px 8px; font-size: 0.9rem; }
   }
   @media (max-width: 820px) {
     header { flex-wrap: wrap; justify-content: center; }
@@ -165,7 +183,7 @@
     border-radius: 50px;
     font-family: 'Fredoka', sans-serif;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: #fff;
     cursor: pointer;
     display: inline-flex;
@@ -176,60 +194,94 @@
   .btn-pill:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.1); }
   .btn-pill:active { transform: translateY(1px) scale(0.98); }
   .btn-menu { background: linear-gradient(135deg, #ff5e3a, #e11d48); border: 2px solid #fda4af; }
-  .btn-music { background: rgba(16, 185, 129, 0.25); border: 2px solid #10b981; color: #6ee7b7; }
+  .btn-music { background: rgba(16, 185, 129, 0.3); border: 2px solid #34d399; color: #d1fae5; }
   .btn-roulette { background: linear-gradient(135deg, #a855f7, #ec4899); border: 2px solid #f9a8d4; }
   .btn-scores { background: linear-gradient(135deg, #2563eb, #0284c7); border: 2px solid #7dd3fc; }
-  .btn-pause { background: linear-gradient(135deg, #f59e0b, #d97706); border: 2px solid #fde68a; color: #000; }
+  .btn-pause { background: linear-gradient(135deg, #fbbf24, #f59e0b); border: 2px solid #fef08a; color: #0f172a; }
 
   .turn-pill {
-    background: rgba(16, 185, 129, 0.2);
-    border: 2px solid #10b981;
-    padding: 4px 12px;
+    background: rgba(16, 185, 129, 0.25);
+    border: 2px solid #34d399;
+    padding: 4px 11px;
     border-radius: 14px;
     display: flex;
     flex-direction: column;
-    font-size: 0.65rem;
-    color: #6ee7b7;
+    font-size: 0.64rem;
+    color: #a7f3d0;
   }
-  .turn-pill strong { font-size: 0.95rem; color: #fff; }
+  .turn-pill strong { font-size: 0.9rem; color: #fff; }
 
   .timer-pill {
-    background: rgba(245, 158, 11, 0.2);
-    border: 2px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.25);
+    border: 2px solid #fbbf24;
     padding: 4px 12px;
     border-radius: 14px;
     font-family: 'Righteous', cursive;
-    font-size: 1.1rem;
-    color: #fde047;
+    font-size: 1.05rem;
+    color: #fef08a;
     display: none;
     align-items: center;
     gap: 6px;
   }
   .timer-pill.active { display: inline-flex; }
 
-  main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 10px 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  main { flex: 1; width: 100%; max-width: 1380px; margin: 0 auto; padding: 10px 18px 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
   .view-sec { display: none; width: 100%; flex: 1; flex-direction: column; align-items: center; justify-content: center; }
   .view-sec.active { display: flex; }
 
   .hero-banner {
     width: 100%;
+    max-width: 1240px;
     text-align: center;
     margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
   }
-  .hero-banner p {
-    color: #bae6fd;
-    font-size: 0.96rem;
-    margin-top: 2px;
+
+  /* FUN FACT PRESENTATION BANNER */
+  .curiosity-banner {
+    width: 100%;
+    max-width: 1120px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(30, 58, 138, 0.88));
+    backdrop-filter: blur(10px);
+    border: 3px solid #fde047;
+    border-radius: 22px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 10px 28px rgba(3, 105, 161, 0.35);
+  }
+  .curiosity-text-wrap {
+    flex: 1;
+    min-width: 260px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .curiosity-emoji {
+    font-size: 2.2rem;
+    background: rgba(253, 224, 71, 0.18);
+    border: 2px solid #fde047;
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
   }
 
   .games-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: 15px;
     width: 100%;
     max-width: 1280px;
     margin: 0 auto;
-    padding: 8px;
+    padding: 6px;
   }
   @media (max-width: 1024px) {
     .games-grid { grid-template-columns: repeat(3, 1fr); }
@@ -240,100 +292,78 @@
     .art-thumb { width: 82px; height: 82px; }
     .menu-card h3 { font-size: 0.9rem; }
     .menu-card p { font-size: 0.72rem; }
-    header { padding: 6px 8px; gap: 6px; }
-    .btn-pill { padding: 6px 10px; font-size: 0.78rem; }
     .stage-box { padding: 10px; border-radius: 16px; }
-    .stage-title { font-size: 1.12rem; }
+    .stage-title { font-size: 1.08rem; }
     .drawing-frame { width: 105px; height: 105px; }
-    .animal-name { font-size: 1.05rem; }
+    .animal-name { font-size: 1.02rem; }
     .word-btn { font-size: 1.3rem; padding: 12px 8px; }
     .syl-slot { width: 72px; height: 62px; font-size: 1.6rem; }
     .syl-tile { font-size: 1.5rem; padding: 10px 18px; }
-    .wheel-container { width: 230px; height: 230px; }
-    .dpad-btn { width: 64px; height: 52px; font-size: 1.5rem; }
-  }
-  @media (min-width: 1440px) {
-    main { max-width: 1560px; }
-    .games-grid { max-width: 1480px; gap: 20px; }
-    .art-thumb { width: 128px; height: 128px; }
-    .menu-card h3 { font-size: 1.2rem; }
+    .wheel-container { width: 225px; height: 225px; }
+    .dpad-btn { width: 60px; height: 46px; font-size: 1.45rem; }
   }
 
   .menu-card {
-    background: linear-gradient(160deg, rgba(28, 42, 82, 0.88), rgba(14, 22, 48, 0.94));
+    background: linear-gradient(160deg, rgba(15, 29, 64, 0.9), rgba(11, 22, 48, 0.94));
     backdrop-filter: blur(8px);
-    border: 2.5px solid rgba(148, 163, 184, 0.28);
+    border: 3px solid rgba(255, 255, 255, 0.45);
     border-radius: 24px;
-    padding: 14px 12px;
+    padding: 13px 11px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     cursor: pointer;
     transition: transform 0.24s cubic-bezier(.2,.8,.2,1), border-color 0.24s, box-shadow 0.24s;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 10px 26px rgba(3, 105, 161, 0.35);
     position: relative;
     overflow: hidden;
   }
-  .menu-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.16), transparent 65%);
-    opacity: 0;
-    transition: opacity 0.25s;
-    pointer-events: none;
-  }
   .menu-card:hover {
     transform: translateY(-7px) scale(1.03);
-    border-color: #38bdf8;
-    box-shadow: 0 16px 36px rgba(56, 189, 248, 0.34);
+    border-color: #fde047;
+    box-shadow: 0 16px 36px rgba(253, 224, 71, 0.38);
   }
-  .menu-card:hover::before { opacity: 1; }
-  .menu-card.featured-card {
-    border-color: rgba(251, 191, 36, 0.65);
-  }
+  .menu-card.featured-card { border-color: #fbbf24; }
   .menu-badge {
     position: absolute;
-    top: 8px;
-    right: 10px;
+    top: 8px; right: 10px;
     background: linear-gradient(135deg, #f59e0b, #ef4444);
     color: #fff;
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 800;
     padding: 2px 8px;
     border-radius: 99px;
-    letter-spacing: 0.4px;
     box-shadow: 0 2px 8px rgba(239,68,68,0.45);
   }
   .art-thumb {
-    width: 112px; height: 112px;
+    width: 108px; height: 108px;
     border-radius: 20px;
     border: 3px solid #38bdf8;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
     overflow: hidden;
     background: #0f172a;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
   }
   .art-thumb svg, .art-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .menu-card h3 { font-family: 'Righteous', cursive; font-size: 1.06rem; color: #fbbf24; margin-bottom: 4px; line-height: 1.2; }
-  .menu-card p { font-size: 0.8rem; color: #cbd5e1; line-height: 1.25; }
+  .menu-card h3 { font-family: 'Righteous', cursive; font-size: 1.04rem; color: #fde047; margin-bottom: 4px; line-height: 1.2; text-shadow: 0 2px 4px rgba(0,0,0,0.45); }
+  .menu-card p { font-size: 0.79rem; color: #e2e8f0; line-height: 1.25; }
 
   .stage-box {
     width: 100%;
     flex: 1;
-    background: rgba(10, 17, 38, 0.93);
-    backdrop-filter: blur(10px);
-    border: 3px solid #38bdf8;
+    background: rgba(11, 22, 50, 0.9);
+    backdrop-filter: blur(12px);
+    border: 3.5px solid #fde047;
     border-radius: 26px;
-    padding: 16px 20px;
+    padding: 14px 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
     position: relative;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.62);
+    box-shadow: 0 14px 40px rgba(3, 105, 161, 0.45);
   }
   .stage-header {
     width: 100%;
@@ -342,32 +372,25 @@
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    border-bottom: 2px solid rgba(255,255,255,0.12);
-    padding-bottom: 10px;
-    margin-bottom: 10px;
+    border-bottom: 2px solid rgba(255,255,255,0.14);
+    padding-bottom: 9px;
+    margin-bottom: 8px;
   }
-  .stage-title { font-family: 'Righteous', cursive; font-size: 1.45rem; color: #fbbf24; }
+  .stage-title { font-size: 1.38rem; }
 
   .pdi-canvas {
     width: 100%;
     max-width: 1200px;
     height: clamp(220px, 43dvh, 450px);
     background: #050814;
-    border: 4px solid #f59e0b;
+    border: 4px solid #fbbf24;
     border-radius: 20px;
     touch-action: none;
     cursor: pointer;
-    box-shadow: 0 0 28px rgba(245, 158, 11, 0.28);
+    box-shadow: 0 0 26px rgba(251, 191, 36, 0.32);
   }
 
-  .dpad-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin: 6px auto 0;
-  }
+  .dpad-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin: 6px auto 0; }
   .dpad-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
   .dpad-btn {
     width: 68px; height: 48px;
@@ -385,25 +408,21 @@
     transition: transform 0.08s, box-shadow 0.08s, filter 0.08s;
     touch-action: none;
   }
-  .dpad-btn:active, .dpad-btn.pressed {
-    transform: translateY(4px);
-    box-shadow: 0 1px 0 #0369a1;
-    filter: brightness(1.18);
-  }
+  .dpad-btn:active, .dpad-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #0369a1; filter: brightness(1.18); }
 
   .cards-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 15px;
     width: 100%;
     max-width: 1180px;
     margin: auto 0;
   }
   .animal-card {
-    background: linear-gradient(160deg, rgba(30, 44, 84, 0.94), rgba(18, 28, 58, 0.96));
-    border: 3px solid #a855f7;
+    background: linear-gradient(160deg, rgba(24, 42, 86, 0.95), rgba(15, 28, 60, 0.96));
+    border: 3px solid #38bdf8;
     border-radius: 22px;
-    padding: 14px;
+    padding: 13px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -411,12 +430,12 @@
     transition: transform 0.2s cubic-bezier(.2,.8,.2,1), border-color 0.2s, box-shadow 0.2s;
     animation: popIn 0.3s ease-out;
   }
-  .animal-card:hover { transform: translateY(-5px) scale(1.02); border-color: #fbbf24; box-shadow: 0 10px 26px rgba(251,191,36,0.28); }
-  .animal-card.wrong { animation: shake 0.4s; border-color: #ef4444; background: rgba(185, 28, 28, 0.48); }
-  .animal-card.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.35); transform: scale(1.05); box-shadow: 0 0 28px rgba(16,185,129,0.5); }
+  .animal-card:hover { transform: translateY(-5px) scale(1.03); border-color: #fde047; box-shadow: 0 10px 26px rgba(253,224,71,0.3); }
+  .animal-card.wrong { animation: shake 0.4s; border-color: #ef4444; background: rgba(185, 28, 28, 0.5); }
+  .animal-card.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.38); transform: scale(1.05); box-shadow: 0 0 28px rgba(16,185,129,0.5); }
 
   .drawing-frame {
-    width: 185px; height: 185px;
+    width: 175px; height: 175px;
     border-radius: 20px;
     border: 3px solid #38bdf8;
     overflow: hidden;
@@ -426,104 +445,139 @@
     box-shadow: 0 6px 16px rgba(0,0,0,0.4);
   }
   .drawing-frame svg, .drawing-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .animal-name {
-    font-family: 'Righteous', cursive;
-    font-size: 1.3rem;
-    color: #fbbf24;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
+  .animal-name { font-family: 'Righteous', cursive; font-size: 1.25rem; color: #fde047; letter-spacing: 0.5px; text-transform: uppercase; }
 
   .word-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 16px;
+    gap: 15px;
     width: 100%;
     max-width: 1080px;
     margin: 10px 0;
   }
   .word-btn {
     background: linear-gradient(160deg, rgba(30, 58, 95, 0.94), rgba(15, 32, 62, 0.96));
-    border: 3px solid #06b6d4;
+    border: 3px solid #38bdf8;
     border-radius: 20px;
-    padding: 16px;
-    color: #fbbf24;
+    padding: 15px;
+    color: #fde047;
     font-family: 'Righteous', cursive;
-    font-size: 1.7rem;
+    font-size: 1.65rem;
     cursor: pointer;
     text-align: center;
     transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
     box-shadow: 0 6px 18px rgba(0,0,0,0.35);
   }
-  .word-btn small { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: #e2e8f0; margin-top: 4px; }
-  .word-btn:hover { border-color: #fbbf24; transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 24px rgba(56,189,248,0.28); }
+  .word-btn small { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.02rem; color: #e2e8f0; margin-top: 4px; }
+  .word-btn:hover { border-color: #fde047; transform: translateY(-3px) scale(1.03); }
   .word-btn.wrong { animation: shake 0.4s; background: #991b1b; border-color: #f87171; }
   .word-btn.correct { background: #065f46; border-color: #34d399; transform: scale(1.05); }
 
   .slots-wrap, .syls-wrap { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
   .syl-slot {
-    width: 115px; height: 85px;
+    width: 112px; height: 82px;
     border: 3px dashed #38bdf8;
     border-radius: 16px;
     display: flex; align-items: center; justify-content: center;
     font-family: 'Righteous', cursive;
-    font-size: 2.1rem; color: #fbbf24;
-    background: rgba(255,255,255,0.06);
+    font-size: 2.05rem; color: #fde047;
+    background: rgba(255,255,255,0.08);
     transition: transform 0.2s, border-color 0.2s, background 0.2s;
   }
-  .syl-slot.filled {
-    border-style: solid;
-    border-color: #10b981;
-    background: rgba(16, 185, 129, 0.22);
-    animation: popIn 0.28s ease-out;
-  }
+  .syl-slot.filled { border-style: solid; border-color: #10b981; background: rgba(16, 185, 129, 0.26); animation: popIn 0.28s ease-out; }
   .syl-tile {
     background: linear-gradient(180deg, #f59e0b, #d97706);
     border: 3px solid #fef08a;
     color: #fff;
     font-family: 'Righteous', cursive;
-    font-size: 2rem;
+    font-size: 1.95rem;
     padding: 12px 26px;
     border-radius: 16px;
     cursor: pointer;
     box-shadow: 0 5px 0 #92400e;
-    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    transition: transform 0.15s;
   }
   .syl-tile:hover { transform: translateY(-3px) scale(1.04); }
-  .syl-tile.wrong {
-    animation: shake 0.4s;
-    background: linear-gradient(180deg, #ef4444, #b91c1c) !important;
-    border-color: #fca5a5 !important;
-    box-shadow: 0 5px 0 #7f1d1d !important;
-    color: #fff !important;
-  }
+  .syl-tile.wrong { animation: shake 0.4s; background: linear-gradient(180deg, #ef4444, #b91c1c) !important; border-color: #fca5a5 !important; }
 
+  /* 3D FLIP MEMORY CARDS (Juego 12) */
+  .memory-grid {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    max-width: 920px;
+    margin: auto;
+  }
+  .mem-card {
+    perspective: 900px;
+    height: 142px;
+    cursor: pointer;
+  }
+  .mem-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(.22,.85,.32,1);
+  }
+  .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner {
+    transform: rotateY(180deg);
+  }
+  .mem-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .mem-back {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border: 3px solid #fef08a;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    font-size: 2.8rem;
+  }
+  .mem-front {
+    transform: rotateY(180deg);
+    background: #0f172a;
+    border: 3px solid #38bdf8;
+    padding: 5px;
+    gap: 4px;
+  }
+  .mem-card.matched .mem-front {
+    border-color: #34d399;
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.55);
+  }
+  .mem-front .mem-img-wrap { width: 100%; height: 96px; border-radius: 12px; overflow: hidden; }
+  .mem-front span { font-family: 'Righteous'; font-size: 0.92rem; color: #fde047; }
+
+  /* MODALES */
   .overlay-modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(5, 8, 20, 0.92);
+    background: rgba(5, 12, 30, 0.88);
     backdrop-filter: blur(8px);
     z-index: 500;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 16px;
+    padding: 14px;
   }
   .overlay-modal.active { display: flex; }
   .modal-card {
-    background: linear-gradient(160deg, #0f172a, #17203d);
-    border: 4px solid #f59e0b;
+    background: linear-gradient(160deg, #0f172a, #172554);
+    border: 4px solid #fbbf24;
     border-radius: 28px;
-    padding: 22px;
-    max-width: 1040px;
+    padding: 20px;
+    max-width: 1050px;
     width: 98%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    box-shadow: 0 0 46px rgba(245, 158, 11, 0.42);
+    gap: 10px;
+    box-shadow: 0 0 46px rgba(251, 191, 36, 0.45);
     max-height: 94vh;
     overflow-y: auto;
     animation: popIn 0.25s ease-out;
@@ -531,80 +585,111 @@
 
   .students-sidebar-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    grid-template-columns: repeat(4, minmax(118px, 1fr));
     gap: 5px;
     width: 100%;
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.05);
     padding: 8px;
     border-radius: 14px;
-    border: 2px solid rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.14);
   }
-  @media (max-width: 900px) {
-    .students-sidebar-grid { grid-template-columns: repeat(3, minmax(125px, 1fr)); }
-  }
-  @media (max-width: 760px) {
-    .students-sidebar-grid { grid-template-columns: repeat(2, minmax(135px, 1fr)); }
-  }
+  @media (max-width: 900px) { .students-sidebar-grid { grid-template-columns: repeat(3, minmax(120px, 1fr)); } }
+  @media (max-width: 760px) { .students-sidebar-grid { grid-template-columns: repeat(2, minmax(130px, 1fr)); } }
   .student-badge-item {
-    background: rgba(245, 158, 11, 0.16);
+    background: rgba(245, 158, 11, 0.18);
     padding: 5px 8px;
     border-radius: 9px;
     font-size: 0.82rem;
     font-weight: 600;
     color: #fde047;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
     border: 1.5px solid rgba(245, 158, 11, 0.55);
     white-space: nowrap;
   }
-  .student-badge-item.participated {
-    background: #02040a;
-    color: #475569;
-    border-color: #1e293b;
-    text-decoration: line-through;
-    font-weight: 400;
+  .student-badge-item.participated { background: #02040a; color: #475569; border-color: #1e293b; text-decoration: line-through; font-weight: 400; }
+  .student-badge-item.active-gold { background: rgba(245, 158, 11, 0.35); border-color: #fbbf24; color: #fff; font-weight: 800; text-decoration: none; }
+
+  /* VOICE DICTATION PANEL FOR CUSTOM ROULETTE */
+  .voice-roster-box {
+    display: none;
+    width: 100%;
+    background: rgba(6, 78, 59, 0.42);
+    border: 2px solid #34d399;
+    border-radius: 16px;
+    padding: 12px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
   }
-  .student-badge-item.active-gold {
-    background: rgba(245, 158, 11, 0.35);
-    border-color: #fbbf24;
-    color: #fff;
-    font-weight: 800;
-    text-decoration: none;
+  .voice-roster-box.active { display: flex; }
+  .voice-chips {
+    display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px;
+    background: rgba(15, 23, 42, 0.55); padding: 8px; border-radius: 12px;
+  }
+  .voice-chip {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 0.85rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .voice-chip button {
+    background: rgba(255,255,255,0.22); border: none; color: #fff; width: 18px; height: 18px;
+    border-radius: 50%; cursor: pointer; font-size: 0.72rem; font-weight: 800;
+  }
+  @keyframes micPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+  }
+  .mic-recording {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    animation: micPulse 1.2s infinite;
   }
 
-  .wheel-container {
-    position: relative;
-    width: 252px; height: 252px;
-    flex-shrink: 0;
-    margin: 2px auto;
-  }
-  .wheel-canvas {
-    width: 100%; height: 100%;
-    border-radius: 50%;
-    box-shadow: 0 0 32px rgba(245, 158, 11, 0.55);
-    background: #0f172a;
-  }
+  .wheel-container { position: relative; width: 252px; height: 252px; flex-shrink: 0; margin: 2px auto; }
+  .wheel-canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 32px rgba(245, 158, 11, 0.55); background: #0f172a; }
   .wheel-pointer {
-    position: absolute;
-    top: -14px; left: calc(50% - 17px);
+    position: absolute; top: -14px; left: calc(50% - 17px);
     width: 0; height: 0;
-    border-left: 17px solid transparent;
-    border-right: 17px solid transparent;
-    border-top: 34px solid #ef4444;
-    z-index: 10;
-    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.65));
-    transform-origin: 50% 4px;
-    transition: transform 0.06s ease-out;
+    border-left: 17px solid transparent; border-right: 17px solid transparent; border-top: 34px solid #ef4444;
+    z-index: 10; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.65));
+    transform-origin: 50% 4px; transition: transform 0.06s ease-out;
   }
-  .wheel-pointer.kick {
-    transform: rotate(-22deg);
-  }
+  .wheel-pointer.kick { transform: rotate(-22deg); }
 
   .score-table { width: 100%; max-width: 980px; border-collapse: collapse; margin-top: 10px; }
   .score-table th, .score-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; }
   .score-table th { background: rgba(37, 99, 235, 0.35); color: #93c5fd; }
+
+  /* INSTAGRAM FOOTER BELOW THE GAMES */
+  footer.ig-footer {
+    width: 100%;
+    background: rgba(10, 22, 52, 0.9);
+    backdrop-filter: blur(12px);
+    border-top: 3px solid #fbbf24;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: auto;
+  }
+  .ig-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 8px 18px;
+    border-radius: 99px;
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border: 2px solid #fef08a;
+    box-shadow: 0 5px 18px rgba(220, 39, 67, 0.4);
+    transition: transform 0.18s, filter 0.18s;
+  }
+  .ig-link-btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.08); }
+  .ig-link-btn svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
 
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
@@ -622,7 +707,7 @@
 <!-- MODAL DE PAUSA -->
 <div id="pause-modal" class="overlay-modal">
   <div class="modal-card" style="max-width:600px;">
-    <h2 class="neon-title" style="font-size:2.5rem; color:#fbbf24;">⏸️ JUEGO EN PAUSA</h2>
+    <h2 class="title-3d" style="font-size:2.4rem;">⏸️ JUEGO EN PAUSA</h2>
     <p style="font-size:1.2rem; color:#cbd5e1;">Momento para explicar la curiosidad animal a la clase</p>
     <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
       <button class="btn-pill btn-pause" style="font-size:1.18rem; padding:12px 28px;" onclick="togglePause()">▶️ Reanudar</button>
@@ -631,38 +716,54 @@
   </div>
 </div>
 
-<!-- MODAL DE RULETA DE FERIA -->
+<!-- MODAL DE RULETA CON DICTADO POR VOZ -->
 <div id="roulette-modal" class="overlay-modal">
   <div class="modal-card">
-    <h2 class="neon-title" style="font-size:1.8rem; color:#f472b6;">🎡 RULETA ESCOLAR DEL AULA</h2>
-    <div style="display:flex; gap:20px; width:100%; align-items:center; flex-wrap:wrap; justify-content:center;">
+    <h2 class="title-3d-sm" style="font-size:1.75rem;">🎡 RULETA ESCOLAR · 5 AÑOS B</h2>
+    <div style="display:flex; gap:18px; width:100%; align-items:center; flex-wrap:wrap; justify-content:center;">
       <div class="wheel-container">
         <div id="wheel-pointer" class="wheel-pointer"></div>
-        <canvas id="wheelCanvas" class="wheel-canvas" width="290" height="290"></canvas>
+        <canvas id="wheelCanvas" class="wheel-canvas" width="252" height="252"></canvas>
       </div>
       <div style="flex:1; min-width:min(100%, 310px); width:100%; display:flex; flex-direction:column; gap:8px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <p style="font-size:0.95rem; color:#fde047; font-weight:700; text-align:left;">✨ Participantes (🌟 = Pendiente / ⚫ = Ya salió):</p>
-          <div id="custom-roster-editor" style="display:none; gap:6px;">
-            <button class="btn-pill btn-scores" style="font-size:0.8rem; padding:5px 12px;" onclick="editCustomRoster()">✏️ Editar Nombres (1-25)</button>
+          <p style="font-size:0.92rem; color:#fde047; font-weight:700; text-align:left;">✨ Participantes (🌟 = Pendiente / ⚫ = Ya salió):</p>
+          <div id="custom-roster-editor" style="display:none; gap:6px; flex-wrap:wrap;">
+            <button id="btn-toggle-voice-dict" class="btn-pill btn-roulette" style="font-size:0.8rem; padding:5px 12px;" onclick="toggleVoiceDictationPanel()">🎤 Dictar por Voz</button>
+            <button class="btn-pill btn-scores" style="font-size:0.8rem; padding:5px 12px;" onclick="editCustomRoster()">✏️ Escribir Nombres</button>
           </div>
         </div>
+
+        <!-- PANEL DE DICTADO POR VOZ PARA OTRA CLASE -->
+        <div id="voice-roster-box" class="voice-roster-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span style="font-size:0.9rem; font-weight:700; color:#a7f3d0;">🎤 Pulsa el micrófono y di los nombres de tu clase (uno a uno o seguidos):</span>
+            <button id="btn-mic-listen" class="btn-pill btn-music" style="font-size:0.85rem; padding:6px 14px;" onclick="toggleSpeechDictation()">🎙️ Empezar a Dictar</button>
+          </div>
+          <div id="voice-live-status" style="font-size:0.82rem; color:#fde047;">Ejemplo: «Ana, Lucas, Sofía, Mateo...»</div>
+          <div id="voice-chips" class="voice-chips"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+            <button class="btn-pill" style="background:#475569; font-size:0.78rem; padding:5px 11px;" onclick="clearDictatedNames()">🧹 Vaciar</button>
+            <button class="btn-pill btn-pause" style="font-size:0.82rem; padding:6px 14px;" onclick="applyDictatedRoster()">✅ Guardar Lista en la Ruleta</button>
+          </div>
+        </div>
+
         <div class="students-sidebar-grid" id="students-sidebar-list"></div>
       </div>
     </div>
 
-    <div id="wheel-winner-text" style="font-family:'Righteous'; font-size:1.5rem; color:#fde047; min-height:42px; margin-top:4px;">
-      ¡Gira la ruleta de colores para elegir alumno!
+    <div id="wheel-winner-text" style="font-family:'Righteous'; font-size:1.45rem; color:#fde047; min-height:40px; margin-top:2px;">
+      ¡Gira la ruleta de colores para elegir participante!
     </div>
 
     <div id="wheel-action-buttons" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
       <button id="spin-btn" class="btn-pill btn-roulette" style="font-size:1.1rem; padding:10px 24px;" onclick="executeWheelSpin()">🎯 ¡Girar Ruleta!</button>
       <button id="wheel-go-btn" class="btn-pill btn-menu" style="font-size:1.1rem; padding:10px 22px; display:none;" onclick="closeRouletteAndStart()">🚀 Empezar Juego</button>
       <button id="wheel-retry-btn" class="btn-pill btn-pause" style="font-size:1.1rem; padding:10px 22px; display:none;" onclick="openRouletteModal()">🔄 Repetir Tirada</button>
-      <button id="wheel-menu-btn" class="btn-pill btn-scores" style="font-size:1.1rem; padding:10px 22px; display:inline-flex;" onclick="document.getElementById('roulette-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
+      <button id="wheel-menu-btn" class="btn-pill btn-scores" style="font-size:1.1rem; padding:10px 22px; display:inline-flex;" onclick="stopSpeechDictation(); document.getElementById('roulette-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
     </div>
     <div style="margin-top: 2px;">
-      <button class="btn-pill" style="background:#475569; font-size:0.85rem;" onclick="resetRoulettePool()">🔄 Reanudar / Reiniciar Ruleta Completa</button>
+      <button class="btn-pill" style="background:#475569; font-size:0.82rem;" onclick="resetRoulettePool()">🔄 Reiniciar Ruleta Completa</button>
     </div>
   </div>
 </div>
@@ -670,51 +771,43 @@
 <!-- MODAL DE SELECCIÓN DE TIEMPO -->
 <div id="time-modal" class="overlay-modal">
   <div class="modal-card" style="max-width:680px;">
-    <h2 id="time-modal-title" class="neon-title" style="font-size:2rem; color:#fbbf24;">⏱️ Elige el Tiempo de Juego</h2>
-    <p style="font-size:1.15rem; color:#cbd5e1;">¿Cuánto tiempo tendrá el alumno/a en la Pizarra Digital?</p>
+    <h2 id="time-modal-title" class="title-3d-sm" style="font-size:1.95rem;">⏱️ Elige el Tiempo de Juego</h2>
+    <p style="font-size:1.12rem; color:#cbd5e1;">¿Cuánto tiempo jugará cada explorador/a?</p>
     <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
-      <button class="btn-pill btn-scores" style="font-size:1.2rem; padding:14px 24px;" onclick="confirmStartGame(45)">⚡ 45 Segundos</button>
-      <button class="btn-pill btn-pause" style="font-size:1.25rem; padding:14px 28px;" onclick="confirmStartGame(60)">⏰ 1 Minuto</button>
-      <button class="btn-pill btn-roulette" style="font-size:1.2rem; padding:14px 24px;" onclick="confirmStartGame(120)">🌟 2 Minutos</button>
-      <button class="btn-pill btn-music" style="font-size:1.2rem; padding:14px 24px;" onclick="confirmStartGame(0)">♾️ Sin Límite</button>
+      <button class="btn-pill btn-scores" style="font-size:1.18rem; padding:13px 22px;" onclick="confirmStartGame(45)">⚡ 45 Segundos</button>
+      <button class="btn-pill btn-pause" style="font-size:1.22rem; padding:13px 26px;" onclick="confirmStartGame(60)">⏰ 1 Minuto</button>
+      <button class="btn-pill btn-roulette" style="font-size:1.18rem; padding:13px 22px;" onclick="confirmStartGame(120)">🌟 2 Minutos</button>
+      <button class="btn-pill btn-music" style="font-size:1.18rem; padding:13px 22px;" onclick="confirmStartGame(0)">♾️ Sin Límite</button>
     </div>
-    <button class="btn-pill btn-menu" style="font-size:1.05rem; padding:10px 24px; margin-top:6px;" onclick="document.getElementById('time-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
+    <button class="btn-pill btn-menu" style="font-size:1.02rem; padding:10px 24px; margin-top:6px;" onclick="document.getElementById('time-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
   </div>
 </div>
 
-<!-- MODAL DE FIN DE TIEMPO AUTOMÁTICO -->
+<!-- MODAL DE FIN DE TIEMPO -->
 <div id="gameover-modal" class="overlay-modal">
   <div class="modal-card" style="max-width:650px;">
-    <h2 id="gameover-title" class="neon-title" style="font-size:2.3rem; color:#fde047;">⏰ ¡TIEMPO TERMINADO!</h2>
-    <div id="gameover-stats" style="font-size:1.35rem; color:#fff; line-height:1.6; background:rgba(255,255,255,0.08); padding:18px 25px; border-radius:20px; border:2px solid #38bdf8; width:100%;">
+    <h2 id="gameover-title" class="title-3d" style="font-size:2.2rem;">⏰ ¡TIEMPO TERMINADO!</h2>
+    <div id="gameover-stats" style="font-size:1.3rem; color:#fff; line-height:1.6; background:rgba(255,255,255,0.08); padding:18px 25px; border-radius:20px; border:2px solid #38bdf8; width:100%;">
       Gran trabajo
     </div>
     <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
-      <button id="gameover-roulette-btn" class="btn-pill btn-roulette" style="font-size:1.2rem; padding:14px 26px; display:none; box-shadow:0 0 20px rgba(236,72,153,0.6);" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome(); openRouletteModal(activeRouletteMode);">🎯 Girar Ruleta (Siguiente Niño/a)</button>
-      <button class="btn-pill btn-scores" style="font-size:1.18rem; padding:12px 26px;" onclick="document.getElementById('gameover-modal').classList.remove('active'); confirmStartGame(lastSelectedSeconds);">🔄 Jugar Otra Vez</button>
-      <button class="btn-pill btn-menu" style="font-size:1.18rem; padding:12px 26px;" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome();">🏠 Menú Principal</button>
+      <button id="gameover-roulette-btn" class="btn-pill btn-roulette" style="font-size:1.18rem; padding:13px 24px; display:none; box-shadow:0 0 20px rgba(236,72,153,0.6);" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome(); openRouletteModal(activeRouletteMode);">🎯 Girar Ruleta (Siguiente Niño/a)</button>
+      <button class="btn-pill btn-scores" style="font-size:1.15rem; padding:12px 24px;" onclick="document.getElementById('gameover-modal').classList.remove('active'); confirmStartGame(lastSelectedSeconds);">🔄 Jugar Otra Vez</button>
+      <button class="btn-pill btn-menu" style="font-size:1.15rem; padding:12px 24px;" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome();">🏠 Menú Principal</button>
     </div>
   </div>
 </div>
 
 <header>
   <div class="top-left">
-    <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú Principal</button>
-    <div class="student-card" onclick="playWelcomeSpeech()">
+    <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+    <div class="student-card" onclick="playWelcomeSpeech()" title="Escuchar presentación y dato curioso">
       <div class="anime-avatar-box">
-        <svg viewBox="0 0 100 100" width="46" height="46">
-          <circle cx="50" cy="52" r="38" fill="#fed7aa"/>
-          <path d="M22 44 Q50 12 78 44 Q50 24 22 44" fill="#3b2219"/>
-          <path d="M20 78 Q50 68 80 78 L85 100 L15 100 Z" fill="#0284c7"/>
-          <path d="M32 72 L38 100 M50 69 L50 100 M68 72 L62 100" stroke="#facc15" stroke-width="4"/>
-          <circle cx="38" cy="50" r="4.5" fill="#0f172a"/><circle cx="62" cy="50" r="4.5" fill="#0f172a"/>
-          <path d="M42 62 Q50 70 58 62" stroke="#e11d48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <text x="2" y="46" font-size="15">👍</text><text x="76" y="46" font-size="15">👍</text>
-        </svg>
+        <span style="font-size:1.75rem;">🦉</span>
       </div>
       <div class="student-info">
-        <div><span class="badge-sda">INFANTIL 5 AÑOS</span><small style="color:#fde047; font-weight:700;">Edición Real ✨</small></div>
-        <h1 class="neon-title" style="font-size:0.9rem; color:#38bdf8;">Iván Cañadilla Méndez</h1>
+        <div><span class="badge-sda">INFANTIL 5 AÑOS</span><small style="color:#fde047; font-weight:700;">¡Toca aquí! 🔊</small></div>
+        <h1 class="title-3d-sm" style="font-size:0.94rem;">Exploradores del Cielo</h1>
       </div>
     </div>
   </div>
@@ -725,33 +818,48 @@
       <button onclick="addExtraTime()" style="background:#f59e0b; color:#000; border:none; border-radius:8px; padding:2px 7px; font-weight:800; cursor:pointer; font-size:0.8rem;">+30s</button>
     </div>
     <button id="music-btn" class="btn-pill btn-music" onclick="toggleAmbience()">🎵 Música: OFF</button>
-    <select id="music-style-select" onchange="changeMusicStyle(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #10b981; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.82rem; cursor:pointer; outline:none;">
+    <select id="music-style-select" onchange="changeMusicStyle(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #34d399; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.8rem; cursor:pointer; outline:none;">
       <option value="jurasica">🦖 Aventura Orquestal</option>
       <option value="bosque">🌿 Bosque Vivo</option>
       <option value="arcade">🎮 Marimba Arcade</option>
       <option value="piano">🎹 Piano Acústico</option>
     </select>
-    <select id="voice-mode-select" onchange="changeVoiceMode(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #10b981; border-radius:50px; padding:7px 12px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.85rem; cursor:pointer; outline:none;">
+    <select id="voice-mode-select" onchange="changeVoiceMode(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #34d399; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.82rem; cursor:pointer; outline:none;">
       <option value="voz1">🗣️ Voz 1</option>
       <option value="voz2">🗣️ Voz 2</option>
       <option value="voz3">🗣️ Voz 3</option>
     </select>
-    <button class="btn-pill btn-roulette" onclick="openRouletteModal('aula')">🎯 Ruleta Aula <span id="rem-count" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">24</span></button>
-    <button class="btn-pill" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6); border:2px solid #c4b5fd;" onclick="openRouletteModal('custom')">🔢 Ruleta 1-25 <span id="rem-count-custom" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">25</span></button>
+    <button class="btn-pill btn-roulette" onclick="openRouletteModal('aula')">🎯 Ruleta 5 Años B <span id="rem-count" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">24</span></button>
+    <button class="btn-pill" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6); border:2px solid #c4b5fd;" onclick="openRouletteModal('custom')">🎤 Otra Clase <span id="rem-count-custom" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">25</span></button>
     <button class="btn-pill btn-scores" onclick="showScores()">📊 Puntos</button>
     <div class="turn-pill">
-      <span>EN PIZARRA</span>
-      <strong id="active-student-label">Iván</strong>
+      <span>TURNO DE</span>
+      <strong id="active-student-label">5 Años B</strong>
     </div>
-    <button class="btn-pill" style="background:linear-gradient(135deg,#0ea5e9,#2563eb); border:2px solid #bae6fd;" onclick="toggleFullScreenApp()" title="Modo App Pantalla Completa">⛶ App</button>
+    <button class="btn-pill" style="background:linear-gradient(135deg,#0ea5e9,#2563eb); border:2px solid #bae6fd;" onclick="toggleFullScreenApp()" title="Pantalla Completa">⛶</button>
   </div>
 </header>
 
 <main>
   <section id="sec-home" class="view-sec active">
     <div class="hero-banner">
-      <h2 class="neon-title" style="font-size:1.85rem; color:#fbbf24;">🦅 Juego Infantil 5 Años: Exploradores del Cielo 🕊️</h2>
-      <p>12 juegos interactivos con música orquestal, cantos reales de aves, movimiento fluido y Comecocos de laberinto</p>
+      <h2 class="title-3d" style="font-size:clamp(1.65rem, 3.2vw, 2.55rem);">🦅 INFANTIL 5 AÑOS · EXPLORADORES DEL CIELO 🕊️</h2>
+      <div class="curiosity-banner">
+        <div class="curiosity-text-wrap">
+          <div id="home-fact-icon" class="curiosity-emoji">🦉</div>
+          <div>
+            <div style="font-size:0.82rem; color:#fde047; font-weight:800; letter-spacing:0.6px; text-transform:uppercase;">💡 ¿Sabías qué? — Curiosidad Animal</div>
+            <div id="home-fact-text" style="font-size:1.02rem; color:#f8fafc; font-weight:600; line-height:1.3;">
+              ¡El colibrí es la única ave del mundo capaz de volar hacia atrás y bate sus alas hasta 80 veces por segundo!
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn-pill btn-scores" onclick="speakHomeCuriosity()">🔊 Escuchar</button>
+          <button class="btn-pill btn-music" onclick="nextHomeCuriosity(true)">✨ Otro dato</button>
+          <button class="btn-pill btn-pause" onclick="playRandomSurpriseGame()">🎮 ¡A jugar!</button>
+        </div>
+      </div>
     </div>
     <div class="games-grid" id="main-grid"></div>
   </section>
@@ -759,7 +867,7 @@
   <section id="sec-scores" class="view-sec">
     <div class="stage-box">
       <div class="stage-header">
-        <div class="stage-title neon-title">📊 Clasificación y Porcentajes del Aula</div>
+        <div class="stage-title title-3d-sm">📊 Clasificación y Porcentajes del Aula</div>
         <div style="display:flex; gap:8px;">
           <button class="btn-pill" style="background:#475569;" onclick="clearStats()">🔄 Poner a Cero</button>
           <button class="btn-pill btn-menu" onclick="goHome()">🏠 Volver</button>
@@ -779,58 +887,137 @@
   </section>
 </main>
 
+<!-- PIE DE PÁGINA CON ENLACES A INSTAGRAM -->
+<footer class="ig-footer">
+  <span style="color:#fde047; font-weight:700; font-size:0.98rem;">✨ ¡Síguenos para más aventuras de Infantil 5 Años!</span>
+  <a class="ig-link-btn" href="https://www.instagram.com/laprofeperdia/" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    <span>Instagram @laprofeperdia</span>
+  </a>
+  <a class="ig-link-btn" style="background:linear-gradient(135deg,#0284c7,#7c3aed,#ec4899);" href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    <span>Instagram CEIP Muelle del Tinto</span>
+  </a>
+</footer>
+
 <script src="audio.js"></script>
 <script src="canvas-art.js"></script>
 <script>
 // ============================================================================
-// AMBIENT LIVING NIGHT-SKY BACKGROUND (subtle stars & fireflies behind menus)
+// CIELO VIVO CON NUBES SUAVES Y AVES REALES VOLANDO DE VEZ EN CUANDO
 // ============================================================================
-(function initAmbientSky() {
+(function initLivingBirdSky() {
   const c = document.getElementById("ambientSkyCanvas");
   if (!c) return;
   const ctx = c.getContext("2d");
-  let stars = [];
+
+  const BIRD_PALETTES = [
+    { body: "#ef4444", head: "#ef4444", wing: "#facc15", wingDark: "#2563eb", tail: "#1d4ed8", beak: "#fef08a" }, // Guacamayo
+    { body: "#f472b6", head: "#f472b6", wing: "#ec4899", wingDark: "#db2777", tail: "#fbcfe8", beak: "#0f172a" }, // Flamenco
+    { body: "#ffffff", head: "#ffffff", wing: "#1e293b", wingDark: "#334155", tail: "#0f172a", beak: "#ef4444" }, // Cigüeña
+    { body: "#10b981", head: "#059669", wing: "#34d399", wingDark: "#047857", tail: "#065f46", beak: "#f59e0b" }, // Colibrí gigante
+    { body: "#78350f", head: "#ffffff", wing: "#92400e", wingDark: "#451a03", tail: "#f8fafc", beak: "#facc15" }  // Águila
+  ];
+
+  let clouds = [];
+  let flyers = [];
+  let sparkles = [];
+  let spawnCooldown = 1.5;
+
   function resize() {
     c.width = window.innerWidth;
     c.height = window.innerHeight;
-    stars = Array.from({ length: 70 }, () => ({
+    clouds = Array.from({ length: 7 }, (_, i) => ({
+      x: (i / 7) * (c.width + 260) - 100,
+      y: 70 + (i % 4) * (c.height * 0.17),
+      w: 75 + Math.random() * 55,
+      spd: 10 + Math.random() * 14,
+      alpha: 0.22 + Math.random() * 0.2
+    }));
+    sparkles = Array.from({ length: 28 }, () => ({
       x: Math.random() * c.width,
       y: Math.random() * c.height,
-      r: Math.random() * 1.8 + 0.5,
-      vy: -(Math.random() * 6 + 2),
-      vx: (Math.random() - 0.5) * 4,
-      phase: Math.random() * Math.PI * 2,
-      warm: Math.random() < 0.25
+      r: Math.random() * 2.2 + 0.8,
+      phase: Math.random() * Math.PI * 2
     }));
   }
   resize();
   window.addEventListener("resize", resize);
-  let t = 0;
-  function frame() {
-    t += 0.016;
+
+  function spawnSkyBird() {
+    const fromLeft = Math.random() < 0.5;
+    flyers.push({
+      x: fromLeft ? -60 : c.width + 60,
+      y: 85 + Math.random() * (c.height * 0.55),
+      vx: (fromLeft ? 1 : -1) * (58 + Math.random() * 52),
+      dir: fromLeft ? 1 : -1,
+      scale: 0.72 + Math.random() * 0.55,
+      bobAmp: 10 + Math.random() * 14,
+      bobPhase: Math.random() * Math.PI * 2,
+      palette: BIRD_PALETTES[Math.floor(Math.random() * BIRD_PALETTES.length)]
+    });
+  }
+
+  let t = 0, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    t += dt;
     ctx.clearRect(0, 0, c.width, c.height);
-    stars.forEach(s => {
-      s.x = (s.x + s.vx * 0.016 + c.width) % c.width;
-      s.y = (s.y + s.vy * 0.016 + c.height) % c.height;
-      const a = 0.2 + 0.55 * Math.abs(Math.sin(t * 1.4 + s.phase));
-      ctx.fillStyle = s.warm ? `rgba(253, 224, 71, ${a})` : `rgba(186, 230, 253, ${a})`;
+
+    // Sunbeams subtle glow in upper right
+    const sunG = ctx.createRadialGradient(c.width * 0.88, 60, 15, c.width * 0.88, 60, 260);
+    sunG.addColorStop(0, "rgba(254, 249, 195, 0.42)");
+    sunG.addColorStop(1, "rgba(254, 249, 195, 0)");
+    ctx.fillStyle = sunG;
+    ctx.beginPath(); ctx.arc(c.width * 0.88, 60, 260, 0, Math.PI * 2); ctx.fill();
+
+    // Soft clouds
+    clouds.forEach(cl => {
+      cl.x += cl.spd * dt;
+      if (cl.x > c.width + 180) cl.x = -180;
+      ctx.fillStyle = `rgba(255, 255, 255, ${cl.alpha})`;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.ellipse(cl.x, cl.y, cl.w, cl.w * 0.3, 0, 0, Math.PI * 2);
+      ctx.ellipse(cl.x - cl.w * 0.38, cl.y - cl.w * 0.12, cl.w * 0.48, cl.w * 0.26, 0, 0, Math.PI * 2);
+      ctx.ellipse(cl.x + cl.w * 0.36, cl.y - cl.w * 0.08, cl.w * 0.5, cl.w * 0.24, 0, 0, Math.PI * 2);
       ctx.fill();
     });
+
+    // Subtle floating sparkles
+    sparkles.forEach(s => {
+      const a = 0.15 + 0.45 * Math.abs(Math.sin(t * 1.6 + s.phase));
+      ctx.fillStyle = `rgba(254, 249, 195, ${a})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Occasional flying real birds crossing the sky!
+    spawnCooldown -= dt;
+    if (spawnCooldown <= 0 && flyers.length < 3) {
+      spawnSkyBird();
+      spawnCooldown = 4.2 + Math.random() * 4.5;
+    }
+    for (let i = flyers.length - 1; i >= 0; i--) {
+      const b = flyers[i];
+      b.x += b.vx * dt;
+      const by = b.y + Math.sin(t * 2.1 + b.bobPhase) * b.bobAmp;
+      RealCanvasArt.drawSkyFlyerBird(ctx, b.x, by, b.scale, b.palette, t, b.dir);
+      if (b.x < -120 || b.x > c.width + 120) flyers.splice(i, 1);
+    }
+
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
 
 // ============================================================================
-// BASE DE DATOS DE ANIMALES + FALLBACK SVG + FOTOS REALES DE WIKIPEDIA
+// BANCO AMPLIADO DE 37 ANIMALES (CON 5 AVES REALES NUEVAS)
 // ============================================================================
 const ANIMALS = {
   ciguena: {
     name: "CIGÜEÑA",
     clue: "Ave migratoria blanca y negra de patas rojas largas que hace grandes nidos",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><circle cx="165" cy="35" r="20" fill="#fde047"/><ellipse cx="100" cy="182" rx="65" ry="14" fill="#92400e"/><line x1="92" y1="120" x2="88" y2="176" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><line x1="110" y1="120" x2="115" y2="176" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="108" rx="38" ry="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M75 100 Q105 92 135 112 Q115 128 80 116 Z" fill="#1e293b"/><path d="M74 96 Q62 60 75 42" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="77" cy="40" r="13" fill="#ffffff"/><polygon points="65,36 20,44 65,45" fill="#ef4444"/><circle cx="73" cy="38" r="3" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><circle cx="165" cy="35" r="20" fill="#fde047"/><ellipse cx="100" cy="182" rx="65" ry="14" fill="#92400e"/><line x1="92" y1="120" x2="88" y2="176" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><line x1="110" y1="120" x2="115" y2="176" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="108" rx="38" ry="24" fill="#ffffff"/><path d="M75 100 Q105 92 135 112 Q115 128 80 116 Z" fill="#1e293b"/><path d="M74 96 Q62 60 75 42" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="77" cy="40" r="13" fill="#ffffff"/><polygon points="65,36 20,44 65,45" fill="#ef4444"/><circle cx="73" cy="38" r="3" fill="#0f172a"/></svg>`
   },
   cisne: {
     name: "CISNE",
@@ -840,67 +1027,67 @@ const ANIMALS = {
   pavoreal: {
     name: "PAVO REAL",
     clue: "Ave famosa por abrir su enorme cola en abanico llena de plumas brillantes",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><circle cx="100" cy="115" r="72" fill="#15803d" stroke="#22c55e" stroke-width="4"/><circle cx="60" cy="85" r="10" fill="#eab308"/><circle cx="100" cy="60" r="10" fill="#eab308"/><circle cx="140" cy="85" r="10" fill="#eab308"/><ellipse cx="100" cy="135" rx="22" ry="30" fill="#1d4ed8"/><circle cx="100" cy="92" r="13" fill="#2563eb"/><polygon points="100,92 114,96 100,99" fill="#f59e0b"/><circle cx="97" cy="90" r="2.5" fill="#fff"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><circle cx="100" cy="115" r="72" fill="#15803d" stroke="#22c55e" stroke-width="4"/><circle cx="60" cy="85" r="10" fill="#eab308"/><circle cx="100" cy="60" r="10" fill="#eab308"/><circle cx="140" cy="85" r="10" fill="#eab308"/><ellipse cx="100" cy="135" rx="22" ry="30" fill="#1d4ed8"/><circle cx="100" cy="92" r="13" fill="#2563eb"/><polygon points="100,92 114,96 100,99" fill="#f59e0b"/></svg>`
   },
   colibri: {
     name: "COLIBRÍ",
     clue: "Pájaro diminuto color esmeralda que bate sus alas rapidísimo y vuela hacia atrás",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfdf5"/><circle cx="165" cy="95" r="22" fill="#f43f5e"/><circle cx="165" cy="95" r="9" fill="#fde047"/><ellipse cx="75" cy="72" rx="28" ry="12" transform="rotate(-30 75 72)" fill="#34d399" opacity="0.85"/><ellipse cx="88" cy="105" rx="26" ry="15" transform="rotate(-20 88 105)" fill="#059669"/><circle cx="108" cy="92" r="13" fill="#10b981"/><path d="M108 95 Q118 98 112 105 Z" fill="#e11d48"/><line x1="120" y1="92" x2="155" y2="94" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="111" cy="89" r="3" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfdf5"/><circle cx="165" cy="95" r="22" fill="#f43f5e"/><circle cx="165" cy="95" r="9" fill="#fde047"/><ellipse cx="75" cy="72" rx="28" ry="12" transform="rotate(-30 75 72)" fill="#34d399"/><ellipse cx="88" cy="105" rx="26" ry="15" transform="rotate(-20 88 105)" fill="#059669"/><circle cx="108" cy="92" r="13" fill="#10b981"/><line x1="120" y1="92" x2="155" y2="94" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/></svg>`
   },
   buho: {
     name: "BÚHO",
     clue: "Cazador nocturno de grandes ojos redondos con mirada mágica en la oscuridad",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1e1b4b"/><circle cx="38" cy="40" r="16" fill="#fef08a"/><rect x="20" y="162" width="160" height="12" rx="6" fill="#78350f"/><ellipse cx="100" cy="122" rx="42" ry="46" fill="#92400e"/><ellipse cx="100" cy="130" rx="26" ry="30" fill="#fde68a"/><polygon points="65,65 55,42 82,58" fill="#78350f"/><polygon points="135,65 145,42 118,58" fill="#78350f"/><circle cx="100" cy="78" r="36" fill="#b45309"/><circle cx="84" cy="76" r="15" fill="#facc15"/><circle cx="84" cy="76" r="7" fill="#0f172a"/><circle cx="116" cy="76" r="15" fill="#facc15"/><circle cx="116" cy="76" r="7" fill="#0f172a"/><polygon points="95,86 105,86 100,98" fill="#f97316"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1e1b4b"/><circle cx="38" cy="40" r="16" fill="#fef08a"/><ellipse cx="100" cy="122" rx="42" ry="46" fill="#92400e"/><ellipse cx="100" cy="130" rx="26" ry="30" fill="#fde68a"/><circle cx="100" cy="78" r="36" fill="#b45309"/><circle cx="84" cy="76" r="15" fill="#facc15"/><circle cx="84" cy="76" r="7" fill="#0f172a"/><circle cx="116" cy="76" r="15" fill="#facc15"/><circle cx="116" cy="76" r="7" fill="#0f172a"/><polygon points="95,86 105,86 100,98" fill="#f97316"/></svg>`
   },
   aguila: {
     name: "ÁGUILA",
     clue: "Gran ave rapaz con cabeza blanca, pico curvo amarillo y supervista desde el cielo",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><path d="M12 85 Q60 55 100 95 Q140 55 188 85 Q145 120 100 112 Q55 120 12 85 Z" fill="#5c2d16"/><ellipse cx="100" cy="115" rx="24" ry="32" fill="#78350f"/><circle cx="100" cy="78" r="20" fill="#ffffff"/><path d="M98 76 Q124 76 118 92 Q105 90 98 86 Z" fill="#facc15"/><circle cx="96" cy="73" r="3.5" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><path d="M12 85 Q60 55 100 95 Q140 55 188 85 Q145 120 100 112 Q55 120 12 85 Z" fill="#5c2d16"/><ellipse cx="100" cy="115" rx="24" ry="32" fill="#78350f"/><circle cx="100" cy="78" r="20" fill="#ffffff"/><path d="M98 76 Q124 76 118 92 Q105 90 98 86 Z" fill="#facc15"/></svg>`
   },
   halcon: {
     name: "HALCÓN",
     clue: "El ave más rápida del planeta cuando se lanza en picado supersónico",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dbeafe"/><line x1="25" y1="35" x2="65" y2="75" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><line x1="140" y1="30" x2="175" y2="65" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><polygon points="100,165 45,75 85,90 100,55 115,90 155,75" fill="#475569"/><circle cx="100" cy="125" r="18" fill="#334155"/><polygon points="95,140 105,140 100,158" fill="#facc15"/><circle cx="94" cy="122" r="3" fill="#fff"/><circle cx="106" cy="122" r="3" fill="#fff"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dbeafe"/><polygon points="100,165 45,75 85,90 100,55 115,90 155,75" fill="#475569"/><circle cx="100" cy="125" r="18" fill="#334155"/><polygon points="95,140 105,140 100,158" fill="#facc15"/></svg>`
   },
   pato: {
     name: "PATO",
     clue: "Ave acuática con pico ancho naranja, cabeza verde y patas palmeadas",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bfdbfe"/><rect y="142" width="200" height="58" fill="#2563eb"/><ellipse cx="95" cy="132" rx="44" ry="24" fill="#9a3412"/><circle cx="128" cy="92" r="20" fill="#15803d"/><ellipse cx="155" cy="95" rx="16" ry="7" fill="#f59e0b"/><circle cx="133" cy="88" r="3.5" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bfdbfe"/><rect y="142" width="200" height="58" fill="#2563eb"/><ellipse cx="95" cy="132" rx="44" ry="24" fill="#9a3412"/><circle cx="128" cy="92" r="20" fill="#15803d"/><ellipse cx="155" cy="95" rx="16" ry="7" fill="#f59e0b"/></svg>`
   },
   loro: {
     name: "LORO",
     clue: "Ave tropical roja, amarilla y azul muy parlanchina con pico curvo",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef3c7"/><ellipse cx="100" cy="118" rx="32" ry="48" fill="#ef4444"/><path d="M85 95 Q132 100 122 150 Q85 140 85 95 Z" fill="#eab308"/><circle cx="100" cy="68" r="24" fill="#ef4444"/><circle cx="106" cy="64" r="10" fill="#ffffff"/><circle cx="108" cy="64" r="4" fill="#0f172a"/><path d="M118 58 Q142 62 130 82 Q118 78 118 70 Z" fill="#fde047"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef3c7"/><ellipse cx="100" cy="118" rx="32" ry="48" fill="#ef4444"/><path d="M85 95 Q132 100 122 150 Q85 140 85 95 Z" fill="#eab308"/><circle cx="100" cy="68" r="24" fill="#ef4444"/><path d="M118 58 Q142 62 130 82 Q118 78 118 70 Z" fill="#fde047"/></svg>`
   },
   tucan: {
     name: "TUCÁN",
     clue: "Ave negra de la selva famosa por su enorme pico de color naranja brillante",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><ellipse cx="78" cy="122" rx="34" ry="44" fill="#0f172a"/><circle cx="82" cy="78" r="24" fill="#0f172a"/><ellipse cx="88" cy="86" rx="14" ry="16" fill="#facc15"/><path d="M98 62 Q168 62 162 94 Q125 98 98 92 Z" fill="#f97316"/><circle cx="88" cy="74" r="4" fill="#38bdf8"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><ellipse cx="78" cy="122" rx="34" ry="44" fill="#0f172a"/><circle cx="82" cy="78" r="24" fill="#0f172a"/><ellipse cx="88" cy="86" rx="14" ry="16" fill="#facc15"/><path d="M98 62 Q168 62 162 94 Q125 98 98 92 Z" fill="#f97316"/></svg>`
   },
   flamenco: {
     name: "FLAMENCO",
     clue: "Ave de color rosa con cuello largo y patas larguísimas que vive en las marismas",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fce7f3"/><line x1="95" y1="125" x2="95" y2="188" stroke="#ec4899" stroke-width="5"/><ellipse cx="100" cy="112" rx="34" ry="22" fill="#f472b6"/><path d="M75 105 Q55 60 78 42" stroke="#f472b6" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="82" cy="42" r="12" fill="#f472b6"/><path d="M92 40 Q110 42 106 56 L92 48 Z" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fce7f3"/><line x1="95" y1="125" x2="95" y2="188" stroke="#ec4899" stroke-width="5"/><ellipse cx="100" cy="112" rx="34" ry="22" fill="#f472b6"/><path d="M75 105 Q55 60 78 42" stroke="#f472b6" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="82" cy="42" r="12" fill="#f472b6"/></svg>`
   },
   gallina: {
     name: "GALLINA",
     clue: "Ave doméstica de granja con cresta roja que pone huevos",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef9c3"/><circle cx="115" cy="52" r="8" fill="#ef4444"/><circle cx="124" cy="55" r="8" fill="#ef4444"/><ellipse cx="95" cy="122" rx="45" ry="36" fill="#d97706"/><circle cx="122" cy="82" r="22" fill="#ea580c"/><polygon points="142,78 160,84 142,90" fill="#facc15"/><circle cx="128" cy="78" r="3.5" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef9c3"/><circle cx="115" cy="52" r="8" fill="#ef4444"/><ellipse cx="95" cy="122" rx="45" ry="36" fill="#d97706"/><circle cx="122" cy="82" r="22" fill="#ea580c"/><polygon points="142,78 160,84 142,90" fill="#facc15"/></svg>`
   },
   paloma: {
     name: "PALOMA",
     clue: "Ave gris suave y pacífica que vuela por las plazas y parques",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><ellipse cx="98" cy="120" rx="38" ry="26" fill="#94a3b8"/><circle cx="124" cy="86" r="18" fill="#94a3b8"/><polygon points="140,84 156,88 140,92" fill="#f59e0b"/><circle cx="128" cy="82" r="3" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><ellipse cx="98" cy="120" rx="38" ry="26" fill="#94a3b8"/><circle cx="124" cy="86" r="18" fill="#94a3b8"/><polygon points="140,84 156,88 140,92" fill="#f59e0b"/></svg>`
   },
   golondrina: {
     name: "GOLONDRINA",
     clue: "Ave migratoria de cola ahorquillada que anuncia la llegada de la primavera",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><polygon points="35,145 75,110 55,155" fill="#1e3a8a"/><path d="M55 95 Q100 65 155 85 Q115 120 70 115 Z" fill="#1e3a8a"/><circle cx="135" cy="88" r="15" fill="#1e3a8a"/><circle cx="138" cy="92" r="9" fill="#dc2626"/><polygon points="148,86 164,89 148,93" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><polygon points="35,145 75,110 55,155" fill="#1e3a8a"/><path d="M55 95 Q100 65 155 85 Q115 120 70 115 Z" fill="#1e3a8a"/><circle cx="135" cy="88" r="15" fill="#1e3a8a"/><circle cx="138" cy="92" r="9" fill="#dc2626"/></svg>`
   },
   pelicano: {
     name: "PELÍCANO",
     clue: "Ave marina voladora con una gran bolsa amarilla debajo del pico para pescar",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><rect y="150" width="200" height="50" fill="#0284c7"/><ellipse cx="85" cy="130" rx="40" ry="26" fill="#f8fafc"/><circle cx="105" cy="78" r="18" fill="#f8fafc"/><path d="M118 75 L172 78 Q165 118 118 102 Z" fill="#facc15"/><line x1="118" y1="75" x2="174" y2="78" stroke="#ea580c" stroke-width="5"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bae6fd"/><rect y="150" width="200" height="50" fill="#0284c7"/><ellipse cx="85" cy="130" rx="40" ry="26" fill="#f8fafc"/><circle cx="105" cy="78" r="18" fill="#f8fafc"/><path d="M118 75 L172 78 Q165 118 118 102 Z" fill="#facc15"/></svg>`
   },
   gaviota: {
     name: "GAVIOTA",
@@ -910,82 +1097,107 @@ const ANIMALS = {
   pinguino: {
     name: "PINGÜINO",
     clue: "Ave marina que viste de esmoquin blanco y negro y nada genial en el hielo",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><ellipse cx="100" cy="115" rx="38" ry="52" fill="#0f172a"/><ellipse cx="100" cy="122" rx="24" ry="38" fill="#ffffff"/><circle cx="90" cy="82" r="4" fill="#fff"/><circle cx="110" cy="82" r="4" fill="#fff"/><polygon points="94,90 106,90 100,102" fill="#f97316"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><ellipse cx="100" cy="115" rx="38" ry="52" fill="#0f172a"/><ellipse cx="100" cy="122" rx="24" ry="38" fill="#ffffff"/><polygon points="94,90 106,90 100,102" fill="#f97316"/></svg>`
   },
   murcielago: {
     name: "MURCIÉLAGO",
     clue: "Único mamífero volador nocturno con alas oscuras y orejas grandes",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#2e1065"/><path d="M15 95 Q55 60 85 100 Q60 125 35 120 Z" fill="#4c1d95" stroke="#a855f7" stroke-width="2"/><path d="M185 95 Q145 60 115 100 Q140 125 165 120 Z" fill="#4c1d95" stroke="#a855f7" stroke-width="2"/><ellipse cx="100" cy="108" rx="22" ry="28" fill="#3b0764"/><circle cx="92" cy="88" r="4" fill="#facc15"/><circle cx="108" cy="88" r="4" fill="#facc15"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#2e1065"/><path d="M15 95 Q55 60 85 100 Q60 125 35 120 Z" fill="#4c1d95"/><path d="M185 95 Q145 60 115 100 Q140 125 165 120 Z" fill="#4c1d95"/><ellipse cx="100" cy="108" rx="22" ry="28" fill="#3b0764"/></svg>`
   },
   perro: {
     name: "PERRO",
     clue: "Mamífero doméstico de cuatro patas y orejas caídas que ladra",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffedd5"/><ellipse cx="56" cy="95" rx="16" ry="32" transform="rotate(15 56 95)" fill="#78350f"/><ellipse cx="144" cy="95" rx="16" ry="32" transform="rotate(-15 144 95)" fill="#78350f"/><circle cx="100" cy="100" r="44" fill="#d97706"/><ellipse cx="100" cy="116" rx="24" ry="18" fill="#fef3c7"/><circle cx="84" cy="88" r="6" fill="#0f172a"/><circle cx="116" cy="88" r="6" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffedd5"/><ellipse cx="56" cy="95" rx="16" ry="32" fill="#78350f"/><ellipse cx="144" cy="95" rx="16" ry="32" fill="#78350f"/><circle cx="100" cy="100" r="44" fill="#d97706"/></svg>`
   },
   gato: {
     name: "GATO",
     clue: "Mamífero con bigotes, orejas puntiagudas y cuatro patas que maúlla",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3e8ff"/><polygon points="60,85 55,40 92,65" fill="#64748b"/><polygon points="140,85 145,40 108,65" fill="#64748b"/><circle cx="100" cy="105" r="44" fill="#94a3b8"/><circle cx="82" cy="95" r="7" fill="#22c55e"/><circle cx="118" cy="95" r="7" fill="#22c55e"/><polygon points="95,110 105,110 100,118" fill="#f472b6"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3e8ff"/><polygon points="60,85 55,40 92,65" fill="#64748b"/><polygon points="140,85 145,40 108,65" fill="#64748b"/><circle cx="100" cy="105" r="44" fill="#94a3b8"/></svg>`
   },
   caballo: {
     name: "CABALLO",
     clue: "Mamífero grande con cuatro patas con pezuñas que galopa por el campo",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><ellipse cx="100" cy="85" rx="30" ry="24" fill="#92400e"/><polygon points="75,72 65,45 85,62" fill="#92400e"/><polygon points="125,72 135,45 115,62" fill="#92400e"/><circle cx="88" cy="80" r="4" fill="#0f172a"/><circle cx="112" cy="80" r="4" fill="#0f172a"/><path d="M85 96 Q100 102 115 96 L125 145 Q100 155 75 145 Z" fill="#92400e"/><rect x="80" y="145" width="8" height="42" fill="#78350f"/><rect x="112" y="145" width="8" height="42" fill="#78350f"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><ellipse cx="100" cy="85" rx="30" ry="24" fill="#92400e"/><path d="M85 96 Q100 102 115 96 L125 145 Q100 155 75 145 Z" fill="#92400e"/></svg>`
   },
   conejo: {
     name: "CONEJO",
     clue: "Mamífero suave de orejas muy largas que da saltos y come zanahorias",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fae8ff"/><ellipse cx="82" cy="55" rx="12" ry="36" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="118" cy="55" rx="12" ry="36" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="100" cy="118" r="40" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><circle cx="85" cy="110" r="5" fill="#e11d48"/><circle cx="115" cy="110" r="5" fill="#e11d48"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fae8ff"/><ellipse cx="82" cy="55" rx="12" ry="36" fill="#f8fafc"/><ellipse cx="118" cy="55" rx="12" ry="36" fill="#f8fafc"/><circle cx="100" cy="118" r="40" fill="#ffffff"/></svg>`
   },
   tortuga: {
     name: "TORTUGA",
     clue: "Reptil ovíparo que nace de un huevo y lleva su duro caparazón a cuestas",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfccb"/><circle cx="65" cy="145" r="12" fill="#4d7c0f"/><circle cx="125" cy="145" r="12" fill="#4d7c0f"/><path d="M45 138 A52 50 0 0 1 145 138 Z" fill="#15803d" stroke="#166534" stroke-width="4"/><circle cx="160" cy="122" r="16" fill="#65a30d"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfccb"/><path d="M45 138 A52 50 0 0 1 145 138 Z" fill="#15803d"/><circle cx="160" cy="122" r="16" fill="#65a30d"/></svg>`
   },
   mariposa: {
     name: "MARIPOSA",
     clue: "Insecto ovíparo con antenas y cuatro alas llenas de colores brillantes",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fdf4ff"/><circle cx="68" cy="80" r="34" fill="#ec4899"/><circle cx="132" cy="80" r="34" fill="#ec4899"/><circle cx="74" cy="128" r="24" fill="#a855f7"/><circle cx="126" cy="128" r="24" fill="#a855f7"/><rect x="95" y="62" width="10" height="82" rx="5" fill="#1e293b"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fdf4ff"/><circle cx="68" cy="80" r="34" fill="#ec4899"/><circle cx="132" cy="80" r="34" fill="#ec4899"/><rect x="95" y="62" width="10" height="82" rx="5" fill="#1e293b"/></svg>`
   },
   abeja: {
     name: "ABEJA",
     clue: "Insecto volador con rayas amarillas y negras que fabrica rica miel",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fefce8"/><ellipse cx="88" cy="70" rx="18" ry="26" fill="#bae6fd" opacity="0.8"/><ellipse cx="112" cy="70" rx="18" ry="26" fill="#bae6fd" opacity="0.8"/><ellipse cx="100" cy="110" rx="44" ry="30" fill="#facc15" stroke="#0f172a" stroke-width="3"/><line x1="85" y1="82" x2="85" y2="138" stroke="#0f172a" stroke-width="10"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fefce8"/><ellipse cx="100" cy="110" rx="44" ry="30" fill="#facc15" stroke="#0f172a" stroke-width="3"/><line x1="85" y1="82" x2="85" y2="138" stroke="#0f172a" stroke-width="10"/></svg>`
   },
   canario: {
     name: "CANARIO",
     clue: "Pajarito cantor de color amarillo brillante con trinos muy alegres",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef9c3"/><ellipse cx="95" cy="118" rx="34" ry="24" fill="#facc15"/><circle cx="122" cy="86" r="18" fill="#fde047"/><polygon points="138,83 154,87 138,91" fill="#f97316"/><circle cx="126" cy="82" r="3.5" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef9c3"/><ellipse cx="95" cy="118" rx="34" ry="24" fill="#facc15"/><circle cx="122" cy="86" r="18" fill="#fde047"/><polygon points="138,83 154,87 138,91" fill="#f97316"/></svg>`
   },
   buitre: {
     name: "BUITRE",
     clue: "Gran ave planeadora de alas enormes que aprovecha las corrientes de aire",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffedd5"/><path d="M10 90 Q60 60 100 98 Q140 60 190 90 Q145 122 100 115 Q55 122 10 90 Z" fill="#451a03"/><ellipse cx="100" cy="118" rx="26" ry="32" fill="#78350f"/><circle cx="100" cy="80" r="16" fill="#fda4af"/><path d="M98 78 Q122 78 116 92 L98 86 Z" fill="#475569"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffedd5"/><path d="M10 90 Q60 60 100 98 Q140 60 190 90 Q145 122 100 115 Q55 122 10 90 Z" fill="#451a03"/><circle cx="100" cy="80" r="16" fill="#fda4af"/></svg>`
   },
   lechuza: {
     name: "LECHUZA",
     clue: "Ave nocturna de cara blanca en forma de corazón y vuelo silencioso",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1e1b4b"/><ellipse cx="100" cy="122" rx="38" ry="44" fill="#f8fafc"/><circle cx="100" cy="78" r="34" fill="#ffffff"/><path d="M76 74 Q100 58 124 74 Q118 98 100 104 Q82 98 76 74 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><circle cx="88" cy="78" r="5" fill="#0f172a"/><circle cx="112" cy="78" r="5" fill="#0f172a"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1e1b4b"/><ellipse cx="100" cy="122" rx="38" ry="44" fill="#f8fafc"/><circle cx="100" cy="78" r="34" fill="#ffffff"/></svg>`
   },
   garza: {
     name: "GARZA",
     clue: "Ave zancuda esbelta de cuello largo que pesca en las orillas de los ríos",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><line x1="96" y1="122" x2="96" y2="185" stroke="#64748b" stroke-width="4"/><ellipse cx="100" cy="112" rx="34" ry="20" fill="#cbd5e1"/><path d="M76 104 Q56 62 78 44" stroke="#cbd5e1" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="82" cy="44" r="11" fill="#ffffff"/><polygon points="92,41 128,46 92,49" fill="#f59e0b"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><line x1="96" y1="122" x2="96" y2="185" stroke="#64748b" stroke-width="4"/><ellipse cx="100" cy="112" rx="34" ry="20" fill="#cbd5e1"/><circle cx="82" cy="44" r="11" fill="#ffffff"/></svg>`
   },
   cuervo: {
     name: "CUERVO",
     clue: "Ave muy inteligente de plumaje negro brillante y graznido fuerte",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e2e8f0"/><ellipse cx="95" cy="120" rx="40" ry="26" fill="#0f172a"/><circle cx="124" cy="84" r="19" fill="#0f172a"/><polygon points="140,80 166,86 140,92" fill="#334155"/><circle cx="128" cy="80" r="3.5" fill="#facc15"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e2e8f0"/><ellipse cx="95" cy="120" rx="40" ry="26" fill="#0f172a"/><circle cx="124" cy="84" r="19" fill="#0f172a"/></svg>`
   },
   jilguero: {
     name: "JILGUERO",
     clue: "Pajarito alegre con careta roja y franja amarilla brillante en sus alas",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfccb"/><ellipse cx="96" cy="120" rx="34" ry="24" fill="#a16207"/><ellipse cx="94" cy="120" rx="22" ry="10" fill="#facc15"/><circle cx="122" cy="86" r="17" fill="#ffffff"/><circle cx="128" cy="86" r="11" fill="#ef4444"/><polygon points="138,84 152,87 138,90" fill="#fde047"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ecfccb"/><ellipse cx="96" cy="120" rx="34" ry="24" fill="#a16207"/><ellipse cx="94" cy="120" rx="22" ry="10" fill="#facc15"/><circle cx="122" cy="86" r="17" fill="#ffffff"/><circle cx="128" cy="86" r="11" fill="#ef4444"/></svg>`
   },
   avestruz: {
     name: "AVESTRUZ",
     clue: "El ave más grande y pesada del mundo, corre velozmente pero nunca vuela",
-    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef3c7"/><line x1="92" y1="125" x2="88" y2="188" stroke="#fda4af" stroke-width="6"/><line x1="108" y1="125" x2="112" y2="188" stroke="#fda4af" stroke-width="6"/><ellipse cx="100" cy="110" rx="42" ry="30" fill="#1e293b"/><path d="M84 94 L84 36" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/><circle cx="84" cy="34" r="12" fill="#fda4af"/><polygon points="74,32 56,36 74,40" fill="#f59e0b"/></svg>`
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef3c7"/><ellipse cx="100" cy="110" rx="42" ry="30" fill="#1e293b"/><path d="M84 94 L84 36" stroke="#fda4af" stroke-width="10"/><circle cx="84" cy="34" r="12" fill="#fda4af"/></svg>`
+  },
+  martin: {
+    name: "MARTÍN PESCADOR",
+    clue: "Pájaro azul turquesa y naranja que se zambulle como una flecha en el río para pescar",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e0f2fe"/><ellipse cx="94" cy="122" rx="36" ry="24" fill="#f97316"/><path d="M62 110 Q100 84 132 106 Q104 124 62 110 Z" fill="#0284c7"/><circle cx="124" cy="86" r="18" fill="#0ea5e9"/><polygon points="138,82 178,86 138,91" fill="#0f172a"/></svg>`
+  },
+  petirrojo: {
+    name: "PETIRROJO",
+    clue: "Pajarito simpático y curioso de pecho naranja rojizo que canta en los jardines",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><ellipse cx="98" cy="120" rx="36" ry="28" fill="#78350f"/><ellipse cx="116" cy="112" rx="22" ry="22" fill="#f97316"/><circle cx="122" cy="86" r="18" fill="#92400e"/><polygon points="138,84 152,88 138,91" fill="#1e293b"/></svg>`
+  },
+  abejaruco: {
+    name: "ABEJARUCO",
+    clue: "Ave arcoíris de colores azul, verde y amarillo que atrapa insectos volando",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fef9c3"/><ellipse cx="96" cy="118" rx="38" ry="22" fill="#06b6d4"/><circle cx="124" cy="86" r="17" fill="#d97706"/><circle cx="128" cy="95" r="10" fill="#facc15"/><polygon points="138,84 166,89 138,92" fill="#0f172a"/></svg>`
+  },
+  abubilla: {
+    name: "ABUBILLA",
+    clue: "Ave naranja con alas a rayas blancas y negras y una cresta en forma de corona",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffedd5"/><ellipse cx="96" cy="120" rx="38" ry="24" fill="#fb923c"/><circle cx="124" cy="86" r="17" fill="#fb923c"/><polygon points="110,70 100,44 120,66" fill="#ea580c"/><polygon points="122,68 122,40 132,68" fill="#ea580c"/><polygon points="138,84 170,90 138,92" fill="#1e293b"/></svg>`
+  },
+  carpintero: {
+    name: "CARPINTERO",
+    clue: "Pájaro con gorrito rojo que golpea los troncos con su fuerte pico: ¡toc-toc-toc!",
+    svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dcfce7"/><rect x="148" y="20" width="34" height="170" fill="#78350f"/><ellipse cx="96" cy="120" rx="30" ry="38" fill="#0f172a"/><circle cx="110" cy="76" r="18" fill="#ffffff"/><path d="M98 62 Q112 48 124 66 Z" fill="#ef4444"/><polygon points="124,74 152,78 124,84" fill="#475569"/></svg>`
   }
 };
 
@@ -1011,7 +1223,57 @@ class Deck {
 }
 
 // ============================================================================
-// ESTADO DEL AULA, RULETA Y ESTADÍSTICAS
+// CURIOSIDADES DE PRESENTACIÓN (SIN IVÁN - INFANTIL 5 AÑOS)
+// ============================================================================
+const HOME_CURIOSITIES = new Deck([
+  { icon: "🐦", bird: "colibri", text: "¡El colibrí es la única ave capaz de volar hacia atrás y mueve sus alas 80 veces por segundo!" },
+  { icon: "🦉", bird: "buho", text: "¡El búho vuela en silencio total de noche y puede girar la cabeza casi una vuelta entera!" },
+  { icon: "⚡", bird: "halcon", text: "¡El halcón peregrino es el animal más rápido del planeta: supera los 300 kilómetros por hora!" },
+  { icon: "🦩", bird: "flamenco", text: "¡Los flamencos nacen grises y se vuelven rosas por las algas y camarones que comen en las marismas!" },
+  { icon: "🦜", bird: "tucan", text: "¡El enorme pico del tucán es súper ligero porque por dentro es hueco como una esponja!" },
+  { icon: "🦅", bird: "aguila", text: "¡El águila real tiene una supervista capaz de ver un conejo a más de dos kilómetros de distancia!" },
+  { icon: "🪵", bird: "carpintero", text: "¡El pájaro carpintero golpea los troncos hasta 20 veces por segundo sin que le duela la cabeza!" },
+  { icon: "🐟", bird: "martin", text: "¡El martín pescador se lanza en picado al río como una flecha azul para pescar pececitos!" },
+  { icon: "🦚", bird: "pavoreal", text: "¡El pavo real abre una cola gigante con más de 150 plumas llenas de dibujos brillantes!" },
+  { icon: "🕊️", bird: "ciguena", text: "¡La cigüeña blanca viaja miles de kilómetros cada año cruzando el mar buscando lugares calentitos!" }
+]);
+
+let currentHomeCuriosity = HOME_CURIOSITIES.next();
+
+function renderHomeCuriosity() {
+  const iconEl = document.getElementById("home-fact-icon");
+  const textEl = document.getElementById("home-fact-text");
+  if (iconEl) iconEl.innerText = currentHomeCuriosity.icon;
+  if (textEl) textEl.innerText = currentHomeCuriosity.text;
+}
+
+function nextHomeCuriosity(speakIt = false) {
+  currentHomeCuriosity = HOME_CURIOSITIES.next();
+  renderHomeCuriosity();
+  RealAudio.playBirdCall(currentHomeCuriosity.bird);
+  if (speakIt) speakSequential(`¿Sabías qué? ${currentHomeCuriosity.text}`);
+}
+
+function speakHomeCuriosity() {
+  RealAudio.playBirdCall(currentHomeCuriosity.bird);
+  speakSequential(`¿Sabías qué? ${currentHomeCuriosity.text} ¡Elige un juego y a divertirse!`);
+}
+
+function playWelcomeSpeech() {
+  currentHomeCuriosity = HOME_CURIOSITIES.next();
+  renderHomeCuriosity();
+  RealAudio.playBirdCall(currentHomeCuriosity.bird);
+  speakSequential(`¡Hola exploradores de Infantil 5 Años! ¿Sabías qué? ${currentHomeCuriosity.text} ¡Vamos a jugar!`);
+}
+
+function playRandomSurpriseGame() {
+  RealAudio.init();
+  const pick = [2, 4, 3, 1, 12][Math.floor(Math.random() * 5)];
+  promptTimeAndOpen(pick);
+}
+
+// ============================================================================
+// ESTADO DEL AULA (5 AÑOS B) Y OTRA CLASE CON DICTADO POR VOZ
 // ============================================================================
 const AULA_CLASS_LIST = [
   "Lara Fernández", "Lara Vázquez", "Minerva", "Iván", "Manuel", "Juan", "Fabio",
@@ -1019,14 +1281,14 @@ const AULA_CLASS_LIST = [
   "Chachita", "Adriana", "Sofía", "Amina", "Abby", "María Ruiz", "María V.", "Aarón", "Lucía", "Yanzhi"
 ];
 
-let customClassList = JSON.parse(localStorage.getItem("muelle_tinto_custom_list_v1")) || Array.from({ length: 25 }, (_, i) => `Nº ${i + 1}`);
+let customClassList = JSON.parse(localStorage.getItem("muelle_tinto_custom_list_v2")) || Array.from({ length: 25 }, (_, i) => `Nº ${i + 1}`);
 let activeRouletteMode = "aula";
 let CLASS_LIST = [...AULA_CLASS_LIST];
 
 let statsAula = JSON.parse(localStorage.getItem("muelle_tinto_v16")) || {};
 AULA_CLASS_LIST.forEach(n => { if (!statsAula[n]) statsAula[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
 
-let statsCustom = JSON.parse(localStorage.getItem("muelle_tinto_custom_stats_v1")) || {};
+let statsCustom = JSON.parse(localStorage.getItem("muelle_tinto_custom_stats_v2")) || {};
 customClassList.forEach(n => { if (!statsCustom[n]) statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
 
 let stats = statsAula;
@@ -1034,8 +1296,8 @@ function saveCurrentStats() {
   if (activeRouletteMode === "aula") {
     localStorage.setItem("muelle_tinto_v16", JSON.stringify(statsAula));
   } else {
-    localStorage.setItem("muelle_tinto_custom_stats_v1", JSON.stringify(statsCustom));
-    localStorage.setItem("muelle_tinto_custom_list_v1", JSON.stringify(customClassList));
+    localStorage.setItem("muelle_tinto_custom_stats_v2", JSON.stringify(statsCustom));
+    localStorage.setItem("muelle_tinto_custom_list_v2", JSON.stringify(customClassList));
   }
 }
 
@@ -1048,7 +1310,7 @@ function updateRemainingBadges() {
   if (e2) e2.innerText = custRem;
 }
 
-let activeStudent = "Iván";
+let activeStudent = "5 Años B";
 window.isGamePaused = false;
 let pendingGameId = 1;
 let lastSelectedSeconds = 60;
@@ -1065,18 +1327,13 @@ function recordResult(hit) {
   if (!stats[activeStudent]) stats[activeStudent] = { turns: 1, hits: 0, total: 0, participated: true };
   stats[activeStudent].total++;
   if (hit) stats[activeStudent].hits++;
-  stats[activeStudent].participated = true;
+  if (CLASS_LIST.includes(activeStudent)) stats[activeStudent].participated = true;
   saveCurrentStats();
   updateRemainingBadges();
 }
 
-function playWelcomeSpeech() {
-  RealAudio.playBirdCall("canario");
-  speakSequential("¡Hola! Mi nombre es Iván Cañadilla Méndez. Bienvenidos a Juego Infantil 5 Años. Vamos a jugar con música real, sonidos de aves y un Comecocos de laberinto. ¿Jugamos?");
-}
-
 // ============================================================================
-// RULETA DE FERIA LUMINOSA CON LUCES Y CLAPPER DE MADERA REAL
+// RULETA DE FERIA + DICTADO POR VOZ (SpeechRecognition es-ES)
 // ============================================================================
 let assignedGameFromWheel = null;
 let currentWheelAngle = 0;
@@ -1092,16 +1349,20 @@ const sliceColors = [
 ];
 
 function openRouletteModal(mode) {
+  stopSpeechDictation();
   if (mode) activeRouletteMode = mode;
+  const vBox = document.getElementById("voice-roster-box");
+  if (vBox) vBox.classList.remove("active");
+
   if (activeRouletteMode === "aula") {
     CLASS_LIST = [...AULA_CLASS_LIST];
     stats = statsAula;
-    document.querySelector("#roulette-modal h2").innerText = "🎡 RULETA ESCOLAR DEL AULA (24 ALUMNOS)";
+    document.querySelector("#roulette-modal h2").innerText = "🎡 RULETA CLASE 5 AÑOS B (24 ALUMNOS)";
     document.getElementById("custom-roster-editor").style.display = "none";
   } else {
     CLASS_LIST = [...customClassList];
     stats = statsCustom;
-    document.querySelector("#roulette-modal h2").innerText = "🔢 RULETA OTRA CLASE (1 A 25)";
+    document.querySelector("#roulette-modal h2").innerText = "🎤 RULETA OTRA CLASE (ESCRIBE O DICTA POR VOZ)";
     document.getElementById("custom-roster-editor").style.display = "flex";
   }
   document.getElementById("roulette-modal").classList.add("active");
@@ -1128,6 +1389,141 @@ function editCustomRoster() {
   }
 }
 
+// VOICE DICTATION MODULE FOR CUSTOM CLASS ROULETTE
+let dictatedNames = [];
+let speechRec = null;
+let isDictating = false;
+
+function toggleVoiceDictationPanel() {
+  const box = document.getElementById("voice-roster-box");
+  if (!box) return;
+  const open = !box.classList.contains("active");
+  box.classList.toggle("active", open);
+  if (open) {
+    // Load existing non-numeric custom names if any
+    dictatedNames = customClassList.filter(n => !/^Nº \d+$/.test(n));
+    renderDictatedChips();
+  } else {
+    stopSpeechDictation();
+  }
+}
+
+function renderDictatedChips() {
+  const wrap = document.getElementById("voice-chips");
+  if (!wrap) return;
+  if (dictatedNames.length === 0) {
+    wrap.innerHTML = `<span style="color:#94a3b8; font-size:0.84rem;">Todavía no hay nombres dictados... ¡Pulsa el micrófono y di los nombres!</span>`;
+    return;
+  }
+  wrap.innerHTML = dictatedNames.map((n, idx) =>
+    `<span class="voice-chip">${n}<button onclick="removeDictatedName(${idx})" title="Quitar">×</button></span>`
+  ).join("");
+}
+
+function removeDictatedName(idx) {
+  dictatedNames.splice(idx, 1);
+  renderDictatedChips();
+}
+
+function clearDictatedNames() {
+  dictatedNames = [];
+  renderDictatedChips();
+}
+
+function parseSpokenNames(transcript) {
+  // Split by commas, " y ", " e ", or spaces into capitalized names!
+  return transcript
+    .replace(/\s+y\s+/gi, ",")
+    .replace(/\s+e\s+/gi, ",")
+    .replace(/[.;:\n]/g, ",")
+    .split(/,|\s+/)
+    .map(w => w.trim())
+    .filter(w => w.length >= 2)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+}
+
+function toggleSpeechDictation() {
+  if (isDictating) {
+    stopSpeechDictation();
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const statusEl = document.getElementById("voice-live-status");
+  if (!SR) {
+    if (statusEl) statusEl.innerText = "⚠️ Tu navegador no soporta dictado por voz (usa Chrome, Edge o Safari, o pulsa '✏️ Escribir Nombres').";
+    return;
+  }
+  try {
+    speechRec = new SR();
+    speechRec.lang = "es-ES";
+    speechRec.continuous = true;
+    speechRec.interimResults = true;
+    isDictating = true;
+
+    const btn = document.getElementById("btn-mic-listen");
+    if (btn) { btn.innerText = "⏹️ Parar Dictado"; btn.classList.add("mic-recording"); }
+    if (statusEl) statusEl.innerText = "🔴 Escuchando... ¡Di los nombres de los alumnos en voz alta!";
+
+    speechRec.onresult = (event) => {
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+        if (res.isFinal) {
+          const added = parseSpokenNames(res[0].transcript);
+          added.forEach(name => {
+            if (dictatedNames.length < 25 && !dictatedNames.includes(name)) {
+              dictatedNames.push(name);
+            }
+          });
+          renderDictatedChips();
+          RealAudio.playStepChime(dictatedNames.length);
+        } else {
+          interim += res[0].transcript;
+        }
+      }
+      if (statusEl) {
+        statusEl.innerText = interim ? `🎙️ Escuchando: "${interim}"` : `🔴 Escuchando... (${dictatedNames.length}/25 nombres)`;
+      }
+    };
+
+    speechRec.onerror = (ev) => {
+      if (statusEl) statusEl.innerText = `⚠️ Micrófono: ${ev.error === "not-allowed" ? "permiso denegado" : ev.error}. Puedes reintentar o usar '✏️ Escribir Nombres'.`;
+      stopSpeechDictation();
+    };
+    speechRec.onend = () => {
+      if (isDictating) stopSpeechDictation();
+    };
+    speechRec.start();
+  } catch (e) {
+    stopSpeechDictation();
+  }
+}
+
+function stopSpeechDictation() {
+  isDictating = false;
+  if (speechRec) {
+    try { speechRec.stop(); } catch (e) {}
+    speechRec = null;
+  }
+  const btn = document.getElementById("btn-mic-listen");
+  if (btn) { btn.innerText = "🎙️ Empezar a Dictar"; btn.classList.remove("mic-recording"); }
+}
+
+function applyDictatedRoster() {
+  stopSpeechDictation();
+  if (dictatedNames.length === 0) {
+    alert("Dicta al menos un nombre primero (o usa '✏️ Escribir Nombres').");
+    return;
+  }
+  customClassList = [...dictatedNames.slice(0, 25)];
+  statsCustom = {};
+  customClassList.forEach(n => { statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+  saveCurrentStats();
+  updateRemainingBadges();
+  RealAudio.playVictoryChime();
+  openRouletteModal("custom");
+}
+
 function renderStudentsSidebar() {
   const container = document.getElementById("students-sidebar-list");
   if (!container) return;
@@ -1149,12 +1545,13 @@ function drawWheelCanvas(angleInRad = 0) {
 }
 
 function executeWheelSpin() {
+  stopSpeechDictation();
   const spinBtn = document.getElementById("spin-btn");
   spinBtn.style.display = "none";
 
   const available = CLASS_LIST.filter(n => !stats[n] || !stats[n].participated);
   if (available.length === 0) {
-    alert("¡Todos los alumnos ya han participado! Pulsa 'Reanudar / Reiniciar Ruleta Completa' para empezar otra ronda.");
+    alert("¡Todos los alumnos ya han participado! Pulsa 'Reiniciar Ruleta Completa' para empezar otra ronda.");
     spinBtn.style.display = "inline-flex";
     return;
   }
@@ -1169,7 +1566,7 @@ function executeWheelSpin() {
   const startAngle = currentWheelAngle;
   const finalAngle = startAngle + extraRotations + ((baseTarget - (startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
 
-  const duration = 4100;
+  const duration = 4000;
   const startTime = performance.now();
   let lastTickSlice = -1;
   const pointerEl = document.getElementById("wheel-pointer");
@@ -1213,11 +1610,9 @@ function executeWheelSpin() {
       assignedGameFromWheel = Math.floor(Math.random() * GAMES_INFO.length) + 1;
       const gTitle = GAMES_INFO[assignedGameFromWheel - 1].title;
 
-      const announcementText = `¡Le toca a ${activeStudent}! Te toca jugar a ${gTitle}. ¿Jugamos?`;
-      document.getElementById("wheel-winner-text").innerHTML = `🌟 ¡Le toca a <span style="color:#fde047;">${activeStudent}</span>!<br><small style="font-size:1.08rem; color:#38bdf8;">Juego: ${gTitle}</small>`;
-
+      document.getElementById("wheel-winner-text").innerHTML = `🌟 ¡Le toca a <span style="color:#fde047;">${activeStudent}</span>!<br><small style="font-size:1.05rem; color:#38bdf8;">Juego: ${gTitle}</small>`;
       soundBell();
-      speakSequential(announcementText);
+      speakSequential(`¡Le toca a ${activeStudent}! Te toca jugar a ${gTitle}. ¿Jugamos?`);
 
       document.getElementById("wheel-go-btn").style.display = "inline-flex";
       document.getElementById("wheel-retry-btn").style.display = "inline-flex";
@@ -1236,7 +1631,7 @@ function closeRouletteAndStart() {
 }
 
 function resetRoulettePool() {
-  if (confirm("¿Deseas reanudar la ruleta y permitir que todos los alumnos vuelvan a participar?")) {
+  if (confirm("¿Deseas reiniciar la ruleta y permitir que todos los alumnos vuelvan a participar?")) {
     CLASS_LIST.forEach(n => { if (stats[n]) stats[n].participated = false; });
     saveCurrentStats();
     updateRemainingBadges();
@@ -1245,7 +1640,7 @@ function resetRoulettePool() {
 }
 
 // ============================================================================
-// PUENTE DE AUDIO, VOZ NATURAL CON AUTO-DUCKING Y CONFETI
+// AUDIO, VOZ CON AUTO-DUCKING Y CONFETI
 // ============================================================================
 function soundBell() { RealAudio.playVictoryChime(); }
 function soundExplosion() { RealAudio.playSoftError(); }
@@ -1260,12 +1655,7 @@ if ("speechSynthesis" in window) {
 }
 function changeVoiceMode(mode) {
   currentVoiceMode = mode;
-  const labels = {
-    voz1: "Voz uno activada.",
-    voz2: "Voz dos activada.",
-    voz3: "Voz tres activada."
-  };
-  speakSequential(labels[mode] || "Voz cambiada.");
+  speakSequential({ voz1: "Voz uno activada.", voz2: "Voz dos activada.", voz3: "Voz tres activada." }[mode] || "Voz cambiada.");
 }
 
 let activeSpeechToken = 0;
@@ -1275,9 +1665,7 @@ let isGameEnded = false;
 function cancelAllSpeech() {
   activeSpeechToken++;
   RealAudio.setDucking(false);
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
 function speakSequential(txt, callbackAfter) {
@@ -1307,16 +1695,13 @@ function speakSequential(txt, callbackAfter) {
   let chosenVoice = null;
   if (currentVoiceMode === "voz1") {
     chosenVoice = maleVoice || baseNatural;
-    u.pitch = maleVoice ? 0.96 : 0.78;
-    u.rate = 0.95;
+    u.pitch = maleVoice ? 0.96 : 0.78; u.rate = 0.95;
   } else if (currentVoiceMode === "voz2") {
     chosenVoice = baseNatural;
-    u.pitch = 1.02;
-    u.rate = 0.96;
+    u.pitch = 1.02; u.rate = 0.96;
   } else {
     chosenVoice = clearVoices[1 % Math.max(1, clearVoices.length)] || baseNatural;
-    u.pitch = 1.24;
-    u.rate = 1.0;
+    u.pitch = 1.24; u.rate = 1.0;
   }
   if (chosenVoice) u.voice = chosenVoice;
 
@@ -1347,27 +1732,17 @@ window.burstConfetti = function burstConfetti() {
     y: c.height / 2 + (Math.random() - 0.5) * 140,
     vx: (Math.random() - 0.5) * 14,
     vy: (Math.random() - 0.85) * 13,
-    w: Math.random() * 10 + 5,
-    h: Math.random() * 6 + 4,
-    rot: Math.random() * Math.PI * 2,
-    vrot: (Math.random() - 0.5) * 0.25,
+    w: Math.random() * 10 + 5, h: Math.random() * 6 + 4,
+    rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25,
     col: ["#f59e0b", "#10b981", "#38bdf8", "#ec4899", "#a855f7", "#fde047"][Math.floor(Math.random() * 6)]
   }));
   let frame = 0;
   function step() {
     ctx.clearRect(0, 0, c.width, c.height);
     pieces.forEach(p => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.col;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.28;
-      p.vx *= 0.99;
-      p.rot += p.vrot;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.99; p.rot += p.vrot;
     });
     if (frame++ < 75) requestAnimationFrame(step);
     else ctx.clearRect(0, 0, c.width, c.height);
@@ -1376,7 +1751,7 @@ window.burstConfetti = function burstConfetti() {
 };
 
 // ============================================================================
-// FOTOS REALES DE WIKIPEDIA CON CACHÉ Y PRECARGA
+// FOTOS REALES DE WIKIPEDIA (37 ANIMALES)
 // ============================================================================
 const WIKI_ARTICLE_TITLES = {
   ciguena: ["Ciconia ciconia", "White Stork"],
@@ -1388,7 +1763,7 @@ const WIKI_ARTICLE_TITLES = {
   halcon: ["Falco peregrinus", "Peregrine falcon"],
   pato: ["Anas platyrhynchos", "Mallard"],
   loro: ["Ara macao", "Scarlet macaw"],
-  tucan: ["Ramphastos toco", "Toco toucan", "Ramphastidae"],
+  tucan: ["Ramphastos toco", "Toco toucan"],
   flamenco: ["Phoenicopterus roseus", "Greater flamingo"],
   gallina: ["Gallus gallus domesticus", "Chicken"],
   paloma: ["Columba livia", "Rock dove"],
@@ -1410,7 +1785,12 @@ const WIKI_ARTICLE_TITLES = {
   tortuga: ["Testudines", "Turtle"],
   mariposa: ["Danaus plexippus", "Butterfly"],
   abeja: ["Apis mellifera", "Western honey bee"],
-  avestruz: ["Struthio camelus", "Common ostrich"]
+  avestruz: ["Struthio camelus", "Common ostrich"],
+  martin: ["Alcedo atthis", "Common kingfisher"],
+  petirrojo: ["Erithacus rubecula", "European robin"],
+  abejaruco: ["Merops apiaster", "European bee-eater"],
+  abubilla: ["Upupa epops", "Eurasian hoopoe"],
+  carpintero: ["Dendrocopos major", "Great spotted woodpecker"]
 };
 
 const WIKI_PHOTO_CACHE = {};
@@ -1418,7 +1798,6 @@ const WIKI_PHOTO_CACHE = {};
 async function loadRealWikiPhotoInto(imgId, animalKey) {
   const imgEl = document.getElementById(imgId);
   if (!imgEl) return;
-
   if (WIKI_PHOTO_CACHE[animalKey]) {
     imgEl.src = WIKI_PHOTO_CACHE[animalKey];
     imgEl.style.display = "block";
@@ -1426,7 +1805,6 @@ async function loadRealWikiPhotoInto(imgId, animalKey) {
     if (fb) fb.style.display = "none";
     return;
   }
-
   const titles = WIKI_ARTICLE_TITLES[animalKey] || [animalKey];
   for (const lang of ["es", "en"]) {
     for (const title of titles) {
@@ -1470,7 +1848,7 @@ function createRealPhotoContainerHTML(animalKey, widthPx = 420, heightPx = 300) 
   const uid = "real-photo-" + animalKey + "-" + Math.floor(Math.random() * 100000);
   setTimeout(() => loadRealWikiPhotoInto(uid, animalKey), 15);
   return `
-    <div style="width:min(92vw, ${widthPx}px); height:clamp(210px, 34dvh, ${heightPx}px); border-radius:24px; border:4px solid #f59e0b; overflow:hidden; box-shadow:0 0 26px rgba(245,158,11,0.42); background:#090d1e; position:relative; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:4px;">
+    <div style="width:min(92vw, ${widthPx}px); height:clamp(210px, 34dvh, ${heightPx}px); border-radius:24px; border:4px solid #fbbf24; overflow:hidden; box-shadow:0 0 26px rgba(245,158,11,0.42); background:#090d1e; position:relative; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:4px;">
       <img id="${uid}" alt="${animalKey}" style="width:100%; height:100%; object-fit:contain; border-radius:18px; display:none;" onerror="this.style.display='none'; var f=document.getElementById('${uid}-fallback'); if(f) f.style.display='flex';">
       <div id="${uid}-fallback" style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fde047; font-size:1rem; gap:8px;">
         <div style="width:130px; height:130px;">${getAnimalDrawing(animalKey)}</div>
@@ -1481,21 +1859,21 @@ function createRealPhotoContainerHTML(animalKey, widthPx = 420, heightPx = 300) 
 }
 
 // ============================================================================
-// CATÁLOGO DE LOS 12 JUEGOS
+// CATÁLOGO DE LOS 12 JUEGOS DISTINTOS (ZERO REPETICIÓN)
 // ============================================================================
 const GAMES_INFO = [
-  { id: 1, title: "1. El Búho Nocturno", sub: "Bosque vivo con luna, luciérnagas y vuelo real", animal: "buho", badge: "✨ REAL" },
-  { id: 2, title: "2. Comecocos del Colibrí", sub: "Laberinto real, túneles, polen y Súper-Flores", animal: "colibri", badge: "🔥 NUEVO" },
-  { id: 3, title: "3. Águila de las Sumas", sub: "Cielo alpino en paralaje con nubes 3D", animal: "aguila", badge: "✨ REAL" },
-  { id: 4, title: "4. Restas del Halcón", sub: "Aves que alzan el vuelo + 4 opciones", animal: "halcon" },
-  { id: 5, title: "5. Series de Aves", sub: "Patrones lógicos con fotos y sonidos reales", animal: "flamenco" },
-  { id: 6, title: "6. Buscador de Aves", sub: "15 misiones rotatorias con cantos de aves", animal: "murcielago" },
-  { id: 7, title: "7. Trivia de Superpoderes", sub: "Preguntas únicas de aves sin repetir", animal: "ciguena" },
-  { id: 8, title: "8. Detective: El Intruso", sub: "Encuentra qué animal no es ave voladora", animal: "pavoreal" },
-  { id: 9, title: "9. Taller de Sílabas", sub: "Forma nombres con marimba y lectura guiada", animal: "loro" },
-  { id: 10, title: "10. Foto Real y Palabra", sub: "Lectura global con fotografías reales", animal: "cisne" },
-  { id: 11, title: "11. Museo Real y Cantos", sub: "📸 Fotos reales + 🎵 escucha el canto de cada ave", animal: "tucan", badge: "🎵 SONIDO" },
-  { id: 12, title: "12. Caza de Nubes 360°", sub: "Vuelo libre táctil y teclado en el valle alpino", animal: "pato", badge: "✨ REAL" }
+  { id: 1, title: "1. El Búho Nocturno", sub: "8 rutas en bosque vivo con luna y luciérnagas", animal: "buho", badge: "✨ REAL" },
+  { id: 2, title: "2. Comecocos del Colibrí", sub: "4 laberintos, túneles, polen y Súper-Flores", animal: "colibri", badge: "🔥 PAC-MAN" },
+  { id: 3, title: "3. Sumas y Restas en el Cielo", sub: "Reunificado: elige +, −, mixtas y vuelo 360°", animal: "aguila", badge: "➕➖ VISUAL" },
+  { id: 4, title: "4. Super Aventura del Tucán", sub: "¡Tipo Mario/Sonic! Setas, turbo y frutas", animal: "tucan", badge: "🏃‍♂️ NUEVO" },
+  { id: 5, title: "5. Series Mágicas de Aves", sub: "20 patrones visuales con fotos y cantos", animal: "flamenco" },
+  { id: 6, title: "6. Buscador en el Bosque", sub: "22 misiones sin repetir con aves nuevas", animal: "martin" },
+  { id: 7, title: "7. Gran Trivia de Superpoderes", sub: "24 preguntas únicas sobre aves reales", animal: "ciguena" },
+  { id: 8, title: "8. Detective: El Intruso", sub: "24 retos para descubrir qué animal no es ave", animal: "pavoreal" },
+  { id: 9, title: "9. Taller de Sílabas", sub: "30 palabras únicas con marimba y lectura", animal: "loro" },
+  { id: 10, title: "10. Foto Real y Palabra", sub: "30 animales con fotografías reales y pistas", animal: "cisne" },
+  { id: 11, title: "11. Museo Real y Cantos", sub: "18 aves reales con foto, dato y canto real", animal: "carpintero", badge: "🎵 CANTOS" },
+  { id: 12, title: "12. Memoria Real 3D", sub: "Parejas con giro 3D, fotos y cantos reales", animal: "abubilla", badge: "🃏 NUEVO" }
 ];
 
 function renderMainMenu() {
@@ -1517,7 +1895,7 @@ function renderMainMenu() {
     card.innerHTML = `
       ${g.badge ? `<span class="menu-badge">${g.badge}</span>` : ""}
       <div class="art-thumb">${createRealCardThumbHTML(g.animal)}</div>
-      <h3 class="neon-title">${g.title}</h3>
+      <h3>${g.title}</h3>
       <p>${g.sub}</p>
     `;
     grid.appendChild(card);
@@ -1525,14 +1903,8 @@ function renderMainMenu() {
 }
 
 function stopActiveLoops() {
-  if (activeLoopId) {
-    cancelAnimationFrame(activeLoopId);
-    activeLoopId = null;
-  }
-  if (gameTimerInterval) {
-    clearInterval(gameTimerInterval);
-    gameTimerInterval = null;
-  }
+  if (activeLoopId) { cancelAnimationFrame(activeLoopId); activeLoopId = null; }
+  if (gameTimerInterval) { clearInterval(gameTimerInterval); gameTimerInterval = null; }
   if (typeof clearArcadeInputs === "function") clearArcadeInputs();
 }
 
@@ -1658,13 +2030,7 @@ function showScores() {
   sorted.forEach((name, i) => {
     const st = stats[name] || { turns: 0, hits: 0, total: 0 };
     const pct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : 0;
-    tbody.innerHTML += `<tr>
-      <td>${i + 1}</td>
-      <td><strong>${name}</strong></td>
-      <td>${st.turns}</td>
-      <td style="color:#34d399; font-weight:700;">${st.hits}</td>
-      <td><strong>${pct}%</strong></td>
-    </tr>`;
+    tbody.innerHTML += `<tr><td>${i + 1}</td><td><strong>${name}</strong></td><td>${st.turns}</td><td style="color:#34d399; font-weight:700;">${st.hits}</td><td><strong>${pct}%</strong></td></tr>`;
   });
 }
 
@@ -1678,135 +2044,29 @@ function clearStats() {
 }
 
 // ============================================================================
-// JUEGO 4: RESTAS CON AVES QUE ALZAN EL VUELO (HALCÓN)
-// ============================================================================
-let restasLevel = "inicial";
-
-const restasDeckInicial = new Deck([
-  { a: 5, b: 2 }, { a: 4, b: 1 }, { a: 6, b: 2 }, { a: 5, b: 3 },
-  { a: 7, b: 3 }, { a: 6, b: 4 }, { a: 8, b: 3 }, { a: 7, b: 4 },
-  { a: 9, b: 5 }, { a: 10, b: 4 }, { a: 8, b: 5 }, { a: 10, b: 3 }
-]);
-const restasDeckAvanzado = new Deck([
-  { a: 14, b: 5 }, { a: 12, b: 4 }, { a: 15, b: 7 }, { a: 13, b: 6 },
-  { a: 16, b: 8 }, { a: 11, b: 5 }, { a: 14, b: 6 }, { a: 12, b: 7 },
-  { a: 15, b: 9 }, { a: 10, b: 4 }, { a: 13, b: 8 }, { a: 16, b: 7 }
-]);
-
-function startGame4() {
-  const box = document.getElementById("stage-content");
-  box.innerHTML = `
-    <div class="stage-header">
-      <div class="stage-title neon-title">⚡ 4. Restas con Dibujos del Halcón — Elige Nivel</div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-pill btn-scores" onclick="RealAudio.playBirdCall('halcon')">🔊 Halcón</button>
-        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
-        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
-      </div>
-    </div>
-    <p style="font-size:1.3rem; color:#fde047; text-align:center; margin-bottom:15px;">Selecciona el nivel para las restas:</p>
-    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin:auto;">
-      <button class="btn-pill btn-scores" style="font-size:1.35rem; padding:18px 32px;" onclick="initRestasLevel('inicial')">🟢 Nivel Inicial (De 10 para abajo)</button>
-      <button class="btn-pill btn-menu" style="font-size:1.35rem; padding:18px 32px;" onclick="initRestasLevel('avanzado')">🔴 Nivel Avanzado (De 20 para abajo)</button>
-    </div>
-  `;
-  RealAudio.playBirdCall("halcon");
-  speakSequential("Elige el nivel para las restas con dibujos: inicial o avanzado.");
-}
-
-function initRestasLevel(lvl) {
-  restasLevel = lvl;
-  runRestasGameRound();
-}
-
-function runRestasGameRound() {
-  const problem = (restasLevel === "inicial") ? restasDeckInicial.next() : restasDeckAvanzado.next();
-  const { a, b } = problem;
-  const ans = a - b;
-
-  // Visual birds: "ans" stay happily perched, "b" fly away with animation!
-  let birdsHTML = "";
-  for (let i = 0; i < ans; i++) {
-    birdsHTML += `<span class="bird-stay" style="animation-delay:${(i * 0.14).toFixed(2)}s;">🐦</span>`;
-  }
-  for (let i = 0; i < b; i++) {
-    birdsHTML += `<span class="bird-fly-away" style="animation-delay:${(0.4 + i * 0.14).toFixed(2)}s;">🕊️</span>`;
-  }
-
-  const box = document.getElementById("stage-content");
-  box.innerHTML = `
-    <div class="stage-header">
-      <div class="stage-title neon-title">⚡ 4. Restas del Halcón (${restasLevel.toUpperCase()})</div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-pill btn-scores" onclick="speakSequential('Cuánto es ${a} menos ${b}')">🔊 Repetir</button>
-        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
-        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
-      </div>
-    </div>
-    <div style="background:rgba(15,23,42,0.9); border:3px solid #38bdf8; padding:14px 24px; border-radius:20px; display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:8px; width:100%; max-width:780px;">
-      <span style="font-family:'Righteous'; font-size:2.4rem; color:#fde047;">${a} − ${b} = ¿ ?</span>
-      <div style="font-size:2rem; display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:center; min-height:54px;">
-        ${birdsHTML}
-      </div>
-      <small style="color:#93c5fd; font-size:0.95rem;">Había <strong>${a}</strong> pajaritos y <strong>${b}</strong> alzaron el vuelo... ¿cuántos quedan?</small>
-    </div>
-    <div class="word-grid" id="restas-opts-grid" style="grid-template-columns: repeat(2, 1fr); max-width:650px;"></div>
-  `;
-  RealAudio.playWingFlap(1.1);
-  speakSequential(`Había ${a} pajaritos y se fueron volando ${b}. Cuánto es ${a} menos ${b}`);
-
-  const optsSet = new Set([ans]);
-  while (optsSet.size < 4) {
-    const diff = Math.floor(Math.random() * 5) - 2;
-    optsSet.add(Math.max(0, ans + (diff === 0 ? 1 : diff)));
-  }
-  const shuffledOpts = Array.from(optsSet).sort(() => Math.random() - 0.5);
-
-  const grid = document.getElementById("restas-opts-grid");
-  let solved = false;
-  shuffledOpts.forEach(num => {
-    const btn = document.createElement("button");
-    btn.className = "word-btn";
-    btn.style.fontSize = "2.1rem";
-    btn.innerText = num;
-    btn.onclick = () => {
-      if (solved) return;
-      if (num === ans) {
-        solved = true;
-        btn.classList.add("correct");
-        recordResult(true);
-        soundBell();
-        speakSequential(`¡Correcto! ${a} menos ${b} son ${ans}`, () => {
-          if (document.getElementById("restas-opts-grid")) runRestasGameRound();
-        });
-      } else {
-        recordResult(false);
-        btn.classList.add("wrong");
-        RealAudio.playSoftError();
-        speakSequential(retryMessagesDeck.next());
-        setTimeout(() => btn.classList.remove("wrong"), 450);
-      }
-    };
-    grid.appendChild(btn);
-  });
-}
-
-// ============================================================================
-// JUEGO 5: SERIES DE AVES VOLADORAS
+// JUEGO 5: SERIES MÁGICAS DE AVES (BANCO AMPLIADO A 20 SERIES SIN REPETIR)
 // ============================================================================
 const seriesDeck = new Deck([
   { seq: ["buho", "colibri", "ciguena", "buho", "colibri"], ans: "ciguena", opts: ["ciguena", "buho", "colibri"] },
   { seq: ["loro", "tucan", "flamenco", "loro", "tucan"], ans: "flamenco", opts: ["flamenco", "loro", "tucan"] },
   { seq: ["cisne", "cisne", "pato", "pato", "cisne"], ans: "cisne", opts: ["cisne", "pato", "gallina"] },
   { seq: ["flamenco", "flamenco", "cisne", "flamenco", "flamenco"], ans: "cisne", opts: ["cisne", "flamenco", "buho"] },
-  { seq: ["ciguena", "buho", "ciguena", "loro", "ciguena"], ans: "buho", opts: ["buho", "ciguena", "loro"] },
+  { seq: ["ciguena", "buho", "ciguena", "buho", "ciguena"], ans: "buho", opts: ["buho", "ciguena", "loro"] },
   { seq: ["aguila", "halcon", "aguila", "halcon", "aguila"], ans: "halcon", opts: ["halcon", "aguila", "buho"] },
   { seq: ["pato", "gaviota", "pelicano", "pato", "gaviota"], ans: "pelicano", opts: ["pelicano", "pato", "cisne"] },
   { seq: ["golondrina", "colibri", "golondrina", "colibri", "golondrina"], ans: "colibri", opts: ["colibri", "golondrina", "tucan"] },
   { seq: ["canario", "jilguero", "canario", "jilguero", "canario"], ans: "jilguero", opts: ["jilguero", "canario", "cuervo"] },
   { seq: ["lechuza", "buho", "lechuza", "buho", "lechuza"], ans: "buho", opts: ["buho", "lechuza", "aguila"] },
   { seq: ["garza", "flamenco", "cisne", "garza", "flamenco"], ans: "cisne", opts: ["cisne", "garza", "flamenco"] },
-  { seq: ["buitre", "aguila", "halcon", "buitre", "aguila"], ans: "halcon", opts: ["halcon", "buitre", "aguila"] }
+  { seq: ["buitre", "aguila", "halcon", "buitre", "aguila"], ans: "halcon", opts: ["halcon", "buitre", "aguila"] },
+  { seq: ["martin", "petirrojo", "martin", "petirrojo", "martin"], ans: "petirrojo", opts: ["petirrojo", "martin", "canario"] },
+  { seq: ["abubilla", "abejaruco", "abubilla", "abejaruco", "abubilla"], ans: "abejaruco", opts: ["abejaruco", "abubilla", "loro"] },
+  { seq: ["carpintero", "carpintero", "buho", "carpintero", "carpintero"], ans: "buho", opts: ["buho", "carpintero", "tucan"] },
+  { seq: ["tucan", "loro", "carpintero", "tucan", "loro"], ans: "carpintero", opts: ["carpintero", "tucan", "loro"] },
+  { seq: ["pavoreal", "cisne", "pavoreal", "cisne", "pavoreal"], ans: "cisne", opts: ["cisne", "pavoreal", "flamenco"] },
+  { seq: ["petirrojo", "jilguero", "canario", "petirrojo", "jilguero"], ans: "canario", opts: ["canario", "petirrojo", "jilguero"] },
+  { seq: ["martin", "garza", "pelicano", "martin", "garza"], ans: "pelicano", opts: ["pelicano", "martin", "garza"] },
+  { seq: ["abubilla", "ciguena", "golondrina", "abubilla", "ciguena"], ans: "golondrina", opts: ["golondrina", "abubilla", "ciguena"] }
 ]);
 
 function startGame5() {
@@ -1814,27 +2074,27 @@ function startGame5() {
   const box = document.getElementById("stage-content");
   box.innerHTML = `
     <div class="stage-header">
-      <div class="stage-title neon-title">🪢 5. Reto de Series de Aves Voladoras</div>
+      <div class="stage-title title-3d-sm">🪢 5. Series Mágicas de Aves Voladoras</div>
       <div style="display:flex; gap:8px;">
         <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
         <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
       </div>
     </div>
-    <p style="font-size:1.25rem; color:#fde047; margin-bottom:8px;">¡Fíjate en el orden! ¿Qué ave continúa la serie?</p>
-    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; margin-bottom:12px;">
-      ${item.seq.map(k => `<div class="drawing-frame" style="width:112px; height:112px;">${createRealCardThumbHTML(k)}</div>`).join("")}
-      <div id="series-target-slot" class="syl-slot" style="width:112px; height:112px;">❓</div>
+    <p style="font-size:1.2rem; color:#fde047; font-weight:700; margin-bottom:6px;">🌿 ¡Mira las aves posadas en la rama! ¿Qué ave sigue el orden?</p>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; background:linear-gradient(180deg,rgba(16,185,129,0.2),rgba(120,53,15,0.45)); border:3px solid #34d399; border-radius:22px; padding:12px 16px; margin-bottom:10px;">
+      ${item.seq.map((k, idx) => `<div class="drawing-frame" style="width:106px; height:106px; margin-bottom:0; animation:popIn ${(0.18 + idx * 0.08).toFixed(2)}s ease-out;">${createRealCardThumbHTML(k)}</div>`).join("")}
+      <div id="series-target-slot" class="syl-slot" style="width:106px; height:106px; background:rgba(253,224,71,0.16); border-color:#fde047;">❓</div>
     </div>
-    <div class="cards-row" id="series-opts"></div>
+    <div class="cards-row" id="series-opts" style="max-width:900px;"></div>
   `;
-  speakSequential("Fíjate muy bien en el orden de las aves. ¿Qué animal continúa la serie lógica?");
+  speakSequential("Fíjate muy bien en el orden de las aves en la rama. ¿Qué ave continúa la serie?");
 
   const row = document.getElementById("series-opts");
   let solved = false;
   [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
     const c = document.createElement("div");
     c.className = "animal-card";
-    c.innerHTML = `<div class="drawing-frame" style="width:140px; height:140px;">${createRealCardThumbHTML(k)}</div><div class="animal-name">${ANIMALS[k].name}</div>`;
+    c.innerHTML = `<div class="drawing-frame" style="width:138px; height:138px;">${createRealCardThumbHTML(k)}</div><div class="animal-name">${ANIMALS[k].name}</div>`;
     c.onclick = () => {
       if (solved) return;
       if (k === item.ans) {
@@ -1863,24 +2123,31 @@ function startGame5() {
 }
 
 // ============================================================================
-// JUEGO 6: BUSCADOR DE AVES
+// JUEGO 6: BUSCADOR EN EL BOSQUE (22 MISIONES SIN REPETIR)
 // ============================================================================
 const huntMissionsDeck = new Deck([
-  { target: "murcielago", title: "¡Encuentra y toca los 3 MURCIÉLAGOS!", fact: "¡El murciélago es el único mamífero volador y se orienta con el eco!" },
-  { target: "ciguena", title: "¡Encuentra y toca las 3 CIGÜEÑAS!", fact: "¡Las cigüeñas viajan miles de kilómetros en invierno buscando calor!" },
-  { target: "colibri", title: "¡Encuentra y toca los 3 COLIBRÍES!", fact: "¡El colibrí bate sus alas 80 veces por segundo y vuela hacia atrás!" },
-  { target: "buho", title: "¡Encuentra y toca los 3 BÚHOS!", fact: "¡El búho vuela en total silencio durante la noche!" },
-  { target: "flamenco", title: "¡Encuentra y toca los 3 FLAMENCOS!", fact: "¡Los flamencos se apoyan en una sola pata para descansar en las marismas!" },
-  { target: "loro", title: "¡Encuentra y toca los 3 LOROS!", fact: "¡Los loros son muy inteligentes y pueden imitar palabras humanas!" },
-  { target: "tucan", title: "¡Encuentra y toca los 3 TUCANES!", fact: "¡El pico del tucán es enorme pero muy ligero porque tiene aire dentro!" },
-  { target: "aguila", title: "¡Encuentra y toca las 3 ÁGUILAS!", fact: "¡El águila tiene una vista telescópica impresionante para ver desde el cielo!" },
-  { target: "halcon", title: "¡Encuentra y toca los 3 HALCONES!", fact: "¡El halcón peregrino es el animal más rápido de todo el planeta!" },
-  { target: "pato", title: "¡Encuentra y toca los 3 PATOS!", fact: "¡Los patos tienen plumas impermeables que nunca se mojan en el agua!" },
-  { target: "cisne", title: "¡Encuentra y toca los 3 CISNES!", fact: "¡El cisne nada con mucha elegancia doblando su largo cuello blanco!" },
-  { target: "pavoreal", title: "¡Encuentra y toca los 3 PAVOS REALES!", fact: "¡El pavo real abre su cola como un abanico gigante lleno de ojos de colores!" },
-  { target: "pelicano", title: "¡Encuentra y toca los 3 PELÍCANOS!", fact: "¡El pelícano tiene una bolsa elástica bajo su pico para pescar peces!" },
-  { target: "gaviota", title: "¡Encuentra y toca las 3 GAVIOTAS!", fact: "¡Las gaviotas planean aprovechando el viento de las costas y puertos!" },
-  { target: "golondrina", title: "¡Encuentra y toca las 3 GOLONDRINAS!", fact: "¡Las golondrinas hacen nidos de barro bajo los tejados en primavera!" }
+  { target: "murcielago", title: "¡Encuentra los 3 MURCIÉLAGOS!", fact: "¡El murciélago es el único mamífero volador y se orienta con el eco!" },
+  { target: "ciguena", title: "¡Encuentra las 3 CIGÜEÑAS!", fact: "¡Las cigüeñas viajan miles de kilómetros en invierno buscando calor!" },
+  { target: "colibri", title: "¡Encuentra los 3 COLIBRÍES!", fact: "¡El colibrí bate sus alas 80 veces por segundo y vuela hacia atrás!" },
+  { target: "buho", title: "¡Encuentra los 3 BÚHOS!", fact: "¡El búho vuela en total silencio durante la noche!" },
+  { target: "flamenco", title: "¡Encuentra los 3 FLAMENCOS!", fact: "¡Los flamencos se apoyan en una sola pata para descansar en las marismas!" },
+  { target: "loro", title: "¡Encuentra los 3 LOROS!", fact: "¡Los loros son muy inteligentes y pueden imitar palabras humanas!" },
+  { target: "tucan", title: "¡Encuentra los 3 TUCANES!", fact: "¡El pico del tucán es enorme pero muy ligero porque tiene aire dentro!" },
+  { target: "aguila", title: "¡Encuentra las 3 ÁGUILAS!", fact: "¡El águila tiene una vista telescópica impresionante desde el cielo!" },
+  { target: "halcon", title: "¡Encuentra los 3 HALCONES!", fact: "¡El halcón peregrino es el animal más rápido de todo el planeta!" },
+  { target: "pato", title: "¡Encuentra los 3 PATOS!", fact: "¡Los patos tienen plumas impermeables que nunca se mojan en el agua!" },
+  { target: "cisne", title: "¡Encuentra los 3 CISNES!", fact: "¡El cisne nada con mucha elegancia doblando su largo cuello blanco!" },
+  { target: "pavoreal", title: "¡Encuentra los 3 PAVOS REALES!", fact: "¡El pavo real abre su cola como un abanico gigante lleno de colores!" },
+  { target: "pelicano", title: "¡Encuentra los 3 PELÍCANOS!", fact: "¡El pelícano tiene una bolsa elástica bajo su pico para pescar peces!" },
+  { target: "gaviota", title: "¡Encuentra las 3 GAVIOTAS!", fact: "¡Las gaviotas planean aprovechando el viento de las costas y puertos!" },
+  { target: "golondrina", title: "¡Encuentra las 3 GOLONDRINAS!", fact: "¡Las golondrinas hacen nidos de barro bajo los tejados en primavera!" },
+  { target: "martin", title: "¡Encuentra los 3 MARTÍN PESCADOR!", fact: "¡El martín pescador se zambulle como una flecha azul en el río!" },
+  { target: "petirrojo", title: "¡Encuentra los 3 PETIRROJOS!", fact: "¡El petirrojo tiene el pecho naranja brillante y es muy curioso!" },
+  { target: "abejaruco", title: "¡Encuentra los 3 ABEJARUCOS!", fact: "¡El abejaruco tiene plumas de todos los colores del arcoíris!" },
+  { target: "abubilla", title: "¡Encuentra las 3 ABUBILLAS!", fact: "¡La abubilla abre una preciosa corona de plumas sobre su cabeza!" },
+  { target: "carpintero", title: "¡Encuentra los 3 PÁJAROS CARPINTEROS!", fact: "¡El pájaro carpintero hace agujeros en los troncos toc-toc-toc con su pico!" },
+  { target: "lechuza", title: "¡Encuentra las 3 LECHUZAS!", fact: "¡La lechuza blanca tiene la cara en forma de corazón!" },
+  { target: "jilguero", title: "¡Encuentra los 3 JILGUEROS!", fact: "¡El jilguero tiene una careta roja y una banda amarilla en sus alas!" }
 ]);
 
 function startGame6() {
@@ -1888,15 +2155,15 @@ function startGame6() {
   const box = document.getElementById("stage-content");
   box.innerHTML = `
     <div class="stage-header">
-      <div class="stage-title neon-title">🔎 6. Atención Rápida: ${mission.title}</div>
+      <div class="stage-title title-3d-sm">🔎 6. Buscador en el Bosque: ${mission.title}</div>
       <div style="display:flex; gap:8px;">
         <button class="btn-pill btn-scores" onclick="RealAudio.playBirdCall('${mission.target}')">🎵 Sonido</button>
         <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
         <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
       </div>
     </div>
-    <div id="hunt-fact-box" style="background:rgba(59,7,100,0.88); border:2px solid #a855f7; padding:8px 18px; border-radius:14px; font-size:1.15rem; color:#fde047; margin-bottom:8px; text-align:center;">
-      Toca solamente donde esté: <strong>${ANIMALS[mission.target].name}</strong> — Encontrados: <strong id="hunt-progress">0 / 3</strong>
+    <div id="hunt-fact-box" style="background:rgba(59,7,100,0.88); border:2px solid #a855f7; padding:8px 18px; border-radius:14px; font-size:1.12rem; color:#fde047; margin-bottom:8px; text-align:center;">
+      Toca donde esté: <strong>${ANIMALS[mission.target].name}</strong> — Estrellas: <span id="hunt-stars">☆☆☆</span>
     </div>
     <div class="cards-row" id="hunt-grid" style="grid-template-columns: repeat(4, 1fr);"></div>
   `;
@@ -1909,7 +2176,7 @@ function startGame6() {
   pool.forEach(k => {
     const c = document.createElement("div");
     c.className = "animal-card";
-    c.innerHTML = `<div class="drawing-frame" style="width:120px; height:120px;">${createRealCardThumbHTML(k)}</div><div class="animal-name" style="font-size:1.05rem;">${ANIMALS[k].name}</div>`;
+    c.innerHTML = `<div class="drawing-frame" style="width:118px; height:118px;">${createRealCardThumbHTML(k)}</div><div class="animal-name" style="font-size:1rem;">${ANIMALS[k].name}</div>`;
     c.onclick = () => {
       if (c.dataset.done === "1") return;
       if (k === mission.target) {
@@ -1919,8 +2186,8 @@ function startGame6() {
         found++;
         recordResult(true);
         RealAudio.playStepChime(found);
-        const prog = document.getElementById("hunt-progress");
-        if (prog) prog.innerText = `${found} / 3`;
+        const stEl = document.getElementById("hunt-stars");
+        if (stEl) stEl.innerText = "⭐".repeat(found) + "☆".repeat(3 - found);
         if (found === 3) {
           RealAudio.playBirdCall(mission.target);
           soundBell();
@@ -1939,10 +2206,10 @@ function startGame6() {
 }
 
 // ============================================================================
-// JUEGO 7: GRAN TRIVIA DE SUPERPODERES
+// JUEGO 7: GRAN TRIVIA DE SUPERPODERES (24 PREGUNTAS ÚNICAS SIN REPETIR)
 // ============================================================================
 const triviaDeck = new Deck([
-  { q: "¿Qué aves hacen grandes viajes de miles de kilómetros en invierno buscando el calor?", ans: "ciguena", opts: ["gato", "gallina", "ciguena"], exp: "¡Exacto! La cigüeña viaja miles de kilómetros buscando lugares cálidos." },
+  { q: "¿Qué ave hace grandes viajes de miles de kilómetros en invierno buscando el calor?", ans: "ciguena", opts: ["gato", "gallina", "ciguena"], exp: "¡Exacto! La cigüeña viaja miles de kilómetros buscando lugares cálidos." },
   { q: "¿Qué ave tiene el superpoder de volar hacia atrás y flotar como un helicóptero?", ans: "colibri", opts: ["colibri", "pato", "perro"], exp: "¡Muy bien! El colibrí vuela hacia atrás." },
   { q: "¿Qué cazador nocturno tiene ojos grandes con mirada mágica para ver en la oscuridad?", ans: "buho", opts: ["buho", "caballo", "gallina"], exp: "¡Genial! El búho ve de noche perfectamente." },
   { q: "¿Cuál es el animal volador más rápido del mundo cuando se lanza en picado?", ans: "halcon", opts: ["halcon", "conejo", "tortuga"], exp: "¡Impresionante! El halcón supera los 300 kilómetros por hora." },
@@ -1955,7 +2222,17 @@ const triviaDeck = new Deck([
   { q: "¿Qué ave zancuda espera muy quieta en la orilla del río para pescar?", ans: "garza", opts: ["garza", "gallina", "loro"], exp: "¡Genial! La garza pesca con su pico largo y afilado." },
   { q: "¿Qué ave de plumaje negro brillante es una de las más listas del bosque?", ans: "cuervo", opts: ["cuervo", "cisne", "flamenco"], exp: "¡Correcto! El cuervo es muy inteligente y sabe resolver problemas." },
   { q: "¿Qué pajarito cantor tiene la carita roja y una banda amarilla en las alas?", ans: "jilguero", opts: ["jilguero", "pelicano", "buho"], exp: "¡Fantástico! El jilguero tiene unos colores preciosos." },
-  { q: "¿Qué gran ave planeadora abre sus enormes alas para volar sin cansarse?", ans: "buitre", opts: ["buitre", "colibri", "canario"], exp: "¡Excelente! El buitre aprovecha las corrientes de aire caliente." }
+  { q: "¿Qué gran ave planeadora abre sus enormes alas para volar sin cansarse?", ans: "buitre", opts: ["buitre", "colibri", "canario"], exp: "¡Excelente! El buitre aprovecha las corrientes de aire caliente." },
+  { q: "¿Qué pájaro golpea los troncos de los árboles haciendo toc-toc-toc con su pico?", ans: "carpintero", opts: ["carpintero", "cisne", "flamenco"], exp: "¡Bravo! El pájaro carpintero taladra los troncos para buscar insectos y hacer su nido." },
+  { q: "¿Qué ave azul y naranja se lanza al río como una flecha para pescar pececitos?", ans: "martin", opts: ["martin", "buho", "gallina"], exp: "¡Genial! El martín pescador es un pescador rapidísimo." },
+  { q: "¿Qué ave tiene una cresta de plumas en la cabeza que se abre como una corona?", ans: "abubilla", opts: ["abubilla", "paloma", "pato"], exp: "¡Fantástico! La abubilla despliega su cresta cuando se emociona." },
+  { q: "¿Qué pajarito de pecho naranja rojizo viene a cantar a los parques y jardines?", ans: "petirrojo", opts: ["petirrojo", "buitre", "pelicano"], exp: "¡Exacto! El petirrojo es muy amigable y tiene el pecho naranja." },
+  { q: "¿Qué ave llena de colores del arcoíris caza abejas y avispas en el aire?", ans: "abejaruco", opts: ["abejaruco", "cuervo", "pinguino"], exp: "¡Muy bien! El abejaruco es una de las aves más coloridas." },
+  { q: "¿Qué ave elegante tiene el cuello largo doblado como la letra S y nada en lagos?", ans: "cisne", opts: ["cisne", "halcon", "carpintero"], exp: "¡Correcto! El cisne blanco nada con muchísima elegancia." },
+  { q: "¿Qué ave tropical muy lista puede imitar sonidos y palabras humanas?", ans: "loro", opts: ["loro", "garza", "lechuza"], exp: "¡Genial! Los loros y guacamayos son súper listos y charlatanes." },
+  { q: "¿Qué ave tiene cola ahorquillada y anuncia cada año la llegada de la primavera?", ans: "golondrina", opts: ["golondrina", "avestruz", "pinguino"], exp: "¡Exacto! La golondrina regresa en primavera para hacer su nido de barro." },
+  { q: "¿Qué ave blanca y gris vuela sobre las playas y los puertos de barcos?", ans: "gaviota", opts: ["gaviota", "buho", "tucan"], exp: "¡Muy bien! La gaviota vive junto al mar." },
+  { q: "¿Qué ave tiene plumas impermeables y patas palmeadas para nadar en el estanque?", ans: "pato", opts: ["pato", "aguila", "halcon"], exp: "¡Estupendo! Los patos nadan genial y nunca se calan." }
 ]);
 
 function startGame7() {
@@ -1963,14 +2240,14 @@ function startGame7() {
   const box = document.getElementById("stage-content");
   box.innerHTML = `
     <div class="stage-header">
-      <div class="stage-title neon-title">🏆 7. Gran Trivia de Superpoderes</div>
+      <div class="stage-title title-3d-sm">🏆 7. Gran Trivia de Superpoderes</div>
       <div style="display:flex; gap:8px;">
         <button id="btn-rep-7" class="btn-pill btn-scores">🔊 Repetir</button>
         <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
         <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
       </div>
     </div>
-    <h3 style="font-size:1.55rem; color:#fde047; text-align:center; max-width:950px; margin: 6px 0 10px;">${item.q}</h3>
+    <h3 style="font-size:1.5rem; color:#fde047; text-align:center; max-width:950px; margin: 6px 0 10px;">${item.q}</h3>
     <div class="cards-row" id="trivia-cards"></div>
   `;
   document.getElementById("btn-rep-7").onclick = () => speakSequential(item.q);
@@ -1985,16 +2262,11 @@ function startGame7() {
     card.onclick = () => {
       if (answered) return;
       if (k === item.ans) {
-        answered = true;
-        card.classList.add("correct");
-        recordResult(true);
-        RealAudio.playBirdCall(k);
-        soundBell();
+        answered = true; card.classList.add("correct"); recordResult(true);
+        RealAudio.playBirdCall(k); soundBell();
         speakSequential(item.exp, () => { if (document.getElementById("trivia-cards")) startGame7(); });
       } else {
-        recordResult(false);
-        RealAudio.playSoftError();
-        card.classList.add("wrong");
+        recordResult(false); RealAudio.playSoftError(); card.classList.add("wrong");
         setTimeout(() => card.classList.remove("wrong"), 450);
       }
     };
@@ -2003,7 +2275,7 @@ function startGame7() {
 }
 
 // ============================================================================
-// JUEGO 8: EL DETECTIVE - ANIMAL INTRUSO
+// JUEGO 8: EL DETECTIVE - ANIMAL INTRUSO (24 RETOS SIN REPETIR)
 // ============================================================================
 const intrusoDeck = new Deck([
   { q: "¿Cuál es el INTRUSO porque tiene cuatro patas y nace de la barriga de su mamá?", ans: "caballo", opts: ["cisne", "ciguena", "pavoreal", "caballo"], exp: "¡Muy bien! El caballo es un mamífero terrestre." },
@@ -2016,12 +2288,20 @@ const intrusoDeck = new Deck([
   { q: "¿Cuál es el INTRUSO porque es un mamífero peludo que duerme boca abajo en cuevas?", ans: "murcielago", opts: ["murcielago", "paloma", "golondrina", "gaviota"], exp: "¡Estupendo! El murciélago es un mamífero volador con pelo." },
   { q: "¿Cuál es el INTRUSO porque nada en el hielo polar y es incapaz de volar por el cielo?", ans: "pinguino", opts: ["pinguino", "aguila", "ciguena", "colibri"], exp: "¡Correcto! El pingüino es un ave nadadora que nunca vuela." },
   { q: "¿Cuál es el INTRUSO porque vive en la granja poniendo huevos y apenas levanta el vuelo?", ans: "gallina", opts: ["gallina", "halcon", "golondrina", "pelicano"], exp: "¡Bien hecho! La gallina es un ave de corral terrestre." },
-  { q: "¿Cuál es el INTRUSO porque galopa velozmente por el campo con sus pezuñas?", ans: "caballo", opts: ["caballo", "loro", "tucan", "flamenco"], exp: "¡Genial! El caballo corre por la tierra y carece de alas." },
-  { q: "¿Cuál es el INTRUSO porque tiene bigotes largos y caza ratones de día en casa?", ans: "gato", opts: ["gato", "pato", "cisne", "pavoreal"], exp: "¡Exacto! El gato es un felino doméstico." },
-  { q: "¿Cuál es el INTRUSO porque es un ave gigante que corre por la sabana y nunca vuela?", ans: "avestruz", opts: ["avestruz", "aguila", "halcon", "ciguena"], exp: "¡Muy bien! El avestruz es un ave corredora que nunca levanta el vuelo." },
-  { q: "¿Cuál es el INTRUSO porque es un mamífero con orejas caídas que ladra en el parque?", ans: "perro", opts: ["perro", "canario", "jilguero", "golondrina"], exp: "¡Correcto! El perro es un mamífero terrestre sin alas." },
+  { q: "¿Cuál es el INTRUSO porque galopa velozmente por el campo con sus pezuñas?", ans: "caballo", opts: ["caballo", "martin", "tucan", "flamenco"], exp: "¡Genial! El caballo corre por la tierra y carece de alas." },
+  { q: "¿Cuál es el INTRUSO porque tiene bigotes largos y caza ratones en casa?", ans: "gato", opts: ["gato", "carpintero", "cisne", "pavoreal"], exp: "¡Exacto! El gato es un felino doméstico." },
+  { q: "¿Cuál es el INTRUSO porque es un ave gigante que corre por la sabana y nunca vuela?", ans: "avestruz", opts: ["avestruz", "aguila", "abubilla", "ciguena"], exp: "¡Muy bien! El avestruz es un ave corredora que nunca levanta el vuelo." },
+  { q: "¿Cuál es el INTRUSO porque es un mamífero con orejas caídas que ladra en el parque?", ans: "perro", opts: ["perro", "petirrojo", "jilguero", "golondrina"], exp: "¡Correcto! El perro es un mamífero terrestre sin alas." },
   { q: "¿Cuál es el INTRUSO porque es un reptil con caparazón verde que camina lento?", ans: "tortuga", opts: ["tortuga", "lechuza", "buho", "cuervo"], exp: "¡Excelente! La tortuga es un reptil y los demás son aves voladoras." },
-  { q: "¿Cuál es el INTRUSO porque es un insecto rayado que fabrica miel en la colmena?", ans: "abeja", opts: ["abeja", "garza", "flamenco", "pelicano"], exp: "¡Genial! La abeja es un insecto, mientras los demás son grandes aves." }
+  { q: "¿Cuál es el INTRUSO porque es un insecto rayado que fabrica miel en la colmena?", ans: "abeja", opts: ["abeja", "garza", "flamenco", "pelicano"], exp: "¡Genial! La abeja es un insecto, mientras los demás son grandes aves." },
+  { q: "¿Cuál es el INTRUSO porque es un insecto con antenas y alas pintadas de rosa?", ans: "mariposa", opts: ["mariposa", "abejaruco", "tucan", "colibri"], exp: "¡Bien visto! La mariposa es un insecto y los demás son aves coloridas." },
+  { q: "¿Cuál es el INTRUSO porque nada bajo el agua helada y tiene aletas en vez de alas voladoras?", ans: "pinguino", opts: ["pinguino", "gaviota", "martin", "cisne"], exp: "¡Fantástico! El pingüino es un ave marina nadadora." },
+  { q: "¿Cuál es el INTRUSO porque es un mamífero saltador de orejas largas que come zanahorias?", ans: "conejo", opts: ["conejo", "canario", "petirrojo", "paloma"], exp: "¡Muy bien! El conejo es un mamífero terrestre." },
+  { q: "¿Cuál es el INTRUSO porque es un mamífero nocturno con alas de piel y orejas grandes?", ans: "murcielago", opts: ["murcielago", "lechuza", "buho", "carpintero"], exp: "¡Correcto! El murciélago es el único mamífero volador." },
+  { q: "¿Cuál es el INTRUSO porque es un felino suave que ronronea en el sofá?", ans: "gato", opts: ["gato", "abubilla", "abejaruco", "jilguero"], exp: "¡Muy bien! El gato es un mamífero y los demás son aves." },
+  { q: "¿Cuál es el INTRUSO porque es un animal enorme de cuello largo que corre en África sin volar?", ans: "avestruz", opts: ["avestruz", "buitre", "halcon", "garza"], exp: "¡Exacto! El avestruz corre velocísimo pero nunca vuela." },
+  { q: "¿Cuál es el INTRUSO porque es un reptil que esconde su cabeza dentro del caparazón?", ans: "tortuga", opts: ["tortuga", "pato", "cisne", "pelicano"], exp: "¡Bravo! La tortuga es un reptil acorazado." },
+  { q: "¿Cuál es el INTRUSO porque mueve la cola contento y tiene cuatro patas?", ans: "perro", opts: ["perro", "loro", "ciguena", "martin"], exp: "¡Estupendo! El perro camina a cuatro patas y tiene pelo." }
 ]);
 
 function startGame8() {
@@ -2029,14 +2309,14 @@ function startGame8() {
   const box = document.getElementById("stage-content");
   box.innerHTML = `
     <div class="stage-header">
-      <div class="stage-title neon-title">🔍 8. El Detective: ¡Encuentra al Intruso!</div>
+      <div class="stage-title title-3d-sm">🔍 8. El Detective: ¡Encuentra al Intruso!</div>
       <div style="display:flex; gap:8px;">
         <button id="btn-rep-8" class="btn-pill btn-scores">🔊 Repetir</button>
         <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
         <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
       </div>
     </div>
-    <h3 style="font-size:1.5rem; color:#fde047; text-align:center; margin-bottom:10px;">${item.q}</h3>
+    <h3 style="font-size:1.48rem; color:#fde047; text-align:center; margin-bottom:10px;">${item.q}</h3>
     <div class="cards-row" id="intruso-cards"></div>
   `;
   document.getElementById("btn-rep-8").onclick = () => speakSequential(item.q);
@@ -2051,15 +2331,10 @@ function startGame8() {
     card.onclick = () => {
       if (solved) return;
       if (k === item.ans) {
-        solved = true;
-        card.classList.add("correct");
-        recordResult(true);
-        soundBell();
+        solved = true; card.classList.add("correct"); recordResult(true); soundBell();
         speakSequential(item.exp, () => { if (document.getElementById("intruso-cards")) startGame8(); });
       } else {
-        recordResult(false);
-        RealAudio.playSoftError();
-        card.classList.add("wrong");
+        recordResult(false); RealAudio.playSoftError(); card.classList.add("wrong");
         setTimeout(() => card.classList.remove("wrong"), 450);
       }
     };
@@ -2068,7 +2343,7 @@ function startGame8() {
 }
 
 // ============================================================================
-// JUEGO 9: TALLER DE SÍLABAS
+// JUEGO 9: TALLER DE SÍLABAS (30 PALABRAS ÚNICAS SIN REPETIR)
 // ============================================================================
 const sylDeck = new Deck([
   { key: "pato", syls: ["PA", "TO"] },
@@ -2077,6 +2352,11 @@ const sylDeck = new Deck([
   { key: "cisne", syls: ["CIS", "NE"] },
   { key: "tucan", syls: ["TU", "CÁN"] },
   { key: "halcon", syls: ["HAL", "CÓN"] },
+  { key: "garza", syls: ["GAR", "ZA"] },
+  { key: "buitre", syls: ["BUI", "TRE"] },
+  { key: "cuervo", syls: ["CUER", "VO"] },
+  { key: "perro", syls: ["PE", "RRO"] },
+  { key: "gato", syls: ["GA", "TO"] },
   { key: "gallina", syls: ["GA", "LLI", "NA"] },
   { key: "aguila", syls: ["Á", "GUI", "LA"] },
   { key: "ciguena", syls: ["CI", "GÜE", "ÑA"] },
@@ -2085,35 +2365,34 @@ const sylDeck = new Deck([
   { key: "flamenco", syls: ["FLA", "MEN", "CO"] },
   { key: "gaviota", syls: ["GA", "VIO", "TA"] },
   { key: "pinguino", syls: ["PIN", "GÜI", "NO"] },
-  { key: "pelicano", syls: ["PE", "LÍ", "CA", "NO"] },
-  { key: "golondrina", syls: ["GO", "LON", "DRI", "NA"] },
-  { key: "mariposa", syls: ["MA", "RI", "PO", "SA"] },
-  { key: "murcielago", syls: ["MUR", "CIÉ", "LA", "GO"] },
-  { key: "garza", syls: ["GAR", "ZA"] },
-  { key: "buitre", syls: ["BUI", "TRE"] },
-  { key: "cuervo", syls: ["CUER", "VO"] },
   { key: "canario", syls: ["CA", "NA", "RIO"] },
   { key: "lechuza", syls: ["LE", "CHU", "ZA"] },
   { key: "jilguero", syls: ["JIL", "GUE", "RO"] },
-  { key: "pavoreal", syls: ["PA", "VO", "RE", "AL"] }
+  { key: "avestruz", syls: ["A", "VES", "TRUZ"] },
+  { key: "conejo", syls: ["CO", "NE", "JO"] },
+  { key: "tortuga", syls: ["TOR", "TU", "GA"] },
+  { key: "pelicano", syls: ["PE", "LÍ", "CA", "NO"] },
+  { key: "golondrina", syls: ["GO", "LON", "DRI", "NA"] },
+  { key: "abubilla", syls: ["A", "BU", "BI", "LLA"] },
+  { key: "petirrojo", syls: ["PE", "TI", "RRO", "JO"] },
+  { key: "carpintero", syls: ["CAR", "PIN", "TE", "RO"] }
 ]);
 
 function startGame9() {
   const item = sylDeck.next();
   const box = document.getElementById("stage-content");
-  let stepIdx = 0;
-  let completedWord = false;
+  let stepIdx = 0, completedWord = false;
   box.innerHTML = `
     <div class="stage-header">
-      <div class="stage-title neon-title">📝 9. Taller de Sílabas</div>
+      <div class="stage-title title-3d-sm">📝 9. Taller de Sílabas</div>
       <div style="display:flex; gap:8px;">
         <button id="btn-rep-9" class="btn-pill btn-scores">🔊 Palabra</button>
         <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
         <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
       </div>
     </div>
-    <div class="drawing-frame" style="width:190px; height:190px;">${createRealCardThumbHTML(item.key)}</div>
-    <p style="color:#93c5fd; font-weight:700; margin-top:2px; text-align:center;">${ANIMALS[item.key].clue}</p>
+    <div class="drawing-frame" style="width:185px; height:185px;">${createRealCardThumbHTML(item.key)}</div>
+    <p style="color:#bae6fd; font-weight:700; margin-top:2px; text-align:center;">${ANIMALS[item.key].clue}</p>
     <div class="slots-wrap" id="syl-slots">${item.syls.map(() => `<div class="syl-slot">_</div>`).join("")}</div>
     <div class="syls-wrap" id="syl-tiles"></div>
   `;
@@ -2124,8 +2403,7 @@ function startGame9() {
   const tilesBox = document.getElementById("syl-tiles");
   [...item.syls].sort(() => Math.random() - 0.5).forEach(s => {
     const t = document.createElement("button");
-    t.className = "syl-tile";
-    t.innerText = s;
+    t.className = "syl-tile"; t.innerText = s;
     t.onclick = () => {
       if (completedWord) return;
       if (s === item.syls[stepIdx]) {
@@ -2135,23 +2413,15 @@ function startGame9() {
         RealAudio.playStepChime(stepIdx);
         stepIdx++;
         if (stepIdx === item.syls.length) {
-          completedWord = true;
-          recordResult(true);
-          RealAudio.playBirdCall(item.key);
-          soundBell();
+          completedWord = true; recordResult(true);
+          RealAudio.playBirdCall(item.key); soundBell();
           speakSequential(`${s.toLowerCase()}... ¡Muy bien! ${ANIMALS[item.key].name}`, () => {
             if (document.getElementById("syl-slots")) startGame9();
           });
-        } else {
-          speakSequential(s.toLowerCase());
-        }
+        } else { speakSequential(s.toLowerCase()); }
       } else {
-        recordResult(false);
-        t.classList.remove("wrong");
-        void t.offsetWidth;
-        t.classList.add("wrong");
-        RealAudio.playSoftError();
-        setTimeout(() => t.classList.remove("wrong"), 650);
+        recordResult(false); t.classList.remove("wrong"); void t.offsetWidth; t.classList.add("wrong");
+        RealAudio.playSoftError(); setTimeout(() => t.classList.remove("wrong"), 650);
       }
     };
     tilesBox.appendChild(t);
@@ -2159,7 +2429,7 @@ function startGame9() {
 }
 
 // ============================================================================
-// JUEGO 10: ASOCIACIÓN FOTO REAL Y PALABRA
+// JUEGO 10: FOTO REAL Y PALABRA (30 ANIMALES ÚNICOS SIN REPETIR)
 // ============================================================================
 const readDeck = new Deck([
   { ans: "ciguena", opts: ["cisne", "ciguena", "caballo", "conejo"] },
@@ -2185,7 +2455,13 @@ const readDeck = new Deck([
   { ans: "lechuza", opts: ["lechuza", "buho", "cisne", "paloma"] },
   { ans: "garza", opts: ["garza", "ciguena", "flamenco", "pelicano"] },
   { ans: "cuervo", opts: ["cuervo", "halcon", "buho", "golondrina"] },
-  { ans: "jilguero", opts: ["jilguero", "canario", "colibri", "loro"] }
+  { ans: "jilguero", opts: ["jilguero", "canario", "colibri", "loro"] },
+  { ans: "martin", opts: ["martin", "petirrojo", "abubilla", "carpintero"] },
+  { ans: "petirrojo", opts: ["petirrojo", "jilguero", "canario", "martin"] },
+  { ans: "abejaruco", opts: ["abejaruco", "colibri", "loro", "abubilla"] },
+  { ans: "abubilla", opts: ["abubilla", "abejaruco", "carpintero", "paloma"] },
+  { ans: "carpintero", opts: ["carpintero", "buho", "tucan", "cuervo"] },
+  { ans: "avestruz", opts: ["avestruz", "flamenco", "ciguena", "garza"] }
 ]);
 
 function startGame10() {
@@ -2197,22 +2473,20 @@ function startGame10() {
 
   box.innerHTML = `
     <div class="stage-header">
-      <div class="stage-title neon-title">📖 10. Asociación Foto Real y Palabra</div>
+      <div class="stage-title title-3d-sm">📖 10. Asociación Foto Real y Palabra</div>
       <div style="display:flex; gap:8px;">
         <button id="btn-read-clue-10" class="btn-pill btn-scores">🔊 Leer Definición</button>
         <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
         <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
       </div>
     </div>
-    ${createRealPhotoContainerHTML(item.ans, 420, 290)}
-    <p style="font-size:1.2rem; color:#fde047; font-weight:700; margin: 6px 0 8px; text-align:center; max-width:940px; line-height:1.35;">${clueText}</p>
+    ${createRealPhotoContainerHTML(item.ans, 420, 280)}
+    <p style="font-size:1.18rem; color:#fde047; font-weight:700; margin: 6px 0 8px; text-align:center; max-width:940px;">${clueText}</p>
     <div class="word-grid" id="read10-grid"></div>
   `;
 
   document.getElementById("btn-read-clue-10").onclick = () => speakSequential(`${clueText}. Toca su palabra.`);
-  setTimeout(() => {
-    if (document.getElementById("read10-grid")) speakSequential(`${clueText}. Toca su palabra.`);
-  }, 240);
+  setTimeout(() => { if (document.getElementById("read10-grid")) speakSequential(`${clueText}. Toca su palabra.`); }, 240);
 
   const grid = document.getElementById("read10-grid");
   [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
@@ -2223,18 +2497,11 @@ function startGame10() {
     btn.onclick = () => {
       if (locked) return;
       if (k === item.ans) {
-        locked = true;
-        btn.classList.add("correct");
-        recordResult(true);
-        RealAudio.playBirdCall(item.ans);
-        soundBell();
-        speakSequential(`¡Muy bien! Es ${w}`, () => {
-          if (document.getElementById("read10-grid")) startGame10();
-        });
+        locked = true; btn.classList.add("correct"); recordResult(true);
+        RealAudio.playBirdCall(item.ans); soundBell();
+        speakSequential(`¡Muy bien! Es ${w}`, () => { if (document.getElementById("read10-grid")) startGame10(); });
       } else {
-        recordResult(false);
-        RealAudio.playSoftError();
-        btn.classList.add("wrong");
+        recordResult(false); RealAudio.playSoftError(); btn.classList.add("wrong");
         speakSequential(retryMessagesDeck.next());
         setTimeout(() => btn.classList.remove("wrong"), 450);
       }
@@ -2244,21 +2511,27 @@ function startGame10() {
 }
 
 // ============================================================================
-// JUEGO 11: MUSEO REAL DE DATOS Y CANTOS DE AVES
+// JUEGO 11: MUSEO REAL Y CANTOS DE AVES (18 AVES REALES SIN REPETIR)
 // ============================================================================
 const REAL_MUSEUM_ITEMS = [
-  { name: "BÚHO REAL", key: "buho", fact: "El búho real es una de las aves rapaces nocturnas más grandes del mundo. Sus ojos no pueden moverse dentro de la cuenca, por lo que para mirar a un lado necesita girar la cabeza entera ¡hasta 270 grados!" },
-  { name: "ÁGUILA REAL", key: "aguila", fact: "El águila real posee una supervista telescópica capaz de divisar una pequeña liebre a más de un kilómetro de altura mientras vuela planeando por las altas montañas." },
-  { name: "HALCÓN PEREGRINO", key: "halcon", fact: "El halcón peregrino es el animal más rápido de todo el planeta Tierra. Cuando se lanza en picado para cazar en el aire, puede superar los 300 kilómetros por hora." },
-  { name: "COLIBRÍ ESMERALDA", key: "colibri", fact: "El colibrí es tan diminuto que cabe en la palma de la mano. Es la única ave capaz de volar hacia atrás y sus alas se mueven tan rápido que parecen invisibles." },
-  { name: "CIGÜEÑA BLANCA", key: "ciguena", fact: "La cigüeña blanca es un ave migratoria que recorre desiertos y mares cada año volando desde Europa hasta África para pasar el invierno en lugares cálidos." },
-  { name: "LECHUZA COMÚN", key: "lechuza", fact: "La lechuza blanca tiene una cara en forma de corazón que funciona como una antena parabólica para recoger hasta el más mínimo sonido de un ratón en la oscuridad." },
+  { name: "BÚHO REAL", key: "buho", fact: "El búho real es una de las aves rapaces nocturnas más grandes del mundo. Sus ojos no se mueven dentro de la cuenca, así que gira la cabeza entera ¡hasta 270 grados!" },
+  { name: "ÁGUILA REAL", key: "aguila", fact: "El águila real posee una supervista telescópica capaz de divisar una pequeña liebre a más de un kilómetro de altura mientras planea por las altas montañas." },
+  { name: "HALCÓN PEREGRINO", key: "halcon", fact: "El halcón peregrino es el animal más rápido de todo el planeta Tierra. Cuando se lanza en picado para cazar en el aire, supera los 300 kilómetros por hora." },
+  { name: "COLIBRÍ ESMERALDA", key: "colibri", fact: "El colibrí es tan diminuto que cabe en la palma de la mano. Es la única ave capaz de volar hacia atrás y sus alas se mueven hasta 80 veces por segundo." },
+  { name: "CIGÜEÑA BLANCA", key: "ciguena", fact: "La cigüeña blanca es un ave migratoria que recorre desiertos y mares cada año volando desde Europa hasta África buscando lugares cálidos." },
+  { name: "LECHUZA COMÚN", key: "lechuza", fact: "La lechuza blanca tiene una cara en forma de corazón que funciona como una antena para escuchar hasta el más pequeño sonido de un ratón en la oscuridad." },
   { name: "PAVO REAL", key: "pavoreal", fact: "La espectacular cola en abanico del pavo real puede tener más de ciento cincuenta plumas largas decoradas con dibujos brillantes que parecen ojos." },
-  { name: "FLAMENCO ROSA", key: "flamenco", fact: "Los flamencos nacen con plumas de color gris o blanco y se vuelven de color rosa brillante gracias a los pequeños camarones y algas que comen en las marismas." },
-  { name: "TUCÁN TROPICAL", key: "tucan", fact: "Aunque su enorme pico parece muy pesado, por dentro es hueco y esponjoso como una pluma, lo que le permite alcanzar frutas en las ramas más finas sin perder el equilibrio." },
+  { name: "FLAMENCO ROSA", key: "flamenco", fact: "Los flamencos nacen con plumas grises o blancas y se vuelven de color rosa brillante gracias a los pequeños camarones y algas que comen en las marismas." },
+  { name: "TUCÁN TROPICAL", key: "tucan", fact: "Aunque su enorme pico parece muy pesado, por dentro es hueco y esponjoso como una pluma, lo que le permite alcanzar frutas en las ramas más finas." },
   { name: "PELÍCANO BLANCO", key: "pelicano", fact: "El pelícano tiene una enorme bolsa elástica debajo de su largo pico que utiliza como una red de pesca para atrapar peces en el agua." },
-  { name: "GUACAMAYO ROJO (LORO)", key: "loro", fact: "Los guacamayos y loros son aves muy inteligentes y sociables que viven en bandadas en la selva y tienen un pico curvo muy fuerte para abrir nueces y semillas." },
-  { name: "CISNE BLANCO", key: "cisne", fact: "El cisne blanco es una de las aves voladoras más pesadas y elegantes; necesita correr sobre la superficie del agua batiendo sus grandes alas para poder despegar." }
+  { name: "GUACAMAYO ROJO (LORO)", key: "loro", fact: "Los guacamayos y loros son aves muy inteligentes y sociables que viven en bandadas en la selva y tienen un pico curvo súper fuerte para abrir nueces." },
+  { name: "CISNE BLANCO", key: "cisne", fact: "El cisne blanco es una de las aves voladoras más elegantes; necesita correr sobre la superficie del agua batiendo sus grandes alas para poder despegar." },
+  { name: "MARTÍN PESCADOR", key: "martin", fact: "El martín pescador tiene plumas de un azul turquesa brillante y se zambulle en los ríos como una flecha para atrapar pequeños peces." },
+  { name: "PÁJARO CARPINTERO", key: "carpintero", fact: "El pájaro carpintero tiene un pico fortísimo y un cráneo esponjoso que protege su cabeza mientras golpea los troncos hasta 20 veces por segundo." },
+  { name: "ABUBILLA", key: "abubilla", fact: "La abubilla tiene una preciosa cresta de plumas naranjas con puntas negras que despliega como una corona y canta diciendo ¡up-up-up!" },
+  { name: "ABEJARUCO EUROPEO", key: "abejaruco", fact: "El abejaruco es una de las aves más coloridas del mundo, con tonos verdes, azules y dorados, y excava túneles en la arena para hacer su nido." },
+  { name: "PETIRROJO", key: "petirrojo", fact: "El petirrojo es un pajarito muy simpático de pecho naranja rojizo que canta melodías preciosas durante todo el año en parques y bosques." },
+  { name: "GOLONDRINA COMÚN", key: "golondrina", fact: "Las golondrinas regresan cada primavera al mismo lugar donde nacieron y construyen nidos de barro muy resistentes bajo los tejados." }
 ];
 
 let museumQueue = [];
@@ -2290,7 +2563,7 @@ function startGame11(isContinue = false) {
   const box = document.getElementById("stage-content");
   box.innerHTML = `
     <div class="stage-header">
-      <div class="stage-title neon-title">📸 11. Museo Real de Aves (${currentIdx} / ${museumTotalCount})</div>
+      <div class="stage-title title-3d-sm">📸 11. Museo Real y Cantos (${currentIdx} / ${museumTotalCount})</div>
       <div style="display:flex; gap:8px;">
         <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
         <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
@@ -2300,10 +2573,10 @@ function startGame11(isContinue = false) {
       <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,#38bdf8,#fbbf24); border-radius:99px; transition:width 0.4s;"></div>
     </div>
     <div style="display:flex; gap:25px; align-items:center; flex-wrap:wrap; justify-content:center; max-width:1050px; margin:auto;">
-      ${createRealPhotoContainerHTML(item.key, 460, 340)}
+      ${createRealPhotoContainerHTML(item.key, 460, 330)}
       <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:12px; text-align:left;">
-        <h2 class="neon-title" style="font-size:2rem; color:#fde047;">${item.name}</h2>
-        <p style="font-size:1.18rem; color:#e2e8f0; line-height:1.5; background:rgba(255,255,255,0.06); padding:14px; border-radius:18px; border:2px solid rgba(56,189,248,0.35);">
+        <h2 class="title-3d-sm" style="font-size:1.95rem;">${item.name}</h2>
+        <p style="font-size:1.15rem; color:#e2e8f0; line-height:1.5; background:rgba(255,255,255,0.06); padding:14px; border-radius:18px; border:2px solid rgba(56,189,248,0.35);">
           ${item.fact}
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -2319,13 +2592,127 @@ function startGame11(isContinue = false) {
 
   document.getElementById("btn-museum-call").onclick = () => RealAudio.playBirdCall(item.key);
   document.getElementById("btn-museum-listen").onclick = () => speakSequential(`${item.name}. ${item.fact}`);
-
   RealAudio.playBirdCall(item.key);
-  setTimeout(() => {
-    if (document.getElementById("btn-museum-listen")) {
-      speakSequential(`Fotografía real de ${item.name}. ${item.fact}`);
-    }
-  }, 550);
+  setTimeout(() => { if (document.getElementById("btn-museum-listen")) speakSequential(`Fotografía real de ${item.name}. ${item.fact}`); }, 550);
+}
+
+// ============================================================================
+// JUEGO 12 (¡NUEVO!): MEMORIA REAL 3D DE AVES (PAREJAS VISUALES Y SONORAS)
+// ============================================================================
+const MEMORY_BIRD_POOL = [
+  "buho", "colibri", "tucan", "aguila", "flamenco", "ciguena",
+  "pavoreal", "loro", "cisne", "halcon", "pelicano", "carpintero",
+  "martin", "abubilla", "petirrojo", "abejaruco", "lechuza", "jilguero"
+];
+const memoryDeck = new Deck(MEMORY_BIRD_POOL);
+
+function startGame12() {
+  stopActiveLoops();
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🃏 12. Memoria Real 3D de Aves — Elige Nivel</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <p style="font-size:1.25rem; color:#fde047; font-weight:700; text-align:center; margin-bottom:14px;">
+      🧠 ¡Encuentra las parejas de aves reales! Cada pareja suena con su canto verdadero:
+    </p>
+    <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin:auto;">
+      <button class="btn-pill btn-scores" style="font-size:1.3rem; padding:16px 30px;" onclick="runMemoryBoard(4)">🟢 Fácil (4 Parejas)</button>
+      <button class="btn-pill btn-pause" style="font-size:1.3rem; padding:16px 30px;" onclick="runMemoryBoard(6)">🟡 Medio (6 Parejas)</button>
+      <button class="btn-pill btn-roulette" style="font-size:1.3rem; padding:16px 30px;" onclick="runMemoryBoard(8)">🔴 Experto (8 Parejas)</button>
+    </div>
+  `;
+  speakSequential("¡Memoria Real de Aves! Elige cuántas parejas quieres encontrar: cuatro, seis u ocho parejas.");
+}
+
+function runMemoryBoard(pairCount) {
+  const chosen = [];
+  while (chosen.length < pairCount) {
+    const k = memoryDeck.next();
+    if (!chosen.includes(k)) chosen.push(k);
+  }
+  const deck = [...chosen, ...chosen].sort(() => Math.random() - 0.5);
+  const cols = pairCount === 4 ? 4 : pairCount === 6 ? 4 : 4;
+
+  const box = document.getElementById("stage-content");
+  box.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🃏 12. Memoria Real 3D (${pairCount} Parejas)</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-scores" onclick="startGame12()">⚙️ Nivel</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div id="mem-status" style="background:rgba(15,23,42,0.85); border:2px solid #38bdf8; padding:6px 18px; border-radius:14px; font-size:1.08rem; color:#fde047; margin-bottom:8px;">
+      ✨ Parejas encontradas: <strong id="mem-found">0</strong> / ${pairCount}
+    </div>
+    <div class="memory-grid" id="mem-grid" style="grid-template-columns: repeat(${cols}, minmax(120px, 1fr));"></div>
+  `;
+
+  const grid = document.getElementById("mem-grid");
+  let first = null, second = null, lock = false, matchedPairs = 0;
+
+  deck.forEach(k => {
+    const card = document.createElement("div");
+    card.className = "mem-card";
+    card.dataset.key = k;
+    card.innerHTML = `
+      <div class="mem-inner">
+        <div class="mem-face mem-back">🪶</div>
+        <div class="mem-face mem-front">
+          <div class="mem-img-wrap">${createRealCardThumbHTML(k)}</div>
+          <span>${ANIMALS[k].name}</span>
+        </div>
+      </div>
+    `;
+    card.onclick = () => {
+      if (lock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+      RealAudio.playCardFlip();
+      card.classList.add("flipped");
+      if (!first) {
+        first = card;
+        return;
+      }
+      second = card;
+      lock = true;
+
+      if (first.dataset.key === second.dataset.key) {
+        const key = first.dataset.key;
+        first.classList.add("matched");
+        second.classList.add("matched");
+        matchedPairs++;
+        recordResult(true);
+        RealAudio.playBirdCall(key);
+        RealAudio.playStepChime(matchedPairs);
+        const fEl = document.getElementById("mem-found");
+        if (fEl) fEl.innerText = matchedPairs;
+
+        first = null; second = null; lock = false;
+        if (matchedPairs === pairCount) {
+          soundBell();
+          speakSequential(`¡Enhorabuena! Has encontrado todas las parejas de aves reales. ¡Vamos con otra ronda nueva!`, () => {
+            if (document.getElementById("mem-grid")) runMemoryBoard(pairCount);
+          });
+        } else {
+          speakSequential(`¡Pareja de ${ANIMALS[key].name}!`);
+        }
+      } else {
+        recordResult(false);
+        setTimeout(() => {
+          RealAudio.playSoftError();
+          if (first) first.classList.remove("flipped");
+          if (second) second.classList.remove("flipped");
+          first = null; second = null; lock = false;
+        }, 850);
+      }
+    };
+    grid.appendChild(card);
+  });
 }
 
 function toggleFullScreenApp() {
@@ -2347,6 +2734,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const vSel = document.getElementById("voice-mode-select");
   if (vSel) vSel.value = "voz1";
   updateRemainingBadges();
+  renderHomeCuriosity();
   renderMainMenu();
 });
 </script>
