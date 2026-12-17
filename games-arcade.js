@@ -1325,7 +1325,7 @@ function startGame4() {
       <div class="animal-card" onclick="launchPlatformer('colibri')">
         <div class="drawing-frame" style="width:165px; height:165px;">${createRealCardThumbHTML("colibri")}</div>
         <div class="animal-name">🐦 COLIBRÍ TURBO</div>
-        <p style="color:#bae6fd; font-size:0.92rem; margin-top:4px;">Recoge néctares mágicos 🌺🌸🌻</p>
+        <p style="color:#bae6fd; font-size:0.92rem; margin-top:4px;">¡Vuela hacia atrás sin girarse! 🌺✨</p>
       </div>
     </div>
   `;
@@ -1360,7 +1360,9 @@ function launchPlatformer(hero, isNextLevel = false) {
         <span style="color:#6ee7b7;">⭐ Puntos: <strong id="plat-score">0</strong></span>
       </div>
       <div id="plat-msg" style="font-size:0.95rem; color:#bae6fd; font-weight:700;">
-        🦘 ¡Pulsa SALTAR dos veces para aletear y llegar más alto hasta el Nido Arcoíris!
+        ${isToucan
+          ? "🦘 ¡Pulsa SALTAR dos veces para aletear y llegar al Nido Arcoíris!"
+          : "✨ ¡Prueba a ir hacia atrás (⬅️): el colibrí vuela hacia atrás SIN darse la vuelta!"}
       </div>
     </div>
     <canvas id="platCanvas" class="pdi-canvas" width="1100" height="420"></canvas>
@@ -1417,6 +1419,7 @@ function launchPlatformer(hero, isNextLevel = false) {
     facingLeft: false, onGround: false,
     jumpsLeft: 2, coyoteTimer: 0,
     boostTimer: 0, invulnTimer: 0,
+    reversePopupCd: 0,
     safeX: 90, safeY: 290
   };
 
@@ -1481,6 +1484,7 @@ function launchPlatformer(hero, isNextLevel = false) {
         if (heroObj.boostTimer > 0) heroObj.boostTimer = Math.max(0, heroObj.boostTimer - dt);
         if (heroObj.invulnTimer > 0) heroObj.invulnTimer = Math.max(0, heroObj.invulnTimer - dt);
         if (heroObj.coyoteTimer > 0) heroObj.coyoteTimer = Math.max(0, heroObj.coyoteTimer - dt);
+        if (heroObj.reversePopupCd > 0) heroObj.reversePopupCd = Math.max(0, heroObj.reversePopupCd - dt);
 
         // Horizontal run physics (snappy & responsive like Mario/Sonic!)
         const moveMax = heroObj.boostTimer > 0 ? 440 : 285;
@@ -1490,7 +1494,24 @@ function launchPlatformer(hero, isNextLevel = false) {
 
         if (moveDir !== 0) {
           heroObj.vx += (moveDir * moveMax - heroObj.vx) * Math.min(1, dt * 11);
-          heroObj.facingLeft = moveDir < 0;
+          // Biological superpower: Hummingbird flies BACKWARDS without turning around!
+          if (isToucan) {
+            heroObj.facingLeft = moveDir < 0;
+          } else {
+            heroObj.facingLeft = false;
+            if (moveDir < 0) {
+              if (Math.random() < 0.45) {
+                particles.spawn(heroObj.x + 18, heroObj.y, 1, {
+                  colors: ["#34d399", "#38bdf8", "#fef08a"],
+                  minSpeed: 25, maxSpeed: 75, minR: 2, maxR: 4.5, gravity: 0, minLife: 0.2, maxLife: 0.42
+                });
+              }
+              if (heroObj.reversePopupCd <= 0) {
+                heroObj.reversePopupCd = 4.5;
+                particles.addPopup(heroObj.x, heroObj.y - 28, "✨ ¡Vuelo hacia atrás!", "#6ee7b7");
+              }
+            }
+          }
         } else {
           heroObj.vx *= Math.pow(0.004, dt);
           if (Math.abs(heroObj.vx) < 4) heroObj.vx = 0;
@@ -1558,7 +1579,8 @@ function launchPlatformer(hero, isNextLevel = false) {
           if (!r.used && Math.hypot(heroObj.x - r.x, heroObj.y - r.y) < 38) {
             r.used = true;
             heroObj.boostTimer = 3.2;
-            heroObj.vx = heroObj.facingLeft ? -430 : 430;
+            const boostSign = isToucan ? (heroObj.facingLeft ? -1 : 1) : (heroObj.vx < -20 ? -1 : 1);
+            heroObj.vx = boostSign * 430;
             score += 30;
             RealAudio.playSpeedBoost();
             particles.spawn(r.x, r.y, 22, { colors: ["#fde047", "#38bdf8", "#f472b6", "#ffffff"], shape: "star", minSpeed: 80, maxSpeed: 250, gravity: 20 });
@@ -1684,7 +1706,9 @@ function launchPlatformer(hero, isNextLevel = false) {
       if (isToucan) {
         RealCanvasArt.drawAnimatedToucan(ctx, heroObj.x, heroObj.y, heroObj.vx, heroObj.vy, elapsed, heroObj.facingLeft, heroObj.onGround, heroObj.boostTimer > 0, heroObj.invulnTimer > 0);
       } else {
-        const hAng = heroObj.facingLeft ? Math.PI : 0;
+        // Hummingbird ALWAYS faces forward (right) — even when flying backwards!
+        // Subtle natural reverse-hover pitch tilt when moving backwards:
+        const hAng = heroObj.vx < -25 ? -0.22 : (heroObj.vx > 25 ? 0.08 : 0);
         RealCanvasArt.drawAnimatedHummingbird(ctx, heroObj.x, heroObj.y, hAng, elapsed, heroObj.boostTimer > 0, heroObj.invulnTimer > 0);
       }
 

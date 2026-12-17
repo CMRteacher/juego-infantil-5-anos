@@ -4,7 +4,7 @@
 // para fotos reales de aves y fuentes tipográficas (iPad, iPhone, Android)
 // ============================================================================
 
-const APP_CACHE = 'infantil5-app-v4';
+const APP_CACHE = 'infantil5-app-v5';
 const MEDIA_CACHE = 'infantil5-media-v1';
 
 const APP_SHELL_ASSETS = [
