@@ -4,7 +4,7 @@
 // para fotos reales de aves y fuentes tipográficas (iPad, iPhone, Android)
 // ============================================================================
 
-const APP_CACHE = 'infantil5-app-v5';
+const APP_CACHE = 'infantil5-app-v6';
 const MEDIA_CACHE = 'infantil5-media-v1';
 
 const APP_SHELL_ASSETS = [
@@ -13,6 +13,7 @@ const APP_SHELL_ASSETS = [
   './audio.js',
   './canvas-art.js',
   './games-arcade.js',
+  './evaluation.js',
   './manifest.json',
   './icon.svg',
   './icon-152.png',
