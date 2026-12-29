@@ -228,7 +228,7 @@
   #floating-fs-btn:hover { transform: scale(1.1); opacity: 1; }
   #floating-fs-btn:active { transform: scale(0.95); }
 
-  /* THEATER / FULLSCREEN MODE (works 100% on iPad Safari too!) */
+  /* THEATER / FULLSCREEN MODE (works 100% on iPad Safari & PWA without clipping cursors!) */
   body.theater-fullscreen header,
   body.theater-fullscreen footer.ig-footer {
     display: none !important;
@@ -236,16 +236,38 @@
   body.theater-fullscreen main {
     max-width: 100vw;
     padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+    height: 100dvh;
     min-height: 100dvh;
+    overflow: hidden;
+  }
+  body.theater-fullscreen #sec-stage.active {
+    height: 100%;
+    overflow: hidden;
   }
   body.theater-fullscreen .stage-box {
     border-radius: 16px;
-    padding: 10px 14px;
-    min-height: calc(100dvh - 16px);
+    padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    justify-content: space-between;
+  }
+  body.theater-fullscreen .stage-header {
+    padding-bottom: 5px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
   }
   body.theater-fullscreen .pdi-canvas {
-    height: clamp(260px, 64dvh, 660px);
+    flex: 1 1 0;
+    min-height: 160px;
+    height: auto;
+    max-height: calc(100dvh - 195px);
     max-width: 100%;
+  }
+  body.theater-fullscreen .dpad-center {
+    flex-shrink: 0;
+    margin: 6px auto 2px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
   }
 
   .btn-pill {
@@ -452,7 +474,8 @@
   .pdi-canvas {
     width: 100%;
     max-width: 1200px;
-    height: clamp(220px, 43dvh, 450px);
+    height: clamp(190px, 41dvh, 420px);
+    max-height: calc(100dvh - 260px);
     background: #050814;
     border: 4px solid #fbbf24;
     border-radius: 20px;
@@ -461,7 +484,16 @@
     box-shadow: 0 0 26px rgba(251, 191, 36, 0.32);
   }
 
-  .dpad-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin: 6px auto 0; }
+  .dpad-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px auto 0;
+    flex-shrink: 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
   .dpad-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
   .dpad-btn {
     width: 68px; height: 48px;
@@ -938,10 +970,10 @@
     </div>
     <button id="music-btn" class="btn-pill btn-music" onclick="toggleAmbience()">🎵 Música: OFF</button>
     <select id="music-style-select" onchange="changeMusicStyle(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #34d399; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.8rem; cursor:pointer; outline:none;">
-      <option value="jurasica">🦖 Aventura Orquestal</option>
-      <option value="bosque">🌿 Bosque Vivo</option>
-      <option value="arcade">🎮 Marimba Arcade</option>
-      <option value="piano">🎹 Piano Acústico</option>
+      <option value="sabana">🦁 Sabana y Animales (MP3)</option>
+      <option value="aventura">🗺️ Aventura Épica (MP3)</option>
+      <option value="bosque">🌿 Bosque Tranquilo (MP3)</option>
+      <option value="alegre">☀️ Alegría Acústica (MP3)</option>
     </select>
     <select id="voice-mode-select" onchange="changeVoiceMode(this.value)" title="Elige voz real" style="background:#0f172a; color:#6ee7b7; border:2px solid #34d399; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.82rem; cursor:pointer; outline:none;">
       <option value="chica">👩 Voz Chica</option>
@@ -1015,7 +1047,7 @@
     <span>Instagram CEIP Muelle del Tinto</span>
   </a>
   <div style="width:100%; text-align:center; font-size:0.84rem; color:#cbd5e1; margin-top:4px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.12);">
-    © 2026 <strong style="color:#fde047;">ProfeperdIA by Cris Méndez</strong> · Todos los derechos reservados
+    © 2026 <strong style="color:#fde047;">ProfeperdIA by Cris Méndez</strong> · Todos los derechos reservados · <span style="font-size:0.76rem; color:#94a3b8;">Música: Kevin MacLeod (incompetech.com · CC BY 4.0)</span>
   </div>
 </footer>
 

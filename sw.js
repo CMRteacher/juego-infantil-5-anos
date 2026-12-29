@@ -4,7 +4,7 @@
 // para fotos reales de aves y fuentes tipográficas (iPad, iPhone, Android)
 // ============================================================================
 
-const APP_CACHE = 'infantil5-app-v7';
+const APP_CACHE = 'infantil5-app-v8';
 const MEDIA_CACHE = 'infantil5-media-v1';
 
 const APP_SHELL_ASSETS = [
@@ -69,7 +69,24 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2. Same-origin app shell & icons: Stale-While-Revalidate (instant startup + silent update)
+  // 2. Same-origin MP3 music: Cache-First in MEDIA_CACHE (saves bandwidth & works offline once played)
+  if (url.origin === self.location.origin && url.pathname.endsWith('.mp3')) {
+    event.respondWith(
+      caches.match(req).then(cached => {
+        if (cached) return cached;
+        return fetch(req).then(res => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(MEDIA_CACHE).then(c => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        }).catch(() => new Response('', { status: 504 }));
+      })
+    );
+    return;
+  }
+
+  // 3. Same-origin app shell & icons: Stale-While-Revalidate (instant startup + silent update)
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then(cached => {

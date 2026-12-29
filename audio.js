@@ -14,10 +14,47 @@ const RealAudio = (() => {
 
   let isMusicPlaying = false;
   let isDucking = false;
-  let currentStyle = "jurasica";
+  let currentStyle = "sabana";
   let schedulerTimer = null;
   let nextNoteTime = 0;
   let currentStep = 0;
+
+  // Real royalty-free MP3 music tracks (Kevin MacLeod — incompetech.com, CC BY 4.0)
+  const MP3_TRACKS = {
+    sabana: "./music-sabana.mp3",
+    aventura: "./music-aventura.mp3",
+    bosque: "./music-bosque.mp3",
+    alegre: "./music-alegre.mp3"
+  };
+  let mp3Audio = null;
+  let mp3Active = false;
+  let mp3VolTimer = null;
+
+  function ensureMp3Element() {
+    if (!mp3Audio) {
+      mp3Audio = new Audio();
+      mp3Audio.loop = true;
+      mp3Audio.preload = "none";
+      mp3Audio.volume = 0.36;
+    }
+    return mp3Audio;
+  }
+
+  function fadeMp3Volume(targetVol) {
+    if (!mp3Audio) return;
+    if (mp3VolTimer) clearInterval(mp3VolTimer);
+    mp3VolTimer = setInterval(() => {
+      if (!mp3Audio) { clearInterval(mp3VolTimer); return; }
+      const diff = targetVol - mp3Audio.volume;
+      if (Math.abs(diff) < 0.015) {
+        mp3Audio.volume = Math.max(0, Math.min(1, targetVol));
+        clearInterval(mp3VolTimer);
+        mp3VolTimer = null;
+      } else {
+        mp3Audio.volume = Math.max(0, Math.min(1, mp3Audio.volume + diff * 0.25));
+      }
+    }, 35);
+  }
 
   function init() {
     if (ctx) {
@@ -96,8 +133,11 @@ const RealAudio = (() => {
   }
 
   function setDucking(duck) {
-    if (!ctx || !musicGain) return;
     isDucking = duck;
+    if (mp3Audio && mp3Active) {
+      fadeMp3Volume(duck ? 0.11 : 0.36);
+    }
+    if (!ctx || !musicGain) return;
     const target = duck ? 0.14 : 0.42;
     const now = ctx.currentTime;
     musicGain.gain.cancelScheduledValues(now);
@@ -516,18 +556,42 @@ const RealAudio = (() => {
     }
   }
 
+  function startSynthFallback() {
+    init();
+    if (schedulerTimer) return;
+    nextNoteTime = ctx.currentTime + 0.06;
+    schedulerTimer = setInterval(runScheduler, 50);
+  }
+
   function startMusic() {
     init();
     if (isMusicPlaying) return;
     isMusicPlaying = true;
-    nextNoteTime = ctx.currentTime + 0.06;
-    schedulerTimer = setInterval(runScheduler, 50);
     const btn = document.getElementById("music-btn");
     if (btn) btn.innerText = "🎵 Música: ON";
+
+    const trackUrl = MP3_TRACKS[currentStyle] || MP3_TRACKS.sabana;
+    const el = ensureMp3Element();
+    if (!el.src || !el.src.endsWith(trackUrl.replace("./", ""))) {
+      el.src = trackUrl;
+    }
+    el.volume = isDucking ? 0.11 : 0.36;
+    mp3Active = true;
+    const p = el.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        mp3Active = false;
+        if (isMusicPlaying) startSynthFallback();
+      });
+    }
   }
 
   function stopMusic() {
     isMusicPlaying = false;
+    mp3Active = false;
+    if (mp3Audio) {
+      try { mp3Audio.pause(); } catch (e) {}
+    }
     if (schedulerTimer) {
       clearInterval(schedulerTimer);
       schedulerTimer = null;
@@ -542,10 +606,21 @@ const RealAudio = (() => {
   }
 
   function setStyle(style) {
-    currentStyle = THEMES[style] ? style : "jurasica";
+    currentStyle = MP3_TRACKS[style] ? style : "sabana";
     currentStep = 0;
-    if (isMusicPlaying && ctx) {
-      nextNoteTime = ctx.currentTime + 0.06;
+    if (isMusicPlaying) {
+      if (schedulerTimer) { clearInterval(schedulerTimer); schedulerTimer = null; }
+      const el = ensureMp3Element();
+      el.src = MP3_TRACKS[currentStyle];
+      el.volume = isDucking ? 0.11 : 0.36;
+      mp3Active = true;
+      const p = el.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          mp3Active = false;
+          if (isMusicPlaying) startSynthFallback();
+        });
+      }
     }
   }
 
