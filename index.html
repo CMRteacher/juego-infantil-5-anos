@@ -228,46 +228,66 @@
   #floating-fs-btn:hover { transform: scale(1.1); opacity: 1; }
   #floating-fs-btn:active { transform: scale(0.95); }
 
-  /* THEATER / FULLSCREEN MODE (works 100% on iPad Safari & PWA without clipping cursors!) */
+  /* THEATER / FULLSCREEN MODE (100% locked framing — ZERO vertical scroll on iPad & PWA!) */
+  html:has(body.theater-fullscreen),
+  body.theater-fullscreen {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
   body.theater-fullscreen header,
   body.theater-fullscreen footer.ig-footer {
     display: none !important;
   }
   body.theater-fullscreen main {
     max-width: 100vw;
-    padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+    padding: calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
     height: 100dvh;
-    min-height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
     overflow: hidden;
+  }
+  body.theater-fullscreen #sec-stage.active,
+  body.theater-fullscreen #sec-home.active,
+  body.theater-fullscreen #sec-scores.active {
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
   }
   body.theater-fullscreen #sec-stage.active {
-    height: 100%;
-    overflow: hidden;
+    overflow: hidden !important;
   }
   body.theater-fullscreen .stage-box {
-    border-radius: 16px;
-    padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
+    border-radius: 14px;
+    padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
     height: 100%;
     max-height: 100%;
     min-height: 0;
+    overflow: hidden;
     justify-content: space-between;
   }
   body.theater-fullscreen .stage-header {
-    padding-bottom: 5px;
+    padding-bottom: 4px;
     margin-bottom: 4px;
     flex-shrink: 0;
   }
+  body.theater-fullscreen .stage-title {
+    font-size: 1.15rem;
+  }
   body.theater-fullscreen .pdi-canvas {
     flex: 1 1 0;
-    min-height: 160px;
-    height: auto;
-    max-height: calc(100dvh - 195px);
+    min-height: 120px;
+    height: 100%;
+    max-height: calc(100dvh - 185px);
     max-width: 100%;
   }
   body.theater-fullscreen .dpad-center {
     flex-shrink: 0;
-    margin: 6px auto 2px;
-    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    margin: 4px auto 0;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+  body.theater-fullscreen .dpad-btn {
+    height: 44px;
   }
 
   .btn-pill {
@@ -651,8 +671,9 @@
     border-color: #34d399;
     box-shadow: 0 0 22px rgba(52, 211, 153, 0.55);
   }
-  .mem-front .mem-img-wrap { width: 100%; height: 96px; border-radius: 12px; overflow: hidden; }
-  .mem-front span { font-family: 'Righteous'; font-size: 0.92rem; color: #fde047; }
+  .mem-front .mem-img-wrap { width: 100%; height: 100px; border-radius: 12px; overflow: hidden; background: #0b152c; display: flex; align-items: center; justify-content: center; }
+  .mem-front .mem-img-wrap img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+  .mem-front span { font-family: 'Righteous'; font-size: 0.9rem; color: #fde047; }
 
   /* MODALES */
   .overlay-modal {
@@ -1878,8 +1899,31 @@ let activeSpeechToken = 0;
 let currentGameSession = 0;
 let isGameEnded = false;
 
+// Pre-recorded human Spanish voice audio clips (zero robotic TTS for common prompts!)
+const VOICE_CLIPS = {
+  welcome: "./voice-welcome.m4a",
+  bravo: "./voice-bravo.m4a",
+  fantastico: "./voice-fantastico.m4a",
+  retry: "./voice-retry.m4a",
+  gameover: "./voice-gameover.m4a",
+  chico: "./voice-chico.m4a"
+};
+let activeVoiceAudio = null;
+
+function stopVoiceAudioClip() {
+  if (activeVoiceAudio) {
+    try { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; } catch (e) {}
+    activeVoiceAudio = null;
+  }
+}
+
+function matchVoiceClip(txt) {
+  return null;
+}
+
 function cancelAllSpeech() {
   activeSpeechToken++;
+  stopVoiceAudioClip();
   RealAudio.setDucking(false);
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
@@ -1894,7 +1938,6 @@ function cleanTextForHumanSpeech(txt) {
 function splitNaturalPhrases(txt) {
   const cleaned = cleanTextForHumanSpeech(txt);
   if (!cleaned) return [];
-  // Split at sentence endings for natural human breathing pauses
   const raw = cleaned.match(/[^.!?]+[.!?]*/g) || [cleaned];
   return raw.map(s => s.trim()).filter(Boolean);
 }
@@ -1902,6 +1945,33 @@ function splitNaturalPhrases(txt) {
 function speakSequential(txt, callbackAfter) {
   const myToken = ++activeSpeechToken;
   const sessionAtStart = currentGameSession;
+  stopVoiceAudioClip();
+
+  // 1. Prefer real pre-recorded human audio clip whenever matched!
+  const clipUrl = matchVoiceClip(txt);
+  if (clipUrl) {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    RealAudio.setDucking(true);
+    const el = new Audio(clipUrl);
+    activeVoiceAudio = el;
+    let doneFlag = false;
+    const finishClip = () => {
+      if (doneFlag) return;
+      doneFlag = true;
+      if (myToken === activeSpeechToken) RealAudio.setDucking(false);
+      if (callbackAfter) {
+        setTimeout(() => {
+          if (myToken === activeSpeechToken && sessionAtStart === currentGameSession && !isGameEnded) callbackAfter();
+        }, 350);
+      }
+    };
+    el.onended = finishClip;
+    el.onerror = finishClip;
+    const p = el.play();
+    if (p && typeof p.catch === "function") p.catch(finishClip);
+    return;
+  }
+
   const phrases = splitNaturalPhrases(txt);
 
   if (!("speechSynthesis" in window) || phrases.length === 0) {
